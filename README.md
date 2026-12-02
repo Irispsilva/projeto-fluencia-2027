@@ -1,0 +1,33 @@
+# 🎄 Projeto Fluência 2027
+
+Aplicativo web completo e 100% offline (em um único arquivo HTML) para aprender inglês do **A1 ao C2**, com tema de **Natal do Snoopy** 🐾✨.
+
+## ✨ O que tem no app
+
+- **🧗 Trilha completa do A1 ao C2 (49 unidades · padrão CEFR):**
+  - **A1 (9 unidades):** Fonética e sons do inglês, *To be*, pronomes, artigos, plurais, demonstrativos, *Present Simple*, *Present Continuous*, *Can/Can't*, preposições, *Wh-questions*, posse `'s`, imperativo e futuro inicial.
+  - **A2 (10 unidades):** *Past Simple*, verbos irregulares, *Past Continuous*, *Present Perfect* inicial, comparativos/superlativos, quantificadores, pronomes reflexivos e indefinidos, *too/enough*, modais, *verb patterns* e *phrasal verbs* iniciais.
+  - **B1 (10 unidades):** *Present Perfect* aprofundado e *Continuous*, *Past Perfect*, *used to / be used to*, condicionais, Voz Passiva, *Reported Speech*, *Relative Clauses*, *Question Tags*, falsos cognatos e sobrevivência em viagens.
+  - **B2 (9 unidades):** *Future Continuous & Perfect*, *Third & Mixed Conditionals*, Modais Perfeitos, Passiva Impessoal, *Causative Form*, *Participle Clauses*, *Word Formation*, pronúncia natural (*Linking, Flap T, Schwa*) e inglês para entrevistas/carreira.
+  - **C1 (6 unidades):** Inversão enfática, *Cleft Sentences*, Subjuntivo, condicionais invertidas sem *if*, *Hedging*, preposições dependentes, *AWL* e estrutura de redações (*Essays*).
+  - **C2 (5 unidades):** Sintaxe complexa, subjuntivo arcaico, nominalização, pontuação retórica, *idioms* culturais, dialetos, *understatement* britânico e fala nativa rápida.
+- **📚 Teoria completa + 3 Guias Interativos:**
+  - Tabelas de estrutura, regras passo a passo, erros comuns de brasileiros, dicas de pronúncia com áudio (`🔊`) e **indicação de quando vale ver videoaula** em todos os 49 assuntos.
+  - **Guia de Fonética**, **68 Verbos Irregulares com busca e áudio** e **25 Falsos Cognatos**.
+- **🏋️ 7 atividades por unidade:** Gramática, Vocabulário, Leitura interativa, Escuta (ditado), Pronúncia (microfone no Chrome), Escrita com feedback e Missão prática.
+- **🃏 Flashcards com repetição espaçada (SM-2):** revisões programadas automaticamente + criação de cards próprios.
+- **🎬 Imersão (Séries & Música + Missão Lollapalooza 21/03):**
+  - Método para estudar com séries (com guia especial de *Friends*).
+  - Jogo **🎤 Complete a Música** (Malcolm Todd, The Neighbourhood e Taylor Swift) com áudio verso por verso (`🔊` / `🐢`), **🇧🇷 Tradução**, **🔍 Raio-X de cada estrutura**, player do Spotify/MP3 e gerador para colar qualquer refrão.
+- **🗓️ Plano personalizado, metas diárias, lembretes (`.ics` para Google Agenda), tema claro/escuro e acompanhamento visual do progresso.**
+
+## 🚀 Como usar
+
+### Online (GitHub Pages)
+Se o GitHub Pages estiver ativado neste repositório, acesse direto pelo navegador (inclusive no celular!):  
+`https://irispsilva.github.io/projeto-fluencia-2027/`
+
+### Offline no computador
+1. Baixe o arquivo `index.html` deste repositório.
+2. Abra com dois cliques no **Google Chrome**.
+3. Seu progresso fica salvo automaticamente no navegador (e você pode exportar/importar backup em JSON na aba **⚙️ Ajustes**).
