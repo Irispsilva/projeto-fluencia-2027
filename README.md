@@ -14,11 +14,15 @@ Aplicativo web completo e 100% offline (em um único arquivo HTML) para aprender
 - **📚 Teoria completa + 3 Guias Interativos:**
   - Tabelas de estrutura, regras passo a passo, erros comuns de brasileiros, dicas de pronúncia com áudio (`🔊`) e **indicação de quando vale ver videoaula** em todos os 49 assuntos.
   - **Guia de Fonética**, **68 Verbos Irregulares com busca e áudio** e **25 Falsos Cognatos**.
-- **🏋️ 7 atividades por unidade:** Gramática, Vocabulário, Leitura interativa, Escuta (ditado), Pronúncia (microfone no Chrome), Escrita com feedback e Missão prática.
+- **📝 Central de Exercícios (1.200+ exercícios do A1 ao C2 com correção real):**
+  - **Teóricos & Estrutura:** Múltipla Escolha comentada, Complete Digitando, Caça-Erros (corrija frases erradas), Traduza PT → EN, Monte a Frase (ordem das palavras) e Vocabulário Intensivo.
+  - **Fala, Escuta & Escrita com correção:** Conversação Falada no microfone com correção gramatical automática, Treino Intensivo de Pronúncia (palavra por palavra), 73 propostas de Escrita Guiada, Ditado Intensivo e **✨ Corretor Livre de Frases** (LanguageTool online + regras para brasileiros).
+- **🏋️ 7 atividades por unidade:** Gramática, Vocabulário, Leitura interativa, Escuta (ditado), Pronúncia (microfone no Chrome), Escrita com correção real e Missão prática.
 - **🃏 Flashcards com repetição espaçada (SM-2):** revisões programadas automaticamente + criação de cards próprios.
 - **🎬 Imersão (Séries & Música + Missão Lollapalooza 21/03):**
   - Método para estudar com séries (com guia especial de *Friends*).
-  - Jogo **🎤 Complete a Música** (Malcolm Todd, The Neighbourhood e Taylor Swift) com áudio verso por verso (`🔊` / `🐢`), **🇧🇷 Tradução**, **🔍 Raio-X de cada estrutura**, player do Spotify/MP3 e gerador para colar qualquer refrão.
+  - **🎧 Estúdio da Música:** player do YouTube (`0.75x`) / Spotify / MP3 + letra inteira com tradução automática lado a lado.
+  - Jogo **🎤 Complete a Música** (Malcolm Todd, The Neighbourhood e Taylor Swift) com áudio verso por verso (`🔊` / `🐢`), **🇧🇷 Tradução**, **🔍 Raio-X de cada estrutura** e gerador para colar qualquer refrão.
 - **🗓️ Plano personalizado, metas diárias, lembretes (`.ics` para Google Agenda), tema claro/escuro e acompanhamento visual do progresso.**
 
 ## 🚀 Como usar

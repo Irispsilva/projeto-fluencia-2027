@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -259,6 +259,23 @@ th{color:var(--muted);font-weight:600}
   .face .word{font-size:1.8rem}
   .snoopy-png{width:104px;height:104px}
 }
+/* exercicios */
+.ex-card{cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;display:flex;flex-direction:column;justify-content:space-between}
+.ex-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 26px rgba(185,28,28,.12)}
+.ex-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ex-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.ex-g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+@media (max-width:740px){.ex-g2{grid-template-columns:1fr}}
+.ex-tag{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.ex-tag.g{background:var(--ok-soft);color:var(--ok)}.ex-tag.w{background:var(--warn-soft);color:var(--warn)}
+.word-slot{min-height:60px;padding:12px;border-radius:14px;border:2px dashed var(--border);background:var(--card2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;transition:border-color .2s}
+.word-slot.ok{border-color:var(--ok);background:var(--ok-soft)}.word-slot.bad{border-color:var(--bad);background:var(--bad-soft)}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wchip{padding:9px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.98rem;cursor:pointer;transition:transform .12s,background .15s,border-color .15s,opacity .15s;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.wchip:hover:not(:disabled){border-color:var(--primary);transform:translateY(-1px)}
+.wchip.placed{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.wchip.used{opacity:.28;pointer-events:none}
+.wrong-box{padding:14px 16px;border-radius:14px;background:var(--bad-soft);border-left:4px solid var(--bad);font-size:1.12rem;font-weight:700;margin:10px 0}
 </style>
 </head>
 <body>
@@ -273,6 +290,7 @@ th{color:var(--muted);font-weight:600}
       <a data-v="home" onclick="go('home')"><span class="ico">🏠</span><span>Início</span></a>
       <a data-v="trail" onclick="go('trail')"><span class="ico">🧗</span><span>Trilha</span></a>
       <a data-v="theory" onclick="go('theory')"><span class="ico">📚</span><span>Teoria</span></a>
+      <a data-v="exercises" onclick="go('exercises')"><span class="ico">📝</span><span>Exercícios</span></a>
       <a data-v="immerse" onclick="go('immerse')"><span class="ico">🎬</span><span>Imersão</span></a>
       <a data-v="plan" onclick="go('plan')"><span class="ico">🗓️</span><span>Plano</span></a>
       <a data-v="cards" onclick="go('cards')"><span class="ico">🃏</span><span>Cards</span></a>
@@ -2119,6 +2137,444 @@ Object.assign(THEORY, MEGA_THEORY);
 </script>
 
 <script>
+/* =====================================================================
+   BANCO GIGANTE DE EXERCÍCIOS (A1 → C2) · PROJETO FLUÊNCIA 2027
+   Modalidades exclusivas:
+   - EX_THEORY: questões teóricas extras por nível [pergunta, certa, [erradas], explicação]
+   - EX_FILL: complete digitando [frase com ___, [respostas aceitas], dica/verbo, explicação]
+   - EX_FIX: caça-erros [frase errada, frase certa, [aceitas extras], explicação do erro]
+   - EX_TRANS: tradução PT -> EN [frase em PT, modelo EN, [aceitas extras], dica]
+   - EX_ORDER: montar a frase (ordem das palavras) [frase certa em inglês, tradução PT, explicação]
+   - EX_TALK: conversação falada com correção [pergunta EN, tradução PT, dica/estrutura, exemplo de resposta]
+   - EX_WRITE: propostas extras de escrita [título, proposta, minPalavras, [palavras-chave], modelo]
+   ===================================================================== */
+
+const EX_THEORY={
+ A1:[
+  ["___ is your English teacher? — Mr. Silva.","Who",["Where","When","How old"],"'Who' pergunta sobre pessoas ('Quem')."],
+  ["She has two ___ and one dog.","cats",["cat","cates","cat's"],"Plural regular: adicione -s (two cats)."],
+  ["I ___ coffee every morning, and my sister ___ tea.","drink / drinks",["drinks / drink","drinking / drinks","am drink / is drink"],"Com 'I' sem -s; com 'she' (my sister) ganha -s!"],
+  ["Look at ___ stars in the sky! (longe, plural)","those",["these","that","this"],"Longe + plural = those."],
+  ["___ there any supermarkets in your neighborhood?","Are",["Is","Do","Have"],"Plural ('supermarkets') usa 'Are there'."],
+  ["My birthday is ___ March 21st.","on",["in","at","to"],"Datas completas (mês + dia) usam sempre ON; mês sozinho usa IN."],
+  ["We ___ watching Friends right now.","are",["is","do","am"],"Present Continuous com 'we': are + verbo-ing."],
+  ["___ speak Spanish? — Yes, a little!","Can you",["Do you can","Are you can","You can"],"Modal 'can' inverte sozinho na pergunta, sem 'do'."],
+  ["This is ___ honest friend. (atenção ao som de H mudo!)","an",["a","the","—"],"Em 'honest' o H é mudo (som de vogal) → an honest friend!"],
+  ["That red backpack is ___. (da Maria)","Maria's",["of Maria","Marias","Maria"],"Posse de pessoa usa dono + 's."]
+ ],
+ A2:[
+  ["Yesterday we ___ to a cozy restaurant and ___ pasta.","went / ate",["goed / eated","go / eat","went / eated"],"Passados irregulares: go → went, eat → ate."],
+  ["While I ___ to work, I met an old friend.","was walking",["walked","am walking","were walking"],"Ação em andamento interrompida por outra → Past Continuous (was walking)."],
+  ["She is ___ student in our class.","the tallest",["taller","the most tall","most tallest"],"Superlativo de adjetivo curto (1 sílaba): the + -est."],
+  ["I don't have ___ free time this week, only ___ minutes.","much / a few",["many / a little","a few / much","some / any"],"Time = incontável (much); minutes = contável plural (a few)."],
+  ["That phone isn't yours — it's ___!","hers",["her","she","herself"],"Sem substantivo depois, use pronome possessivo: hers."],
+  ["I promised ___ you as soon as I arrive.","to call",["calling","call","called"],"Promise sempre pede 'to + verbo base'."],
+  ["Tomorrow is Sunday, so I ___ wake up early.","don't have to",["mustn't","can't","haven't to"],"Não precisar (opcional) = don't have to; mustn't é proibido!"],
+  ["She finished ___ her essay before dinner.","writing",["to write","write","wrote"],"Finish sempre pede verbo com -ing!"],
+  ["Is your sweater warm ___ for the cold wind?","enough",["too","much","very"],"Enough vem DEPOIS do adjetivo (warm enough)."],
+  ["Next year I ___ travel to another country! (futuro de 'can')","will be able to",["will can","can will","going to can"],"Nunca use 'will can'; use 'will be able to'!"]
+ ],
+ B1:[
+  ["I have lived in this city ___ 2019, ___ seven years.","since / for",["for / since","from / since","since / during"],"Since + ponto inicial (2019); for + duração (seven years)."],
+  ["When we got to the stadium, the band ___ playing.","had already started",["already started","has started","was start"],"Aconteceu ANTES de chegarmos → Past Perfect (had + particípio)."],
+  ["At first it felt weird, but now I'm used to ___ English daily.","speaking",["speak","spoke","speaks"],"Depois de 'be/get used to', o verbo ganha -ing!"],
+  ["If I ___ closer to the beach, I would swim every morning.","lived",["live","would live","had lived"],"Second Conditional (hipótese presente): If + Past Simple, would + verbo."],
+  ["You haven't watched that movie yet, ___?","have you",["haven't you","did you","don't you"],"Frase negativa com 'haven't' → question tag afirmativa 'have you?'."],
+  ["___ the heavy rain, thousands of fans stayed for the show.","Despite",["Although","Even though","However"],"Antes de substantivo ('the heavy rain'), use Despite (sem 'of'!)."],
+  ["We stopped ___ some water because we were thirsty.","to buy",["buying","buy","bought"],"Parou PARA comprar → stop + to + verbo."],
+  ["The lights are off and her car is gone. She ___ be at home.","can't",["mustn't","doesn't","shouldn't"],"Dedução lógica de impossibilidade no presente: can't be."],
+  ["He asked me where ___ from.","I was",["was I","am I","did I be"],"Perguntas no Reported Speech usam ordem normal (sujeito antes do verbo)."],
+  ["It was ___ an inspiring concert that I still remember every song!","such",["so","very","too"],"Com substantivo ('an inspiring concert'), use SUCH."]
+ ],
+ B2:[
+  ["By this time next year, I ___ level B2!","will have completed",["will be completing","completed","have completed"],"Com 'By + tempo futuro', usamos Future Perfect (will have + particípio)."],
+  ["If she had taken the earlier bus, she ___ the meeting.","wouldn't have missed",["wouldn't miss","didn't miss","won't miss"],"Third Conditional: If + had + part., would(n't) have + particípio."],
+  ["If I had saved money last year, I ___ a car now. (Mixed)","would own",["would have owned","owned","will own"],"Mixed Conditional: condição no passado + resultado AGORA (would + base)."],
+  ["I'm exhausted — I ___ stayed up watching series until 3 a.m.!","shouldn't have",["mustn't have","needn't have","can't have"],"Arrependimento/crítica sobre o passado: shouldn't have + particípio."],
+  ["My phone screen cracked, so I'm going to ___ it fixed tomorrow.","get",["make","do","let"],"Causative Form: have/get + objeto + particípio."],
+  ["São Paulo, ___ hosts Lollapalooza Brazil, is huge.","which",["that","what","where"],"Non-defining relative clause (entre vírgulas) NUNCA usa 'that'."],
+  ["___ in 1909, the theater remains a landmark.","Built",["Building","Build","Having build"],"Sentido passivo na Participle Clause → particípio passado (Built)."],
+  ["The concert is believed ___ over 100,000 fans.","to have attracted",["that attracted","attracting","attract"],"Passiva impessoal: sujeito + is believed + to + infinitivo."],
+  ["I wish I ___ taller — I can barely see the stage!","were",["am","will be","would be"],"Desejo sobre o presente com to be: I wish I were..."],
+  ["Never ___ the impact of twenty minutes of daily study.","underestimate",["overestimate","misestimate","disestimate"],"Prefixo 'under-' = de menos (subestimar)."]
+ ],
+ C1:[
+  ["Seldom ___ such genuine enthusiasm in a crowded arena.","have I witnessed",["I have witnessed","did I witnessed","I witnessed"],"Advérbio negativo/restritivo no início exige inversão auxiliar + sujeito."],
+  ["___ I known about the schedule change, I would have left earlier.","Had",["Were","Should","If had"],"3ª condicional invertida sem 'if': Had + sujeito + particípio."],
+  ["It is imperative that every participant ___ on time.","arrive",["arrives","arrived","arriving"],"Mandative Subjunctive: verbo na forma base pura, sem -s."],
+  ["What truly separates fluent speakers ___ their rhythm and nuance.","is",["are","were","being"],"Wh-cleft ('What...') como sujeito concorda no singular: is."],
+  ["She wasn't persuaded by the pitch, and ___ was the board.","neither",["so","either","not"],"Concordância negativa com inversão: neither + auxiliar + sujeito."],
+  ["All vendors must comply ___ strict privacy standards.","with",["to","for","at"],"Preposição dependente fixa: comply with."],
+  ["Chronic sleep deprivation is highly detrimental ___ memory.","to",["for","with","of"],"Preposição dependente fixa: detrimental to."],
+  ["The evidence ___ suggest a link, though further study is needed.","tends to",["proves 100%","forces to","mustn't"],"Hedging acadêmico suaviza afirmações absolutas."],
+  ["After a 14-hour shift, the entire crew felt completely ___.","drained",["very tiredly","sleeped","boring"],"Substituto C1 preciso para 'very tired': drained / exhausted."],
+  ["Admittedly, the transition is costly; ___, the gains outweigh the risks.","however",["despite","although","whereas"],"Entre ponto e vírgula e vírgula, usamos o advérbio conectivo 'however'."]
+ ],
+ C2:[
+  ["___, the committee stands by its original ruling.","Be that as it may",["Be it as that may","That being may","Being as it may"],"Fórmula subjuntiva arcaica fixa (= seja como for)."],
+  ["___ from me to question her meticulous research.","Far be it",["Far is it","Be far it","Far it be"],"Expressão fixa C2: Far be it from me to... (= longe de mim...)."],
+  ["Calling a category-5 hurricane 'a bit breezy' is classic British ___.","understatement",["exaggeration","nominalization","juxtaposition"],"Understatement = atenuação irônica típica do humor britânico."],
+  ["Which word has a POSITIVE connotation for someone careful with money?","thrifty",["stingy","miserly","cheap"],"Thrifty = econômico (elogio); stingy = pão-duro (crítica)."],
+  ["The project succeeded, ___ at a considerably higher cost.","albeit",["although it","despite","notwithstanding that"],"Albeit (= embora) liga diretamente a uma expressão sem verbo conjugado."],
+  ["He never answers directly — he's always ___.","beating around the bush",["hitting the nail on the head","reading between the lines","breaking the ice"],"Beat around the bush = enrolar / fazer rodeios."],
+  ["We must avoid the false ___ between speed and craftsmanship.","dichotomy",["ephemeral","understatement","ubiquity"],"Dichotomy = divisão rígida em dois opostos."],
+  ["In fast casual speech, 'You shoulda called' corresponds in writing to:","You should have called",["You should of called","You should had called","You should to call"],"Nunca escreva 'should of' — a forma escrita padrão é sempre 'should have'!"],
+  ["___ to say, the keynote left the entire auditorium speechless.","Suffice it",["Sufficient it","Suffice that","It suffices that"],"Expressão fixa C2: Suffice it to say (= basta dizer que)."],
+  ["Smartphones have become truly ___ in contemporary urban life.","ubiquitous",["esoteric","ephemeral","stingy"],"Ubiquitous = onipresente."]
+ ]
+};
+
+const EX_FILL={
+ A1:[
+  ["She ___ (be) my best friend.",["is","'s"],"to be (3ª pessoa)","Com he/she/it usamos 'is'."],
+  ["___ (be) you from Brazil?",["are"],"to be (pergunta)","Na pergunta com 'you', o verbo 'are' vai na frente."],
+  ["He ___ (study) English every night.",["studies"],"Simple Present (he)","Consoante + y → troca y por -ies (studies)."],
+  ["I ___ (not / like) cold coffee.",["don't like","do not like"],"Simple Present negativa","Com 'I', negamos com don't + verbo base."],
+  ["___ (do) she work in a hospital?",["does"],"Simple Present pergunta","Com 'she', a pergunta começa com Does."],
+  ["Right now, we ___ (listen) to music.",["are listening","'re listening"],"Present Continuous","Acontecendo agora: are + verbo-ing."],
+  ["There ___ (be) three chairs in the kitchen.",["are"],"There is / There are","No plural (three chairs), usamos 'are'."],
+  ["I need ___ (a/an) umbrella today!",["an"],"Artigo indefinido","'Umbrella' começa com som de vogal → an."],
+  ["___ (not / run) in the corridor!",["don't run","do not run"],"Imperativo negativo","Imperativo negativo usa sempre Don't + verbo base."],
+  ["This is ___ (Ana) notebook.",["ana's"],"Posse com 's","Dono + 's + coisa: Ana's notebook."]
+ ],
+ A2:[
+  ["Yesterday I ___ (go) to the beach.",["went"],"Simple Past irregular","Passado irregular de 'go' é 'went'."],
+  ["We ___ (not / watch) TV last night.",["didn't watch","did not watch"],"Simple Past negativa","Depois de didn't, o verbo volta à forma normal (watch)."],
+  ["___ (do) you buy a new laptop?",["did"],"Simple Past pergunta","Perguntas no passado simples começam com Did."],
+  ["While she ___ (cook), the phone rang.",["was cooking"],"Past Continuous","Ação longa interrompida no passado: was + -ing."],
+  ["This jacket is ___ (cheap) than that one.",["cheaper"],"Comparativo curto","Adjetivo de 1 sílaba ganha -er (cheaper)."],
+  ["It is the ___ (good) song on the album!",["best"],"Superlativo irregular","Good → better → the best!"],
+  ["I enjoy ___ (watch) Friends with subtitles.",["watching"],"Verb + -ing","Enjoy sempre pede verbo com -ing."],
+  ["She decided ___ (learn) English in 2027.",["to learn"],"Verb + to","Decide sempre pede to + infinitivo."],
+  ["Next year I will ___ (be able to) speak fluently.",["be able to"],"Futuro de can","Não existe 'will can'; usamos 'will be able to'."],
+  ["Have you ___ (ever) been to São Paulo?",["ever"],"Present Perfect","Em perguntas sobre experiência de vida usamos 'ever'."]
+ ],
+ B1:[
+  ["I have lived here ___ (for/since) 2020.",["since"],"for vs. since","Ponto de início (2020) usa SINCE; duração usa FOR."],
+  ["When we arrived, the movie had already ___ (start).",["started"],"Past Perfect","Had + particípio passado (started)."],
+  ["If I ___ (have) more time, I would travel more.",["had"],"Second Conditional","If + Past Simple (had), would + verbo."],
+  ["You like Taylor Swift, ___ (question tag)?",["don't you"],"Question Tag","Present Simple afirmativo com 'you' → tag negativa 'don't you'."],
+  ["I'm getting used to ___ (wake) up early.",["waking"],"get used to + -ing","Depois de be/get used to, o verbo leva -ing!"],
+  ["Remember ___ (lock) the door before leaving!",["to lock"],"remember + to","Lembrar de uma tarefa futura usa remember + to."],
+  ["___ (although/despite) the rain, the festival continued.",["despite"],"Although vs. Despite","Antes de substantivo ('the rain') usamos Despite."],
+  ["She ___ (tell) me that she was tired.",["told"],"say vs. tell","Com a pessoa logo depois ('me'), use TELL no passado: told."],
+  ["The album was ___ (record) in Los Angeles.",["recorded"],"Voz Passiva passado","Was + particípio passado (recorded)."],
+  ["It was ___ (so/such) a great night!",["such"],"so vs. such","Com substantivo ('a great night'), usamos SUCH."]
+ ],
+ B2:[
+  ["By June, I will have ___ (finish) twenty units.",["finished"],"Future Perfect","Will have + particípio passado (finished)."],
+  ["If he had studied, he would have ___ (pass) the exam.",["passed"],"Third Conditional","Would have + particípio passado (passed)."],
+  ["I wish I ___ (can) sing like that!",["could"],"I wish (presente)","Depois de I wish, o verbo volta um tempo: can → could."],
+  ["I left my keys inside — I ___ (should / check) my bag!",["should have checked","should've checked"],"Modal Perfeito","Arrependimento no passado: should have + particípio."],
+  ["I need to have my laptop ___ (repair).",["repaired"],"Causative Form","Have/get + objeto + particípio passado (repaired)."],
+  ["___ (build) in 1920, the house still stands.",["built"],"Participle Clause passiva","Sentido passivo usa particípio passado: Built."],
+  ["My sister, ___ (who/that) lives abroad, is visiting.",["who"],"Non-defining Relative","Entre vírgulas para pessoa, use 'who' (nunca 'that')."],
+  ["The ground is wet — it ___ (must / rain) all night.",["must have rained","must've rained"],"Dedução no passado","Certeza sobre o passado: must have + particípio."],
+  ["That concert ticket was completely ___ (predict — negativo).",["unpredictable"],"Word Formation","Prefixo un- + raiz predict + sufixo -able!"],
+  ["If I had saved money, I ___ (be) in Europe now.",["would be","'d be"],"Mixed Conditional","Resultado no presente (now): would + verbo base."]
+ ],
+ C1:[
+  ["Never ___ (have / I) seen such dedication.",["have i"],"Inversão negativa","Advérbio negativo no início → auxiliar antes do sujeito (have I)."],
+  ["Not only ___ (do / she) win, but she broke the record.",["did she"],"Inversão no passado","No passado sem auxiliar, inserimos 'did' antes do sujeito."],
+  ["No sooner had I arrived ___ (than/when) it started to rain.",["than"],"Par fixo C1","No sooner... THAN · Hardly... WHEN."],
+  ["___ (had / we) known earlier, we would have acted.",["had we"],"Condicional invertida","3ª condicional sem 'if': Had we known..."],
+  ["It is essential that he ___ (be) informed immediately.",["be"],"Mandative Subjunctive","No subjuntivo formal, to be fica na forma base pura: be."],
+  ["___ (what/that) I need most right now is sleep.",["what"],"Wh-cleft sentence","Pseudo-cleft começa com WHAT (= o que)."],
+  ["All products must comply ___ (preposição) safety laws.",["with"],"Preposição dependente","Comply exige sempre WITH."],
+  ["Lack of focus is detrimental ___ (preposição) learning.",["to"],"Preposição dependente","Detrimental exige sempre TO."],
+  ["He didn't agree, and ___ (neither/so) did I.",["neither"],"Concordância negativa","Para concordar com negativa: neither + aux + sujeito."],
+  ["If you wish to cancel, please ___ (do so) by Friday.",["do so"],"Substituição formal","'Do so' substitui o verbo + complemento anterior sem repetir."]
+ ],
+ C2:[
+  ["Be ___ (that) as it may, we must move forward.",["that"],"Subjuntivo arcaico","Fórmula fixa: Be that as it may (= seja como for)."],
+  ["___ (suffice) it to say, nobody expected that twist.",["suffice"],"Fórmula formal C2","Suffice it to say (= basta dizer que)."],
+  ["Far ___ (be) it from me to criticize your method.",["be"],"Subjuntivo arcaico","Expressão fixa: Far be it from me to..."],
+  ["The plan worked, ___ (albeit/although) more slowly than hoped.",["albeit"],"Albeit vs. Although","Sem sujeito/verbo conjugado depois → albeit."],
+  ["Come ___ (what) may, I will achieve fluency in 2027!",["what"],"Expressão fixa C2","Come what may (= aconteça o que acontecer)."],
+  ["Calling someone ___ (thrifty/stingy) praises their smart saving.",["thrifty"],"Precisão conotativa","Thrifty = positivo (econômico); stingy = negativo (pão-duro)."],
+  ["Stop beating around the ___ (idiom) and tell me the truth!",["bush"],"Idiom cultural","Beat around the bush = enrolar / fazer rodeios."],
+  ["Missing that train turned out to be a blessing in ___ (idiom).",["disguise"],"Idiom cultural","A blessing in disguise = bênção disfarçada."],
+  ["The problem we saw is just the ___ (idiom) of the iceberg.",["tip"],"Idiom cultural","The tip of the iceberg = a ponta do iceberg."],
+  ["You should ___ (have/of) heard how loud the crowd was!",["have"],"Escrita padrão C2","Na fala soa 'shoulda', mas na escrita é SEMPRE 'should have'!"]
+ ]
+};
+
+const EX_FIX={
+ A1:[
+  ["I have 22 years old.","I am 22 years old.",["I'm 22 years old."],"Idade em inglês usa sempre o verbo to be (am/is/are), nunca 'have'!"],
+  ["She work in a hospital every day.","She works in a hospital every day.",[],"Com he/she/it no Present Simple afirmativo, o verbo ganha -s (works)."],
+  ["He doesn't likes coffee.","He doesn't like coffee.",["He does not like coffee."],"Com doesn't, o verbo principal perde o -s!"],
+  ["I am teacher.","I am a teacher.",["I'm a teacher."],"Antes de profissão no singular, use sempre 'a' ou 'an'."],
+  ["There is two books on the table.","There are two books on the table.",[],"Plural (two books) exige 'There are'."],
+  ["She has two cars reds.","She has two red cars.",[],"Adjetivo vem ANTES do substantivo e nunca vai pro plural!"],
+  ["No run in the house!","Don't run in the house!",["Do not run in the house!"],"Imperativo negativo usa sempre 'Don't + verbo'."],
+  ["I studying English right now.","I am studying English right now.",["I'm studying English right now."],"No Present Continuous, não esqueça o verbo to be (am/is/are)!"]
+ ],
+ A2:[
+  ["Yesterday I goed to the beach.","Yesterday I went to the beach.",[],"'Go' é irregular no passado: went!"],
+  ["I didn't saw that movie.","I didn't see that movie.",["I did not see that movie."],"Depois de didn't, o verbo volta à forma base (see)."],
+  ["This phone is more cheap than mine.","This phone is cheaper than mine.",[],"Adjetivo curto (1 sílaba) recebe -er, não 'more'."],
+  ["She speaks English very good.","She speaks English very well.",[],"Para qualificar um verbo (speaks), use o advérbio irregular 'well'."],
+  ["I enjoy to listen to music.","I enjoy listening to music.",[],"O verbo 'enjoy' sempre pede -ing depois!"],
+  ["Next year I will can travel abroad.","Next year I will be able to travel abroad.",["Next year I'll be able to travel abroad."],"Não existe 'will can' — use 'will be able to'!"],
+  ["Everyone are happy today.","Everyone is happy today.",[],"Pronomes indefinidos (everyone, somebody, nothing) usam verbo no SINGULAR."],
+  ["This coffee isn't enough hot.","This coffee isn't hot enough.",["This coffee is not hot enough."],"'Enough' vem DEPOIS do adjetivo (hot enough)."]
+ ],
+ B1:[
+  ["I have went to London in 2019.","I went to London in 2019.",[],"Tempo definido no passado (in 2019) exige Simple Past (went)!"],
+  ["I live here since 2020.","I have lived here since 2020.",["I've lived here since 2020."],"Algo que começou no passado e continua até hoje pede Present Perfect."],
+  ["If it will rain tomorrow, I will stay home.","If it rains tomorrow, I will stay home.",["If it rains tomorrow, I'll stay home."],"Nunca use 'will' no lado do 'if'!"],
+  ["Despite of the rain, we went out.","Despite the rain, we went out.",["In spite of the rain, we went out."],"'Despite' nunca leva 'of' (ou use 'In spite of')."],
+  ["She said me that she was tired.","She told me that she was tired.",[],"Com a pessoa logo depois do verbo ('me'), use TELL (told me)."],
+  ["I am agree with your idea.","I agree with your idea.",[],"'Agree' é um verbo normal, não adjetivo — sem 'am'!"],
+  ["He asked me where did I live.","He asked me where I lived.",[],"Perguntas indiretas (Reported Speech) usam ordem normal, sem 'did'."],
+  ["I am used to wake up early.","I am used to waking up early.",["I'm used to waking up early."],"Depois de 'be/get used to', o verbo ganha -ing!"]
+ ],
+ B2:[
+  ["If I would have money, I would travel.","If I had money, I would travel.",["If I had money, I'd travel."],"Não use 'would' na oração do 'if'!"],
+  ["I should studied more for the test.","I should have studied more for the test.",["I should've studied more for the test."],"Modal no passado precisa de 'have + particípio'."],
+  ["São Paulo, that is huge, is in Brazil.","São Paulo, which is huge, is in Brazil.",[],"Orações explicativas entre vírgulas (non-defining) não aceitam 'that'."],
+  ["I cut my hair at the salon yesterday.","I had my hair cut at the salon yesterday.",["I got my hair cut at the salon yesterday."],"Quando outra pessoa faz o serviço por você, use Causative (had my hair cut)."],
+  ["Building in 1920, the house is historic.","Built in 1920, the house is historic.",[],"Sentido passivo na Participle Clause usa particípio passado (Built)."],
+  ["He mustn't have stolen it — he was with me!","He can't have stolen it — he was with me!",["He couldn't have stolen it — he was with me!"],"Impossibilidade lógica no passado usa 'can't have', nunca 'mustn't have'."],
+  ["This bridge built in 1950.","This bridge was built in 1950.",[],"Voz passiva exige 'to be + particípio' (was built)."],
+  ["The book was written for Machado de Assis.","The book was written by Machado de Assis.",[],"O agente da voz passiva usa sempre 'by'!"]
+ ],
+ C1:[
+  ["Never I have seen such a beautiful show.","Never have I seen such a beautiful show.",[],"Advérbio negativo no início exige inversão auxiliar + sujeito (have I)."],
+  ["No sooner had I arrived when it rained.","No sooner had I arrived than it rained.",[],"Par fixo: No sooner... THAN (Hardly... WHEN)."],
+  ["It is essential that he completes the form.","It is essential that he complete the form.",[],"Subjuntivo formal: forma base pura, sem -s (complete)."],
+  ["Hadn't I known, I would have failed.","Had I not known, I would have failed.",[],"Em condicionais invertidas negativas, 'not' nunca contrai!"],
+  ["All teams must comply to the new rules.","All teams must comply with the new rules.",[],"Preposição dependente fixa: comply WITH."],
+  ["I can't figure out it.","I can't figure it out.",["I cannot figure it out."],"Em phrasal verbs separáveis, pronomes (it/them) vão obrigatoriamente no meio!"],
+  ["She wasn't ready, and neither I was.","She wasn't ready, and neither was I.",[],"Depois de 'neither', inverte-se auxiliar + sujeito (neither was I)."],
+  ["I look forward to see you in March.","I look forward to seeing you in March.",[],"Em 'look forward to', 'to' é preposição → verbo seguinte ganha -ing!"]
+ ],
+ C2:[
+  ["It worked, albeit it was slow.","It worked, albeit slowly.",["It worked, although it was slow."],"'Albeit' não leva sujeito + verbo conjugado; ligue direto a advérbio/adjetivo."],
+  ["You should of told me earlier!","You should have told me earlier!",["You should've told me earlier!"],"'Should of' é erro de grafia — o correto é sempre 'should have'."],
+  ["Don't beat around the tree!","Don't beat around the bush!",[],"Idiom fixo: beat around the bush (= enrolar)."],
+  ["That's just the top of the iceberg.","That's just the tip of the iceberg.",[],"Idiom fixo: the TIP of the iceberg."],
+  ["She's very stingy — I admire how well she saves!","She's very thrifty — I admire how well she saves!",[],"Conotação positiva = thrifty (econômica); stingy é crítica (pão-duro)."],
+  ["That I really need is a long rest.","What I really need is a long rest.",[],"Wh-cleft de foco começa com WHAT (= o que), nunca That."],
+  ["It was late, however, we kept going.","It was late; however, we kept going.",["It was late. However, we kept going."],"Duas orações independentes ligadas por 'however' pedem ponto ou ponto e vírgula (;)."],
+  ["Far is it from me to judge you.","Far be it from me to judge you.",[],"Expressão fixa subjuntiva: Far BE it from me to..."]
+ ]
+};
+
+const EX_TRANS={
+ A1:[
+  ["Eu sou estudante e moro no Brasil.","I am a student and I live in Brazil.",["I'm a student and I live in Brazil."],"Lembre do 'a' antes de 'student' e do sujeito 'I'!"],
+  ["Ela não gosta de café.","She doesn't like coffee.",["She does not like coffee."],"Com 'she', negativa no Simple Present = doesn't + verbo sem -s."],
+  ["Você gosta de música?","Do you like music?",[],"Pergunta no Simple Present com 'you' começa com 'Do'."],
+  ["Tem um banco ao lado do parque.","There is a bank next to the park.",["There's a bank next to the park."],"'Tem' de existir = There is; ao lado de = next to."],
+  ["Eu estou estudando inglês agora.","I am studying English right now.",["I'm studying English now.","I am studying English now.","I'm studying English right now."],"Acontecendo agora = Present Continuous (am + -ing)."],
+  ["Quantos anos você tem?","How old are you?",[],"Idade usa sempre o verbo to be!"],
+  ["Este é o livro da Ana.","This is Ana's book.",[],"Posse de pessoa: Ana's book."],
+  ["Não desista!","Don't give up!",["Do not give up!"],"Imperativo negativo (Don't) + phrasal verb (give up)."]
+ ],
+ A2:[
+  ["Ontem eu fui à praia com meus amigos.","Yesterday I went to the beach with my friends.",["I went to the beach with my friends yesterday."],"Passado irregular de go = went."],
+  ["Você viu aquele filme?","Did you see that movie?",["Did you watch that movie?"],"Pergunta no Simple Past: Did + sujeito + verbo base."],
+  ["Esta camisa é mais barata do que aquela.","This shirt is cheaper than that one.",["This shirt is cheaper than that."],"Comparativo curto (-er) + than."],
+  ["Eu vou viajar em março.","I am going to travel in March.",["I'm going to travel in March."],"Plano decidido = be going to; mês sempre com inicial maiúscula!"],
+  ["Eu gosto de ouvir música em inglês.","I enjoy listening to music in English.",["I like listening to music in English."],"Enjoy/like + -ing + 'listen to'."],
+  ["Você não precisa trabalhar amanhã.","You don't have to work tomorrow.",["You do not have to work tomorrow."],"Não precisar = don't have to."],
+  ["Ela fala inglês muito bem.","She speaks English very well.",[],"Advérbio de modo de 'good' = well."],
+  ["Não temos tempo suficiente hoje.","We don't have enough time today.",["We do not have enough time today."],"Enough vem ANTES de substantivo (enough time)."]
+ ],
+ B1:[
+  ["Eu nunca vi neve.","I have never seen snow.",["I've never seen snow."],"Experiência de vida = Present Perfect (have never + particípio)."],
+  ["Você já foi para outro país?","Have you ever been to another country?",["Have you ever gone to another country?"],"Have you ever been to...?"],
+  ["Eu costumava ser muito tímido(a).","I used to be very shy.",[],"Hábito/estado passado que mudou = used to."],
+  ["Se chover amanhã, vou ficar em casa.","If it rains tomorrow, I will stay home.",["If it rains tomorrow, I'll stay home.","If it rains tomorrow, I'll stay at home."],"First Conditional: If + presente (sem will!), will + verbo."],
+  ["Apesar da chuva, o show foi incrível.","Despite the rain, the show was amazing.",["In spite of the rain, the show was amazing.","Despite the rain, the show was awesome."],"Despite (sem 'of'!) + substantivo."],
+  ["Ela me disse que estava cansada.","She told me that she was tired.",["She told me she was tired."],"Reported Speech: tell + pessoa (told me) + passado (was)."],
+  ["Aquele é o amigo que me ajudou.","That is the friend who helped me.",["That's the friend who helped me.","That is the friend that helped me."],"Relative clause com 'who' para pessoa."],
+  ["Na verdade, eu percebi que era fácil.","Actually, I realized it was easy.",["Actually, I realized that it was easy."],"Falsos cognatos corretos: actually (na verdade) e realize (perceber)!"]
+ ],
+ B2:[
+  ["Se eu tivesse mais tempo, eu viajaria mais.","If I had more time, I would travel more.",["If I had more time, I'd travel more."],"Second Conditional: If + past, would + base."],
+  ["Se ela tivesse estudado, teria passado na prova.","If she had studied, she would have passed the exam.",["If she had studied, she would have passed the test."],"Third Conditional: If + had + part., would have + part."],
+  ["Eu devia ter começado a estudar antes.","I should have started studying earlier.",["I should've started studying earlier.","I should have started to study earlier."],"Arrependimento passado: should have + particípio."],
+  ["Eu mandei consertar meu celular ontem.","I had my phone fixed yesterday.",["I got my phone fixed yesterday.","I had my phone repaired yesterday."],"Causative Form: have/get + objeto + particípio."],
+  ["Até junho, eu terei terminado este nível.","By June, I will have finished this level.",["By June, I'll have finished this level.","By June, I will have completed this level."],"Future Perfect: By + prazo, will have + particípio."],
+  ["Queria poder falar inglês fluentemente.","I wish I could speak English fluently.",[],"I wish + could (desejo sobre o presente)."],
+  ["Essa ponte foi construída em 1950.","This bridge was built in 1950.",[],"Voz Passiva no passado: was + particípio (built)."],
+  ["Ele não pode ter esquecido — eu lembrei ele hoje!","He can't have forgotten — I reminded him today!",["He couldn't have forgotten — I reminded him today!"],"Impossibilidade no passado: can't have + particípio."]
+ ],
+ C1:[
+  ["Nunca vi um show tão incrível.","Never have I seen such an amazing show.",["Never have I seen such an incredible show."],"Inversão negativa enfática: Never + have + I + particípio."],
+  ["Não só ela venceu, como também bateu o recorde.","Not only did she win, but she also broke the record.",[],"Inversão com Not only: did + sujeito + verbo base."],
+  ["Se eu soubesse antes, teria te avisado.","Had I known earlier, I would have warned you.",["Had I known earlier, I would have told you."],"Condicional invertida sem 'if': Had I known..."],
+  ["É essencial que ele chegue no horário.","It is essential that he arrive on time.",["It is essential that he be on time."],"Mandative Subjunctive: forma base pura (sem -s)."],
+  ["O que eu mais preciso agora é descanso.","What I need most right now is rest.",["What I need most now is rest."],"Wh-cleft sentence para ênfase."],
+  ["Todas as empresas devem cumprir as regras.","All companies must comply with the rules.",[],"Preposição dependente fixa: comply with."],
+  ["Concordo com você até certo ponto.","I agree with you to some extent.",[],"Expressão de hedging: to some extent."],
+  ["Os benefícios superam os riscos.","The benefits outweigh the risks.",[],"Verbo C1: outweigh (superar em peso/valor)."]
+ ],
+ C2:[
+  ["Seja como for, precisamos continuar.","Be that as it may, we must continue.",["Be that as it may, we need to move forward."],"Subjuntivo arcaico: Be that as it may."],
+  ["Basta dizer que todos ficaram impressionados.","Suffice it to say, everyone was impressed.",[],"Fórmula fixa C2: Suffice it to say."],
+  ["Aconteça o que acontecer, vou alcançar a fluência.","Come what may, I will achieve fluency.",["Come what may, I'll achieve fluency."],"Fórmula fixa C2: Come what may."],
+  ["A tecnologia é uma faca de dois gumes.","Technology is a double-edged sword.",[],"Idiom cultural: a double-edged sword."],
+  ["Pare de enrolar e me diga a verdade.","Stop beating around the bush and tell me the truth.",[],"Idiom cultural: beat around the bush."],
+  ["Foi uma vitória, embora pequena.","It was a victory, albeit a small one.",[],"Uso preciso de 'albeit' sem verbo conjugado."],
+  ["Aquilo foi apenas a ponta do iceberg.","That was just the tip of the iceberg.",["That was merely the tip of the iceberg."],"Idiom: the tip of the iceberg."],
+  ["Longe de mim questionar a sua decisão.","Far be it from me to question your decision.",[],"Fórmula fixa C2: Far be it from me to..."]
+ ]
+};
+
+const EX_ORDER={
+ A1:[
+  ["Where are you from?","De onde você é?","Wh-word + verbo to be + sujeito + preposição no final!"],
+  ["She studies English every day.","Ela estuda inglês todo dia.","Ordem SVO: Sujeito + Verbo (-s) + Objeto + Tempo."],
+  ["Do you like Taylor Swift?","Você gosta da Taylor Swift?","Auxiliar 'Do' + sujeito + verbo base + objeto."],
+  ["There are two parks near here.","Há dois parques aqui perto.","There are + quantidade + substantivo + lugar."],
+  ["I am studying English right now.","Estou estudando inglês agora.","Sujeito + am + verbo-ing + objeto + tempo."],
+  ["She has two cute white cats.","Ela tem dois gatos brancos fofos.","Adjetivos (cute white) vêm ANTES do substantivo (cats)."],
+  ["Open your notebook and don't worry!","Abra seu caderno e não se preocupe!","Imperativo afirmativo + imperativo negativo com don't."],
+  ["My name is Ana and I am from Brazil.","Meu nome é Ana e eu sou do Brasil.","Apresentação clássica com to be."]
+ ],
+ A2:[
+  ["Yesterday we went to the beach.","Ontem fomos à praia.","Marcador de tempo + sujeito + passado irregular + lugar."],
+  ["Did you watch that movie last night?","Você assistiu àquele filme ontem à noite?","Did + sujeito + verbo base + objeto + tempo."],
+  ["This shirt is cheaper than that one.","Esta camisa é mais barata que aquela.","Comparativo: adjetivo-er + than."],
+  ["I am going to travel in March.","Vou viajar em março.","Futuro planejado: am going to + verbo + mês."],
+  ["I enjoy listening to indie music.","Eu gosto de ouvir música indie.","Enjoy + verbo-ing + listen to."],
+  ["We don't have enough time today.","Não temos tempo suficiente hoje.","Enough vem ANTES do substantivo (enough time)."],
+  ["She learned English all by herself.","Ela aprendeu inglês totalmente sozinha.","'All by herself' = completamente sozinha."],
+  ["Next year I will be able to speak well.","Ano que vem vou conseguir falar bem.","Futuro de can = will be able to + advérbio 'well'."]
+ ],
+ B1:[
+  ["Have you ever been to another country?","Você já foi a outro país?","Present Perfect pergunta: Have + sujeito + ever + particípio."],
+  ["I have lived here since 2020.","Eu moro aqui desde 2020.","Present Perfect + since + ano."],
+  ["If it rains we will stay home.","Se chover, vamos ficar em casa.","First Conditional: If + presente, will + verbo."],
+  ["Despite the rain the show was amazing.","Apesar da chuva, o show foi incrível.","Despite + substantivo (sem 'of'!)."],
+  ["You are coming to the festival aren't you?","Você vai ao festival, não vai?","Frase afirmativa + question tag negativa."],
+  ["I am getting used to speaking English.","Estou me acostumando a falar inglês.","Get used to + verbo com -ing."],
+  ["She told me that she was tired.","Ela me disse que estava cansada.","Reported Speech: told + pessoa + passado."],
+  ["That is the band whose songs I love.","Aquela é a banda cujas músicas eu amo.","Relative clause de posse com 'whose'."]
+ ],
+ B2:[
+  ["If I were you I would accept the offer.","Se eu fosse você, aceitaria a oferta.","Second Conditional elegante com 'were'."],
+  ["By June I will have finished this level.","Até junho, terei terminado este nível.","Future Perfect: will have + particípio."],
+  ["I should have started studying much earlier.","Eu devia ter começado a estudar bem antes.","Modal Perfeito de arrependimento: should have + particípio."],
+  ["I had my laptop fixed yesterday.","Mandei consertar meu notebook ontem.","Causative: had + objeto + particípio."],
+  ["Built in 1920 the theater still stands.","Construído em 1920, o teatro ainda está de pé.","Participle Clause passiva no início da frase."],
+  ["He can't have forgotten about the concert.","Ele não pode ter esquecido do show.","Dedução negativa no passado: can't have + particípio."],
+  ["It is believed that sleep improves memory.","Acredita-se que o sono melhora a memória.","Passiva impessoal: It is believed that..."],
+  ["I wish I could travel every month.","Queria poder viajar todo mês.","Desejo presente: I wish + could."]
+ ],
+ C1:[
+  ["Never have I seen such a passionate crowd.","Nunca vi uma plateia tão apaixonada.","Inversão negativa: Never + have + I + particípio."],
+  ["Not only did she win she inspired everyone.","Não só ela venceu, como inspirou todo mundo.","Inversão com Not only + did + sujeito + base."],
+  ["Had I known earlier I would have called.","Se eu soubesse antes, teria ligado.","3ª condicional invertida sem 'if'."],
+  ["It is essential that everyone be informed.","É essencial que todos sejam informados.","Mandative Subjunctive com forma base 'be'."],
+  ["What matters most is daily consistency.","O que mais importa é constância diária.","Wh-cleft sentence dando foco ao final."],
+  ["All teams must comply with safety rules.","Todas as equipes devem cumprir regras de segurança.","Preposição dependente: comply with."],
+  ["She wasn't convinced and neither was I.","Ela não ficou convencida e nem eu.","Concordância negativa invertida: neither was I."],
+  ["The long-term benefits far outweigh the costs.","Os benefícios de longo prazo superam muito os custos.","Collocation formal C1: far outweigh."]
+ ],
+ C2:[
+  ["Be that as it may we must continue.","Seja como for, precisamos continuar.","Subjuntivo arcaico fixo no início."],
+  ["Suffice it to say the concert was unforgettable.","Basta dizer que o show foi inesquecível.","Expressão fixa C2: Suffice it to say."],
+  ["Far be it from me to judge your choice.","Longe de mim julgar sua escolha.","Fórmula fixa: Far be it from me to..."],
+  ["Come what may I will reach fluency.","Aconteça o que acontecer, alcançarei a fluência.","Fórmula fixa de determinação: Come what may."],
+  ["The plan worked albeit slower than expected.","O plano funcionou, embora mais devagar que o esperado.","Albeit conectando diretamente sem verbo."],
+  ["Stop beating around the bush right now.","Pare de enrolar agora mesmo.","Idiom cultural: beat around the bush."],
+  ["What we saw was just the tip of the iceberg.","O que vimos foi só a ponta do iceberg.","Wh-cleft + idiom cultural combinados."],
+  ["Calling that storm windy is an understatement.","Chamar aquela tempestade de ventinho é um eufemismo.","Conceito de understatement britânico."]
+ ]
+};
+
+const EX_TALK={
+ A1:[
+  ["Hi! What is your name and where are you from?","Oi! Qual é o seu nome e de onde você é?","Use: My name is... and I am from...","My name is Iris and I am from Brazil."],
+  ["What do you usually do in the morning?","O que você costuma fazer de manhã?","Use Simple Present: I wake up..., I have breakfast...","I wake up at seven, have coffee, and study English."],
+  ["What foods or drinks do you like and dislike?","Quais comidas ou bebidas você gosta e não gosta?","Use: I like... / I don't like...","I love pasta and coffee, but I don't like fish."],
+  ["What can you do well?","O que você sabe fazer bem?","Use: I can... very well.","I can cook well and I can sing along to pop songs."],
+  ["What are you going to do this weekend?","O que você vai fazer neste fim de semana?","Use: This weekend I am going to...","This weekend I am going to relax and watch Friends."]
+ ],
+ A2:[
+  ["What did you do last weekend?","O que você fez no último fim de semana?","Use Simple Past (went, watched, visited, stayed).","Last weekend I stayed home, listened to music, and studied English."],
+  ["What is your favorite band or singer, and why?","Qual é sua banda ou cantora favorita, e por quê?","Use 'because' e adjetivos (amazing, easy, catchy).","I love Taylor Swift because her lyrics are clear and tell great stories."],
+  ["Describe your neighborhood in two or three sentences.","Descreva seu bairro em duas ou três frases.","Use: There is... / There are... / next to...","My neighborhood is quiet. There is a bakery on the corner and there are two parks nearby."],
+  ["Have you ever been to a big concert or festival?","Você já foi a um grande show ou festival?","Use: Yes, I have... / No, I haven't yet, but I'm going to...","I haven't been yet, but I am going to Lollapalooza in March!"],
+  ["Compare two cities or two series you know.","Compare duas cidades ou duas séries que você conhece.","Use comparativos (-er than / more ... than).","Friends is funnier than many new shows, and the episodes are shorter."]
+ ],
+ B1:[
+  ["How has studying English changed your routine?","Como estudar inglês mudou sua rotina?","Use Present Perfect / Present Perfect Continuous.","I have been studying every day, and now I understand much more in songs."],
+  ["What is something you used to do as a kid?","O que é algo que você costumava fazer quando criança?","Use: When I was a kid, I used to...","When I was a kid, I used to play outside every afternoon."],
+  ["What would you do if you won a free trip anywhere?","O que você faria se ganhasse uma viagem grátis para qualquer lugar?","Use Second Conditional: If I won..., I would go to...","If I won a free trip, I would visit London and New York."],
+  ["Tell me about a series or movie you recommend.","Me conte sobre uma série ou filme que você recomenda.","Use relative clauses (who/which) e opinião.","I recommend Friends, which is a classic sitcom about six friends who live in New York."],
+  ["What advice would you give to someone starting English from zero?","Que conselho você daria para alguém começando inglês do zero?","Use should / shouldn't / try + -ing.","You should study a little every day and try listening to songs you already love."]
+ ],
+ B2:[
+  ["Tell me about yourself in English (interview style)!","Fale sobre você em inglês (estilo entrevista)!","Presente → Passado/Projeto → Futuro/Meta.","I'm currently studying tech and building personal projects. My goal for 2027 is to reach fluency in English so I can work globally."],
+  ["What is something you wish you had learned earlier?","O que é algo que você gostaria de ter aprendido antes?","Use: I wish I had... / If I had..., I would...","I wish I had started practicing speaking out loud much earlier."],
+  ["Where do you see yourself by the end of 2027?","Onde você se vê até o final de 2027?","Use Future Perfect (By the end of 2027, I will have...).","By the end of 2027, I will have finished my English trail and gained confidence speaking with anyone."],
+  ["What are the pros and cons of studying online?","Quais são os prós e contras de estudar online?","Use: On the one hand... On the other hand...","On the one hand, online study gives flexibility; on the other hand, it requires daily discipline."],
+  ["Describe a small setback that turned out well.","Descreva um contratempo que acabou dando certo.","Use Past Continuous + Past Simple ou Third Conditional.","When my schedule got super busy, I switched to 20-minute daily sessions and ended up being way more consistent."]
+ ],
+ C1:[
+  ["To what extent can AI help or hinder language learners?","Até que ponto a IA ajuda ou atrapalha quem aprende idiomas?","Use hedging (to some extent, tends to, arguably).","To some extent, AI provides instant feedback and practice, though learners still need authentic human interaction."],
+  ["How can teams foster innovation without burning out?","Como equipes podem fomentar inovação sem sofrer burnout?","Use collocations C1 (foster innovation, detrimental to, mitigate).","Clear boundaries mitigate burnout, whereas realistic timelines foster sustainable innovation."],
+  ["Give an emphatic statement about your favorite habit.","Faça uma frase enfática sobre seu hábito favorito.","Tente usar inversão (Never have I... / Not only...) ou Cleft (What matters most is...).","What matters most to me is consistency — never have I seen a habit pay off like daily listening."],
+  ["Would you have chosen a different path had you known more earlier?","Você teria escolhido outro caminho se soubesse mais antes?","Use condicional invertida (Had I known...).","Had I known how fun learning through music could be, I would have started years ago."],
+  ["Why is it essential that leaders communicate transparently?","Por que é essencial que líderes se comuniquem com transparência?","Use subjuntivo (It is essential that...) e vocabulário formal.","It is essential that leaders acknowledge uncertainty openly so teams can reach a consensus."]
+ ],
+ C2:[
+  ["Do you think digital fame is a blessing or a double-edged sword?","Você acha que a fama digital é uma bênção ou faca de dois gumes?","Use idioms (double-edged sword, ephemeral, albeit).","Digital fame is undeniably a double-edged sword: exciting, albeit fleeting and intensely scrutinizing."],
+  ["How does tone or understatement change a message across cultures?","Como o tom ou o understatement mudam uma mensagem entre culturas?","Mencione nuance, read the room, understatement.","True fluency requires reading the room — hearing 'not ideal' in London often carries far more weight than the literal words."],
+  ["Comment on a false dichotomy you notice in modern work or study.","Comente uma falsa dicotomia que você nota no trabalho ou nos estudos.","Use dichotomy, pragmatic, be that as it may.","People treat fun and discipline as opposites; be that as it may, that's a false dichotomy — enjoying music makes study effortless."],
+  ["When is it worth throwing caution to the wind?","Quando vale a pena deixar a cautela de lado e arriscar?","Use throw caution to the wind, blessing in disguise.","Sometimes throwing caution to the wind on a scary opportunity turns out to be a blessing in disguise."],
+  ["What distinguishes textbook English from true cultural fluency?","O que distingue inglês de livro da verdadeira fluência cultural?","Use nuanced, catch on, deadpan, suffice it to say.","Suffice it to say, textbooks teach structure, while living speech reveals humor, rhythm, and subtle cultural subtext."]
+ ]
+};
+
+const EX_WRITE={
+ A1:[
+  ["Meu cartão de apresentação","Apresente-se: nome, idade (com to be!), cidade, o que você faz e 2 coisas que ama.",20,["my name","am","love"],"Hi! My name is Iris. I am from Brazil and I am studying technology. I love music and series, and I study English every day!"],
+  ["Meu quarto favorito da casa","Descreva seu quarto ou sala usando 'there is / there are' e 3 adjetivos antes de substantivos.",25,["there is","there are","my"],"My bedroom is small and cozy. There is a big bed next to the window and there are two shelves with my books. My desk is clean and white."],
+  ["Um sábado perfeito","Conte o que você normalmente faz no sábado (Present Simple + always/sometimes).",25,["always","sometimes","on Saturday"],"On Saturday, I always wake up late and drink hot coffee. Sometimes I watch Friends or listen to Taylor Swift in the afternoon. In the evening, I relax with my family."],
+  ["O que estou fazendo agora","Descreva o que está acontecendo à sua volta neste exato momento (Present Continuous).",25,["am","is","right now"],"Right now I am sitting at my desk and practicing English. Music is playing softly, and I am learning new words for 2027!"]
+ ],
+ A2:[
+  ["Um dia inesquecível no passado","Conte um passeio, viagem ou festa especial que você viveu (Simple Past regular e irregular).",40,["went","was","had"],"Last summer I went to the beach with my friends. The weather was sunny and warm. We swam in the ocean, ate delicious food, and took a lot of photos. We had an unforgettable day!"],
+  ["Meu plano até 21 de março","Escreva sobre seus planos para os próximos meses usando 'going to' e 'will be able to'.",40,["going to","will be able to","March"],"I am going to study English for thirty minutes every day until March 21st. I am going to practice songs by Malcolm Todd and The Neighbourhood so I will be able to sing along at Lollapalooza!"],
+  ["Comparando duas coisas que amo","Compare duas séries, duas bandas ou duas comidas usando comparativos e superlativos.",40,["than","better","the best"],"Taylor Swift's lyrics are clearer than many rock songs, which makes them easier for beginners. The Neighbourhood has a cooler indie vibe, and Sweater Weather is one of the best songs to sing with a crowd."],
+  ["Carta para um amigo sobre saúde e rotina","Dê 4 conselhos para um amigo estressado usando should, shouldn't, have to e enough.",40,["should","enough","don't have to"],"Hi friend! You shouldn't work late every night. You should sleep enough hours and drink more water. Tomorrow is Saturday, so you don't have to rush — just rest and listen to calm music!"]
+ ],
+ B1:[
+  ["Experiências que quero viver","Conte 2 experiências que você já teve e 2 que nunca teve ainda (Present Perfect: already, never, yet).",50,["have","never","yet"],"I have already started my 2027 fluency project and I have learned dozens of new expressions. I have never traveled abroad yet, and I have never seen snow, so visiting another country is my biggest dream!"],
+  ["Como eu mudei nos últimos anos","Compare quem você costumava ser (used to) com o que você está se acostumando a fazer hoje (getting used to).",50,["used to","getting used to","however"],"A few years ago, I used to feel nervous whenever I heard English. However, I started watching Friends and listening to indie music daily. Now I am getting used to thinking directly in English!"],
+  ["Se eu pudesse viajar amanhã...","Responda onde você iria e o que faria se ganhasse passagens grátis (Second Conditional).",50,["if I","would","where"],"If I won free plane tickets tomorrow, I would travel to New York, where Friends takes place! I would walk through Central Park, visit museums, and try speaking English with locals everywhere."],
+  ["Resenha da minha série ou álbum favorito","Escreva uma mini-resenha usando voz passiva (was released/filmed) e conectivos (although/despite).",55,["was","despite","however"],"Friends was filmed decades ago; however, it still makes millions of people laugh every day. Despite being an older sitcom, its everyday dialogues are super useful for learning natural expressions."]
+ ],
+ B2:[
+  ["Carta para o meu eu de dezembro de 2027","Escreva usando Future Perfect (will have...) e Future Continuous (will be...) sobre sua evolução.",65,["will have","will be","by"],"Dear future me, by December 2027, I will have completed all my English study milestones and watched entire seasons without Portuguese subtitles. This time next year, I will be speaking with confidence in interviews and travels!"],
+  ["Um arrependimento e uma lição","Conte algo que você gostaria de ter feito diferente (Third Conditional + I wish / should have).",65,["should have","if I had","wish"],"Looking back, I wish I had practiced speaking out loud earlier. If I had worried less about making mistakes, I would have gained confidence much faster. I should have trusted daily consistency from day one!"],
+  ["Prós e contras do trabalho remoto","Analise o tema com argumentos equilibrados usando On the other hand, Take into account e Causative ou Participle.",70,["on the other hand","take into account","pros and cons"],"Remote work brings clear pros and cons. Saving hours of daily commuting, professionals gain time for health and study. On the other hand, companies must take team connection into account so nobody feels isolated."],
+  ["Minha resposta para entrevista internacional","Escreva um parágrafo profissional usando o método STAR sobre um desafio que você resolveu.",70,["situation","result","clarify"],"During a tight study project, I realized our notes were scattered across folders. To clarify our workflow, I organized everything into a single structured web guide. As a result, studying became faster and far more consistent."]
+ ],
+ C1:[
+  ["Mini-Essay: Tecnologia e Atenção","Escreva 1 parágrafo argumentativo C1 com tese, contra-argumento (Admittedly... however...) e AWL (mitigate, coherent).",95,["admittedly","mitigate","however"],"In light of constant digital notifications, protecting deep focus has become a defining challenge of modern study. Admittedly, smartphones offer instant access to dictionaries and audio; however, unmanaged alerts are detrimental to retention. Implementing a coherent distraction-free routine can effectively mitigate cognitive fatigue."],
+  ["Inversão e Condicional Formal","Escreva uma breve recomendação executiva usando inversão (Not only / Never) e condicional sem 'if' (Had / Should).",90,["not only","should","acknowledge"],"We must acknowledge that consistent communication defines high-performing teams. Not only does transparent feedback prevent misunderstandings, but it also fosters innovation. Should any obstacle emerge during the rollout, leaders ought to address it swiftly rather than postponing difficult conversations."],
+  ["E-mail Formal em Inglês","Escreva um e-mail executivo solicitando alinhamento de prazo com 'With regard to', 'comply with' e 'do so'.",90,["with regard to","comply with","do so"],"Dear Team, I am writing with regard to next week's release schedule. To comply with our quality guidelines, we need two additional days to iron out minor discrepancies. If you approve this adjustment, we will promptly do so and deliver a comprehensive final report by Friday. Kind regards."],
+  ["Substituindo palavras genéricas","Reescreva a ideia de 'um dia muito cansativo e estressante que terminou muito bem' usando vocabulário C1 preciso.",90,["drained","ultimately","outweigh"],"After back-to-back deadlines, I felt completely drained and nearly livid when a last-minute glitch appeared. Nevertheless, the team reached a consensus rapidly and resolved the issue. Ultimately, the pride of shipping quality work far outweighed a grueling afternoon."]
+ ],
+ C2:[
+  ["Editorial: Fluência na Era da Tradução Instantânea","Escreva um mini-editorial usando Be that as it may / Suffice it to say, pontuação retórica (; ou —) e precisão lexical.",110,["be that as it may","dichotomy","ephemeral"],"Instant translation tools promise effortless communication across borders. Be that as it may, treating language learning as obsolete rests on a false dichotomy — software translates words, not human rapport. Suffice it to say, nuance, humor, and genuine trust endure long after ephemeral apps fade."],
+  ["O Poder das Entrelinhas e Conotações","Escreva uma reflexão usando pares conotativos (assertive/pushy ou thrifty/stingy) e idioms culturais (read between the lines, double-edged sword).",110,["assertive","read between the lines","double-edged sword"],"Precision in language is a double-edged sword: a single adjective can elevate or undermine an argument. Calling a negotiator assertive conveys poise, whereas labeling them pushy breeds resentment. Culturally fluent speakers learn to read between the lines — sensing where confidence ends and arrogance begins."],
+  ["Carta Poética com Ritmo Retórico","Escreva um texto estilizado sobre aprender um idioma, usando Cleft Sentence, 'albeit' e um fragmento intencional.",105,["what","albeit","come what may"],"What transforms a foreign language from noise into music is patience. Quiet, stubborn, daily patience. Every stumbled sentence marks progress — albeit an imperfect one. Come what may, those who keep showing up eventually stop translating and simply start living in the language."],
+  ["Inglês Formal vs. Inglês Vivo","Compare o registro erudito e o inglês espontâneo das séries/shows usando 'nuance', 'understatement' e 'read the room'.",110,["nuance","understatement","read the room"],"Mastering textbook grammar is merely the tip of the iceberg; calling spoken English 'slightly different' from formal prose would be a generous understatement. True C2 fluency means gliding between scholarly precision and deadpan humor — always reading the room and embracing every cultural nuance."]
+ ]
+};
+</script>
+
+
+<script>
 "use strict";
 /* ============================ UTILITÁRIOS ============================ */
 const $=(s,el=document)=>el.querySelector(s);
@@ -2159,8 +2615,8 @@ const GOALS={
 
 /* ============================== ESTADO ============================== */
 const STORE="fluentpath_v1";
-function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
-function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});return m;}}catch(e){}return d;}
+function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
+function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});return m;}}catch(e){}return d;}
 let S=load();
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}}
 
@@ -2193,6 +2649,7 @@ function complete(ctx,score){
  const xp=Math.round(10+score*10);
  const min=Math.min(40,Math.max(1,Math.round((Date.now()-ctx.start)/60000)));
  if(key&&(!S.done[key]||score>S.done[key].score))S.done[key]={score,date:today()};
+ if(ctx.exMode&&ctx.exCount){S.exDone=S.exDone||{total:0};S.exDone[ctx.exMode]=(S.exDone[ctx.exMode]||0)+ctx.exCount;S.exDone.total=(S.exDone.total||0)+ctx.exCount;}
  addXP(xp,ctx.skill,min,true);
  S.log.push({d:today(),k:key,skill:ctx.skill,xp,score:Math.round(score*100)/100,first});
  save();
@@ -2256,7 +2713,7 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
 function celebrate(msg){toast(msg,"ok",5000);confetti();sfx("win");}
 function ring(pct,size=120,stroke=12,label,sub){const r=(size-stroke)/2,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,pct))/100),h=size/2;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block;margin:auto"><defs><linearGradient id="rg${size}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d62828"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#1b7a43"/></linearGradient></defs><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--card2)" stroke-width="${stroke}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="url(#rg${size})" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${h} ${h})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="${sub?"46%":"52%"}" text-anchor="middle" dominant-baseline="middle" font-size="${size/5.2}" font-weight="800" fill="var(--text)">${label??Math.round(pct)+"%"}</text>${sub?`<text x="50%" y="67%" text-anchor="middle" font-size="${Math.max(12,size/10)}" fill="var(--muted)">${sub}</text>`:""}</svg>`;}
 function statCard(e,v,l,small){return `<div class="card stat"><div class="row" style="flex-wrap:nowrap"><span class="sic">${e}</span><div style="min-width:0"><div class="v ${small?"vs":""}">${v}</div><div class="l">${l}</div></div></div></div>`;}
-function lvChip(id){return `<span class="chip" style="background:${LEVEL[id].color};color:#fff">${id}</span>`;}
+function lvChip(id){return LEVEL[id]?`<span class="chip" style="background:${LEVEL[id].color};color:#fff">${id}</span>`:`<span class="chip" style="background:var(--primary);color:#fff">${esc(id)}</span>`;}
 function updateSide(){const el=$("#sideStats");if(!el||!S.profile)return;el.innerHTML=`<div class="row between small"><b>⭐ ${S.xp} XP</b><b>🔥 ${streak()}</b></div><div class="tiny muted mt1">Hoje: ${todayXP()} / ${goal()} XP</div><div class="bar mt1"><div style="width:${Math.min(100,todayXP()/goal()*100)}%"></div></div>`;}
 function toggleTheme(){S.settings.theme=S.settings.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.settings.theme;save();}
 function initSnow(){const box=$("#snow");if(!box||box.childElementCount)return;const glyphs=["❄","❅","❆","✦"];box.innerHTML=[...Array(38)].map((_,i)=>{const left=(i*2.65+Math.random()*2.5)%99,dur=8+Math.random()*10,del=-Math.random()*18,sz=13+Math.random()*11,dr=((Math.random()-.5)*70).toFixed(0);return `<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;--drift:${dr}px">${glyphs[i%glyphs.length]}</span>`;}).join("");}
@@ -2266,7 +2723,7 @@ function download(name,content,type){const a=document.createElement("a");a.href=
 
 /* ============================= NAVEGAÇÃO ============================ */
 let CTX=null;
-const VIEWS={home:renderHome,trail:renderTrail,theory:renderTheory,immerse:renderImmerse,plan:renderPlan,cards:renderCards,practice:renderPractice,progress:renderProgress,settings:renderSettings};
+const VIEWS={home:renderHome,trail:renderTrail,theory:renderTheory,exercises:renderExercises,immerse:renderImmerse,plan:renderPlan,cards:renderCards,practice:renderPractice,progress:renderProgress,settings:renderSettings};
 function go(v){stopAll();closeModal();if(!S.profile)return onboarding();CTX=null;$$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));VIEWS[v]();updateSide();window.scrollTo(0,0);}
 function backFrom(){stopAll();if(CTX&&CTX.back)CTX.back();else go("home");}
 
@@ -2290,7 +2747,7 @@ function renderHome(){
   <div class="card stat center fade unit" onclick="go('cards')"><div style="font-size:2.4rem">🃏</div><div class="v">${cardsToday}</div><div class="l">flashcards para hoje</div></div>
   <div class="card stat center fade unit" onclick="go('plan')"><div style="font-size:2.4rem">${ps.diff<0?"⚠️":"✅"}</div><div class="v vs">${ps.diff<0?ps.behind+" atividade(s) atrasada(s)":ps.diff>=baseTasks()?"Adiantado(a) 🚀":"Em dia"}</div><div class="l">status do plano</div></div>
  </div>
- <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm" onclick="openFreeChecker()">✨ Corretor de Frases</button><button class="btn sm" onclick="go('theory')">📚 Teoria & Guias</button><button class="btn sm primary" onclick="go('immerse')">🎤 Músicas & Letras</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
+ <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm primary" onclick="go('exercises')">📝 Exercícios</button><button class="btn sm" onclick="openFreeChecker('home')">✨ Corretor</button><button class="btn sm" onclick="go('theory')">📚 Teoria</button><button class="btn sm" onclick="go('immerse')">🎤 Músicas</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
  <div class="grid g2 mt">
   <div class="card fade"><div class="row between"><h3>📋 Plano de hoje</h3><span class="chip">${tp.done.length}/${tp.study?tp.done.length+tp.items.length:0} atividades</span></div>${todayHtml}</div>
   <div class="card fade"><h3>🧭 Continue sua trilha</h3>${nxt?`<div class="row mt1" style="flex-wrap:nowrap"><div style="font-size:2.6rem">${nxt.u.icon}</div><div style="flex:1;min-width:0">${lvChip(nxt.u.level)} <b>${esc(nxt.u.title)}</b><div class="small muted">${esc(nxt.u.pt)}</div><div class="bar mt1"><div style="width:${unitProgress(nxt.u)*100}%"></div></div></div></div><div class="row mt"><button class="btn primary" onclick="startActivity('${nxt.u.id}','${nxt.k}',()=>go('home'))">▶ ${SKILLS[nxt.k].e} ${SKILLS[nxt.k].n}</button><button class="btn" onclick="openUnit('${nxt.u.id}')">Ver unidade</button></div>`:`<div class="empty"><div class="e">🏆</div>Você concluiu toda a trilha! Continue revisando com flashcards e treinos livres.</div>`}
@@ -2325,7 +2782,7 @@ function startActivity(uid,skill,back){
  if(skill==="vocab")addUnitCards(u);
  ACT[skill](ctx);window.scrollTo(0,0);
 }
-function head(ctx){const u=ctx.unit,sk=SKILLS[ctx.skill];return `<div class="act-head fade"><button class="btn ghost" onclick="backFrom()">← Voltar</button><div style="flex:1;min-width:180px"><div class="muted small">${u?`${lvChip(u.level)} ${u.icon} ${esc(u.title)}`:"⚡ Treino livre"}</div><h2 style="margin:4px 0 0">${sk.e} ${sk.n}</h2></div>${u?`<button class="btn sm" onclick="peekTheory('${u.id}')">📚 Ver teoria</button>`:""}</div>`;}
+function head(ctx){const u=ctx.unit,sk=SKILLS[ctx.skill]||{e:"📝",n:"Exercícios"};const realU=u&&UNIT[u.id];return `<div class="act-head fade"><button class="btn ghost" onclick="backFrom()">← Voltar</button><div style="flex:1;min-width:180px"><div class="muted small">${u?`${lvChip(u.level)} ${u.icon} ${esc(u.title)}`:ctx.sub||"⚡ Treino livre"}</div><h2 style="margin:4px 0 0">${ctx.title||`${sk.e} ${sk.n}`}</h2></div>${realU?`<button class="btn sm" onclick="peekTheory('${u.id}')">📚 Ver teoria</button>`:""}</div>`;}
 
 /* ============================= TEORIA ============================= */
 function toggleVideo(uid){
@@ -2509,11 +2966,12 @@ function renderCorrectionHTML(res,orig){
  <div class="corr-box"><div class="row between"><b>✨ Versão corrigida da sua frase:</b><div class="row">${sayBtn(res.corrected,"🔊 Ouvir")}<button class="say" data-say="${esc(res.corrected)}" data-rate="0.7">🐢 Devagar</button></div></div><div class="mt1" style="font-size:1.06rem;font-weight:600">“${esc(res.corrected)}”</div></div>
  <div class="tiny muted mt1">${res.usedApi?`Correção automática com <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> + detector de erros comuns de brasileiros.`:"Verificação offline ativa (online a correção fica ainda mais completa via LanguageTool!)."}</div></div>`;
 }
-function openFreeChecker(){
+function openFreeChecker(backView="practice"){
  stopAll();closeModal();
- $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="practice"));
+ const backLbl={exercises:"Exercícios",home:"Início",practice:"Praticar"}[backView]||"Praticar";
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===backView));
  updateSide();
- main(`<div class="act-head fade"><button class="btn ghost" onclick="go('practice')">← Voltar para Praticar</button><div><div class="muted small">✨ Correção automática online + dicas para brasileiros</div><h2 style="margin:4px 0 0">✍️ Corretor Livre de Frases em Inglês</h2></div></div>
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('${backView}')">← Voltar para ${backLbl}</button><div><div class="muted small">✨ Correção automática online + dicas para brasileiros</div><h2 style="margin:4px 0 0">✍️ Corretor Livre de Frases em Inglês</h2></div></div>
  <div class="card fade"><p class="small muted" style="margin-top:0">Escreva qualquer frase, legenda, e-mail ou diário em inglês! O app destaca cada erro de gramática ou ortografia, explica como melhorar e mostra a versão corrigida com áudio 🔊.</p>
  <textarea id="fc_txt" placeholder="Ex.: Yesterday I goed to the park and I have 20 years old. She don't like rain!"></textarea>
  <div class="row mt"><button class="btn primary" id="fc_go">✨ Corrigir meu inglês</button><button class="btn" id="fc_ex">🧪 Testar com frase de exemplo</button><button class="btn ghost" id="fc_clr">Limpar</button></div>
@@ -3364,6 +3822,362 @@ function renderImmerse(tab){
  }
  main(`<div class="page-title"><div><h1>🎬 Imersão · Séries & Música</h1><p class="muted">Traga o inglês para as coisas que você já ama — aprender cantando e assistindo fixa muito mais!</p></div></div>
  <div class="t-tabs"><button class="btn ${IMM_TAB==="music"?"primary":""}" onclick="renderImmerse('music')">🎵 Música & Missão Lolla</button><button class="btn ${IMM_TAB==="series"?"primary":""}" onclick="renderImmerse('series')">📺 Estudar com Séries (Friends)</button></div>${body}`);
+}
+
+/* ============================ EXERCÍCIOS ============================ */
+let EX_LV=null,EX_CNT=10,EX_WRITE_LIST=[];
+function exLvList(lv){return lv==="ALL"?LV:[lv];}
+function exLvLabel(lv){return lv==="ALL"?"Todos os níveis (A1–C2)":`${lv} · ${LEVEL[lv].name}`;}
+function exBump(mode,n=1){S.exDone=S.exDone||{total:0};S.exDone[mode]=(S.exDone[mode]||0)+n;S.exDone.total=(S.exDone.total||0)+n;save();}
+function exCtx(skill,mode,title,sub,restart,unit=null,exCount=0){const ctx={unit,skill,free:true,exMode:mode,exCount,title,sub,start:Date.now(),back:()=>go("exercises"),restart};CTX=ctx;return ctx;}
+function exFillSentence(prompt,ans){
+ const parts=String(ans).split(/\s*\/\s*/);let k=0;
+ let s=String(prompt).replace(/___\s*(?:\([^)]*\))?/g,()=>parts[k++]??parts[0]??"");
+ s=s.replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
+ return s?s.charAt(0).toUpperCase()+s.slice(1):"";
+}
+function exCounts(lv){
+ const ls=exLvList(lv),us=ls.flatMap(l=>LEVEL[l].units);
+ const theory=ls.reduce((a,l)=>a+(EX_THEORY[l]?.length||0),0)+us.reduce((a,u)=>a+u.quiz.length,0);
+ const fill=ls.reduce((a,l)=>a+(EX_FILL[l]?.length||0),0);
+ const fix=ls.reduce((a,l)=>a+(EX_FIX[l]?.length||0),0);
+ const trans=ls.reduce((a,l)=>a+(EX_TRANS[l]?.length||0),0);
+ const order=ls.reduce((a,l)=>a+(EX_ORDER[l]?.length||0),0);
+ const talk=ls.reduce((a,l)=>a+(EX_TALK[l]?.length||0),0);
+ const speak=us.reduce((a,u)=>a+u.speak.length,0);
+ const write=ls.reduce((a,l)=>a+(EX_WRITE[l]?.length||0),0)+us.length;
+ const listen=us.reduce((a,u)=>a+u.listen.length,0);
+ const vocab=us.reduce((a,u)=>a+u.vocab.length,0);
+ return{theory,fill,fix,trans,order,talk,speak,write,listen,vocab,total:theory+fill+fix+trans+order+talk+speak+write+listen+vocab};
+}
+function renderExercises(lv,cnt){
+ if(lv)EX_LV=lv;else if(!EX_LV)EX_LV=S.profile?.level||"A1";
+ if(cnt)EX_CNT=cnt;
+ const c=exCounts(EX_LV),allC=exCounts("ALL"),doneTotal=S.exDone?.total||0;
+ const lvColor=EX_LV==="ALL"?"var(--primary)":LEVEL[EX_LV].color;
+ main(`<div class="card hero fade"><div class="row between"><div style="flex:1;min-width:250px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">📝 Banco Gigante A1 → C2</span><h1 style="margin:6px 0 4px">Central de Exercícios</h1><p style="opacity:.93;margin:0;max-width:650px"><b>${allC.total.toLocaleString("pt-BR")} exercícios</b> de teoria, estrutura, fala, escuta e escrita para <b>todos os níveis</b> — tudo liberado e com <b>correção real automática</b>!</p></div><div class="center" style="min-width:130px"><div style="font-size:2.3rem;font-weight:800">${doneTotal}</div><div class="small" style="opacity:.9">exercícios resolvidos</div><div class="tiny mt1" style="opacity:.85">🎯 ${c.total.toLocaleString("pt-BR")} neste filtro</div></div></div></div>
+ <div class="card mt fade"><div class="row between"><div><b class="small">🎯 Escolha o nível:</b><div class="row mt1">${["ALL",...LV].map(k=>`<button class="btn sm ${EX_LV===k?"primary":""}" onclick="renderExercises('${k}')">${k==="ALL"?"✨ Todos (A1–C2)":k+" · "+LEVEL[k].name}</button>`).join("")}</div></div><div><b class="small">🔢 Questões por rodada:</b><div class="row mt1">${[5,10,15,20].map(n=>`<button class="btn sm ${EX_CNT===n?"primary":""}" onclick="renderExercises(null,${n})">${n}</button>`).join("")}</div></div></div><div class="tiny muted mt1">Filtro ativo: <b style="color:${lvColor}">${exLvLabel(EX_LV)}</b> · ${c.total.toLocaleString("pt-BR")} exercícios prontos para treinar agora!</div></div>
+
+ <h2 class="mt2">📐 Teóricos & Estrutura <span class="small muted">(com explicação comentada)</span></h2>
+ <div class="grid ex-g3">
+  <div class="card ex-card fade" onclick="startExTheory()"><div><div class="row between"><span class="emoji">📐</span><span class="ex-tag">${c.theory} questões</span></div><h3 class="mt1" style="margin-bottom:4px">Múltipla Escolha Teórica</h3><p class="small muted" style="margin:0">Gramática e estruturas do ${EX_LV==="ALL"?"A1 ao C2":EX_LV}, com explicação detalhada e áudio da frase correta.</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.theory||0} feitas</span><span class="ex-tag g">Correção comentada</span></div></div>
+  <div class="card ex-card fade" onclick="startExFill()"><div><div class="row between"><span class="emoji">✏️</span><span class="ex-tag">${c.fill} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Complete Digitando</h3><p class="small muted" style="margin:0">Preencha a lacuna com o verbo, preposição ou estrutura certa — sem alternativas para chutar!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.fill||0} feitas</span><span class="ex-tag g">Aceita contrações</span></div></div>
+  <div class="card ex-card fade" onclick="startExFix()"><div><div class="row between"><span class="emoji">🔎</span><span class="ex-tag">${c.fix} desafios</span></div><h3 class="mt1" style="margin-bottom:4px">Caça-Erros (Corrija!)</h3><p class="small muted" style="margin:0">Encontre e reescreva frases com erros clássicos de brasileiros. Conferido pelo corretor real!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.fix||0} feitas</span><span class="ex-tag w">Corretor real</span></div></div>
+  <div class="card ex-card fade" onclick="startExTrans()"><div><div class="row between"><span class="emoji">🔀</span><span class="ex-tag">${c.trans} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Traduza (PT → EN)</h3><p class="small muted" style="margin:0">Passe frases do português para o inglês e receba correção gramatical e ortográfica na hora.</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.trans||0} feitas</span><span class="ex-tag w">Corretor real</span></div></div>
+  <div class="card ex-card fade" onclick="startExOrder()"><div><div class="row between"><span class="emoji">🧩</span><span class="ex-tag">${c.order} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Monte a Frase</h3><p class="small muted" style="margin:0">Clique nas palavras na ordem certa para treinar a estrutura natural do inglês sem travar.</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.order||0} feitas</span><span class="ex-tag g">Ordem + áudio</span></div></div>
+  <div class="card ex-card fade" onclick="startExVocab()"><div><div class="row between"><span class="emoji">🗂️</span><span class="ex-tag">${c.vocab} palavras</span></div><h3 class="mt1" style="margin-bottom:4px">Vocabulário Intensivo</h3><p class="small muted" style="margin:0">Maratona de significados, tradução, áudio e frases com todas as palavras do nível escolhido.</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.vocab||0} feitas</span><span class="ex-tag g">Com áudio</span></div></div>
+ </div>
+
+ <h2 class="mt2">🗣️ Fala, Escrita & Escuta <span class="small muted">(com correção automática real!)</span></h2>
+ <div class="grid ex-g2">
+  <div class="card ex-card fade" onclick="startExTalk()" style="border-color:var(--primary)"><div><div class="row between"><span class="emoji">🗣️</span><span class="ex-tag">${c.talk} conversas</span></div><h3 class="mt1" style="margin-bottom:4px">Conversação Falada com Correção</h3><p class="small muted" style="margin:0">O app faz uma pergunta real em inglês. Você <b>responde falando no microfone</b> (ou digitando), e o corretor analisa e corrige sua gramática + mostra resposta modelo!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.talk||0} respondidas</span><span class="ex-tag w">🎤 Microfone + Corretor</span></div></div>
+  <div class="card ex-card fade" onclick="startExSpeak()"><div><div class="row between"><span class="emoji">🎤</span><span class="ex-tag">${c.speak} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Treino Intensivo de Pronúncia</h3><p class="small muted" style="margin:0">Ouça a frase modelo (normal ou devagar), repita no microfone e veja cada palavra em <b>verde ou vermelho</b> com nota de pronúncia!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.speak||0} treinadas</span><span class="ex-tag g">Nota palavra a palavra</span></div></div>
+  <div class="card ex-card fade" onclick="startExWrite()" style="border-color:var(--pine)"><div><div class="row between"><span class="emoji">✍️</span><span class="ex-tag">${c.write} propostas</span></div><h3 class="mt1" style="margin-bottom:4px">Escrita Guiada com Correção Real</h3><p class="small muted" style="margin:0">Escolha entre ${c.write} temas de redação (do cartão de apresentação A1 ao editorial C2) e receba correção via LanguageTool + dicas para brasileiros!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.write||0} textos</span><span class="ex-tag w">LanguageTool + BR</span></div></div>
+  <div class="card ex-card fade" onclick="startExListen()"><div><div class="row between"><span class="emoji">🎧</span><span class="ex-tag">${c.listen} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Ditado Intensivo (Listening)</h3><p class="small muted" style="margin:0">Treine o ouvido com frases sorteadas do nível: escreva o que ouvir e confira palavra por palavra o que acertou!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.listen||0} frases</span><span class="ex-tag g">Normal e 🐢 devagar</span></div></div>
+ </div>
+
+ <div class="card mt2 fade" style="border-left:5px solid var(--primary)"><div class="row between"><div><h3 style="margin:0">✨ Quer testar uma frase SUA (legenda, e-mail ou diário)?</h3><p class="small muted" style="margin:4px 0 0">Use o Corretor Livre para corrigir qualquer texto em inglês em tempo real, com explicação e áudio.</p></div><button class="btn primary" onclick="openFreeChecker('exercises')">✨ Abrir Corretor Livre</button></div></div>`);
+}
+
+function startExTheory(){
+ stopAll();closeModal();
+ const ls=exLvList(EX_LV);
+ const pool=[];
+ ls.forEach(l=>{
+  (EX_THEORY[l]||[]).forEach(q=>pool.push({lv:l,uid:null,utitle:"Banco Extra "+l,prompt:q[0],correct:q[1],wrong:q[2],explain:q[3]}));
+  LEVEL[l].units.forEach(u=>u.quiz.forEach(q=>pool.push({lv:l,uid:u.id,utitle:u.title,prompt:q[0],correct:q[1],wrong:q[2],explain:q[3]})));
+ });
+ const qs=sample(pool,Math.min(EX_CNT,pool.length)).map(x=>{const o=shuffle([x.correct,...x.wrong]);return{...x,options:o,answer:o.indexOf(x.correct)};});
+ const ctx=exCtx("grammar","theory","📐 Múltipla Escolha Teórica",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExTheory);
+ let i=0,ok=0;
+ const show=()=>{const q=qs[i];
+  const promptHtml=esc(q.prompt).replace(/___/g,"<span class='blank'>___</span>");
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="chip">${esc(q.utitle)}</span>${q.uid?`<button class="btn sm ghost" onclick="peekTheory('${q.uid}')">📚 Ver teoria</button>`:""}</div><span class="muted small">Questão ${i+1} de ${qs.length} · ✅ ${ok}</span></div>
+   <div class="qtext">${promptHtml}</div>
+   <div>${q.options.map((o,j)=>`<button class="opt" data-j="${j}"><span class="kbd">${j+1}</span> ${esc(o)}</button>`).join("")}</div>
+   <div id="fb"></div></div>`);
+  $$(".opt").forEach(b=>b.onclick=()=>ans(+b.dataset.j));
+  KEYH=e=>{const n=+e.key;if(n>=1&&n<=q.options.length)ans(n-1);};
+ };
+ const ans=j=>{KEYH=null;const q=qs[i],good=j===q.answer;if(good)ok++;S.stats.answered++;if(good)S.stats.correct++;exBump("theory");
+  $$(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.answer)b.classList.add("correct");else if(k===j)b.classList.add("wrong");});
+  sfx(good?"ok":"bad");
+  const full=q.prompt.includes("___")?exFillSentence(q.prompt,q.correct):"";
+  $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?pick(PRAISE):`Quase! A resposta certa é “${esc(q.correct)}”.`}</b>${q.explain?`<div class="small mt1">💡 ${esc(q.explain)}</div>`:""}${full?`<div class="small mt1">🔊 Frase completa: <b>${esc(full)}</b> ${sayBtn(full)}</div>`:""}</div><button class="btn primary" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
+  const nx=$("#nx");nx.focus();nx.onclick=()=>{i++;i<qs.length?show():result(ctx,ok/qs.length);};
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExFill(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>(EX_FILL[l]||[]).map(q=>({lv:l,sent:q[0],accepted:q[1],hint:q[2],explain:q[3]})));
+ const qs=sample(pool,Math.min(EX_CNT,pool.length));
+ const ctx=exCtx("grammar","fill","✏️ Complete Digitando",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExFill);
+ let i=0,ok=0;
+ const show=()=>{const q=qs[i];
+  const sHtml=esc(q.sent).replace(/___/g,"<span class='blank'>_____</span>");
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="chip">💡 ${esc(q.hint)}</span></div><span class="muted small">Frase ${i+1} de ${qs.length} · ✅ ${ok}</span></div>
+   <div class="qtext">${sHtml}</div>
+   <input id="ex_in" placeholder="Digite apenas o que falta na lacuna..." autocomplete="off" spellcheck="false">
+   <div class="row mt"><button class="btn primary" id="chk">Verificar</button><button class="btn ghost" id="skip">Não sei 😅</button></div>
+   <div id="fb"></div></div>`);
+  const inp=$("#ex_in");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter"&&$("#chk"))$("#chk").click();};
+  const check=val=>{
+   const uNorm=norm(val).join(" "),good=!!uNorm&&q.accepted.some(a=>norm(a).join(" ")===uNorm);
+   if(good)ok++;S.stats.answered++;if(good)S.stats.correct++;exBump("fill");
+   inp.disabled=true;$("#chk")?.remove();$("#skip")?.remove();sfx(good?"ok":"bad");
+   const full=exFillSentence(q.sent,q.accepted[0]);
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?pick(PRAISE):`Quase! A resposta certa é “${esc(q.accepted[0])}”.`}</b>${!good&&val.trim()?`<div class="small mt1">❌ Você digitou: <span class="bad-t">${esc(val.trim())}</span></div>`:""}<div class="small mt1">💡 ${esc(q.explain)}</div><div class="small mt1">🔊 Frase completa: <b>${esc(full)}</b> ${sayBtn(full)} <button class="say" data-say="${esc(full)}" data-rate="0.7">🐢</button></div></div><button class="btn primary" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
+   const nx=$("#nx");nx.focus();nx.onclick=()=>{i++;i<qs.length?show():result(ctx,ok/qs.length);};
+  };
+  $("#chk").onclick=()=>{if(!inp.value.trim())return toast("Digite sua resposta primeiro 🙂","warn");check(inp.value);};
+  $("#skip").onclick=()=>check("");
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExFix(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>(EX_FIX[l]||[]).map(q=>({lv:l,wrong:q[0],model:q[1],extra:q[2]||[],explain:q[3]})));
+ const qs=sample(pool,Math.min(EX_CNT,pool.length));
+ const ctx=exCtx("writing","fix","🔎 Caça-Erros (Corrija a Frase)",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExFix);
+ let i=0;const scores=[];
+ const show=()=>{const q=qs[i];
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="ex-tag w">Corretor real ativo</span></div><span class="muted small">Desafio ${i+1} de ${qs.length}</span></div>
+   <p class="muted small mt">Esta frase tem um erro de inglês. Reescreva a frase inteira corrigida abaixo:</p>
+   <div class="wrong-box">❌ ${esc(q.wrong)}</div>
+   <div class="row mt1"><button class="btn sm ghost" id="cp">📋 Copiar frase errada para editar</button></div>
+   <input id="ex_in" class="mt1" placeholder="Escreva aqui a frase corrigida em inglês..." autocomplete="off" spellcheck="false">
+   <div class="row mt"><button class="btn primary" id="chk">✨ Verificar correção</button><button class="btn ghost" id="skip">Ver resposta 😅</button></div>
+   <div id="fb"></div></div>`);
+  const inp=$("#ex_in");inp.focus();
+  $("#cp").onclick=()=>{inp.value=q.wrong;inp.focus();};
+  inp.onkeydown=e=>{if(e.key==="Enter"&&$("#chk")&&!$("#chk").disabled)$("#chk").click();};
+  const check=async val=>{
+   const clean=val.trim(),btn=$("#chk");
+   if(btn){btn.disabled=true;btn.textContent="🔎 Analisando...";}
+   inp.disabled=true;$("#skip")?.remove();$("#cp")?.remove();
+   const targets=[q.model,...q.extra],un=norm(clean);
+   let bestM={score:0,flags:[],tgt:norm(q.model)};
+   targets.forEach(t=>{const tn=norm(t),m=lcs(tn,un);if(m.score>bestM.score)bestM={...m,tgt:tn};});
+   const exact=!!un.length&&targets.some(t=>norm(t).join(" ")===un.join(" "));
+   const corr=!exact&&clean.length>=3?await checkEnglish(clean):null;
+   let sc=0;
+   if(exact)sc=1;
+   else if(corr&&corr.issues.length===0&&bestM.score>=0.78)sc=0.92;
+   else sc=Math.max(0,bestM.score-(corr?Math.min(0.25,corr.issues.length*0.08):0));
+   scores.push(sc);S.stats.answered++;if(sc>=0.85)S.stats.correct++;exBump("fix");
+   btn?.remove();sfx(sc>=0.85?"ok":"bad");
+   const cls=sc>=0.85?"ok":sc>=0.55?"warn":"bad";
+   const title=exact?"Corrigiu certinho! 🎉":sc>=0.85?"Ótima correção! 🌟":sc>=0.55?"Quase lá! Veja o detalhe 👀":"Veja como corrigir essa frase 💪";
+   $("#fb").innerHTML=`<div class="fb ${cls}"><b>${title}</b> (${Math.round(sc*100)}%)${!exact&&clean?`<div class="mt1">${colorWords(bestM.tgt,bestM.flags)}</div>`:""}<div class="small mt1">💡 <b>Por que estava errada:</b> ${esc(q.explain)}</div><div class="small mt1">✅ <b>Frase correta:</b> ${esc(q.model)} ${sayBtn(q.model)} <button class="say" data-say="${esc(q.model)}" data-rate="0.7">🐢</button></div></div>${corr?renderCorrectionHTML(corr,clean):""}<button class="btn primary mt1" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
+   const nx=$("#nx");nx.focus({preventScroll:true});nx.onclick=()=>{i++;i<qs.length?show():result(ctx,scores.reduce((a,b)=>a+b,0)/scores.length);};
+  };
+  $("#chk").onclick=()=>{if(!inp.value.trim())return toast("Escreva a frase corrigida primeiro 🙂","warn");check(inp.value);};
+  $("#skip").onclick=()=>check("");
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExTrans(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>(EX_TRANS[l]||[]).map(q=>({lv:l,pt:q[0],model:q[1],extra:q[2]||[],tip:q[3]})));
+ const qs=sample(pool,Math.min(EX_CNT,pool.length));
+ const ctx=exCtx("writing","trans","🔀 Traduza (PT → EN)",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExTrans);
+ let i=0;const scores=[];
+ const show=()=>{const q=qs[i];
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="ex-tag w">Corretor real ativo</span></div><span class="muted small">Frase ${i+1} de ${qs.length}</span></div>
+   <div class="muted small mt">🇧🇷 Traduza para o inglês:</div>
+   <div class="qtext">“${esc(q.pt)}”</div>
+   <div id="tipbox"></div>
+   <input id="ex_in" placeholder="Escreva sua tradução em inglês..." autocomplete="off" spellcheck="false">
+   <div class="row mt"><button class="btn primary" id="chk">✨ Corrigir minha tradução</button><button class="btn sm" id="tipbtn">💡 Ver dica</button><button class="btn ghost" id="skip">Ver resposta 😅</button></div>
+   <div id="fb"></div></div>`);
+  const inp=$("#ex_in");inp.focus();
+  $("#tipbtn").onclick=()=>{$("#tipbox").innerHTML=`<div class="example small">💡 <b>Dica:</b> ${esc(q.tip)}</div>`;$("#tipbtn").remove();};
+  inp.onkeydown=e=>{if(e.key==="Enter"&&$("#chk")&&!$("#chk").disabled)$("#chk").click();};
+  const check=async val=>{
+   const clean=val.trim(),btn=$("#chk");
+   if(btn){btn.disabled=true;btn.textContent="🔎 Corrigindo...";}
+   inp.disabled=true;$("#skip")?.remove();$("#tipbtn")?.remove();
+   const targets=[q.model,...q.extra],un=norm(clean);
+   let bestM={score:0,flags:[],tgt:norm(q.model)};
+   targets.forEach(t=>{const tn=norm(t),m=lcs(tn,un);if(m.score>bestM.score)bestM={...m,tgt:tn};});
+   const exact=!!un.length&&targets.some(t=>norm(t).join(" ")===un.join(" "));
+   const corr=!exact&&clean.length>=3?await checkEnglish(clean):null;
+   let sc=0;
+   if(exact)sc=1;
+   else if(corr&&corr.issues.length===0&&bestM.score>=0.72)sc=0.92;
+   else sc=Math.max(0,bestM.score-(corr?Math.min(0.25,corr.issues.length*0.07):0));
+   scores.push(sc);S.stats.answered++;if(sc>=0.8)S.stats.correct++;exBump("trans");
+   btn?.remove();sfx(sc>=0.8?"ok":"bad");
+   const cls=sc>=0.8?"ok":sc>=0.5?"warn":"bad";
+   const title=exact?"Tradução perfeita! 🌟":sc>=0.8?"Ótima tradução! 💪":sc>=0.5?"Quase lá! Compare com o modelo 👀":"Veja o modelo em inglês 👇";
+   $("#fb").innerHTML=`<div class="fb ${cls}"><b>${title}</b> (${Math.round(sc*100)}%)${!exact&&clean?`<div class="mt1">${colorWords(bestM.tgt,bestM.flags)}</div>`:""}<div class="small mt1">✅ <b>Modelo sugerido:</b> ${esc(q.model)} ${sayBtn(q.model)} <button class="say" data-say="${esc(q.model)}" data-rate="0.7">🐢</button></div><div class="small mt1">💡 ${esc(q.tip)}</div></div>${corr?renderCorrectionHTML(corr,clean):""}<button class="btn primary mt1" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
+   const nx=$("#nx");nx.focus({preventScroll:true});nx.onclick=()=>{i++;i<qs.length?show():result(ctx,scores.reduce((a,b)=>a+b,0)/scores.length);};
+  };
+  $("#chk").onclick=()=>{if(!inp.value.trim())return toast("Escreva sua tradução primeiro 🙂","warn");check(inp.value);};
+  $("#skip").onclick=()=>check("");
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExOrder(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>(EX_ORDER[l]||[]).map(q=>({lv:l,sentence:q[0],pt:q[1],explain:q[2]})));
+ const qs=sample(pool,Math.min(EX_CNT,pool.length));
+ const ctx=exCtx("grammar","order","🧩 Monte a Frase",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExOrder);
+ let i=0,ok=0;
+ const show=()=>{const q=qs[i];
+  const words=q.sentence.split(/\s+/);
+  let bank=shuffle(words.map((w,idx)=>({w,idx})));
+  if(words.length>1&&bank.map(x=>x.w).join(" ")===words.join(" "))[bank[0],bank[1]]=[bank[1],bank[0]];
+  let picked=[],locked=false;
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="chip">Ordem das palavras</span></div><span class="muted small">Frase ${i+1} de ${qs.length} · ✅ ${ok}</span></div>
+   <div class="muted small mt">🇧🇷 Monte em inglês:</div>
+   <div class="qtext">“${esc(q.pt)}”</div>
+   <div class="word-slot" id="slot"></div>
+   <div class="word-bank" id="bank"></div>
+   <div class="row mt"><button class="btn primary" id="chk">Verificar frase</button><button class="btn sm" id="clr">↺ Limpar</button><button class="btn ghost" id="skip">Não sei 😅</button></div>
+   <div id="fb"></div></div>`);
+  const draw=()=>{
+   const sl=$("#slot"),bk=$("#bank");
+   sl.innerHTML=picked.length?picked.map((bi,pos)=>`<button class="wchip placed" data-pos="${pos}" ${locked?"disabled":""}>${esc(bank[bi].w)}</button>`).join(""):`<span class="muted small">Clique nas palavras abaixo para montar a frase...</span>`;
+   bk.innerHTML=bank.map((item,bi)=>`<button class="wchip ${picked.includes(bi)?"used":""}" data-bi="${bi}" ${locked?"disabled":""}>${esc(item.w)}</button>`).join("");
+   if(!locked){
+    $$("#slot .wchip").forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.pos,1);draw();});
+    $$("#bank .wchip").forEach(b=>b.onclick=()=>{const bi=+b.dataset.bi;if(!picked.includes(bi)){picked.push(bi);draw();}});
+   }
+  };
+  const check=skip=>{
+   locked=true;
+   const built=skip?"":picked.map(bi=>bank[bi].w).join(" ");
+   const tgt=norm(q.sentence),got=norm(built),m=lcs(tgt,got),good=!skip&&tgt.join(" ")===got.join(" ");
+   if(good)ok++;S.stats.answered++;if(good)S.stats.correct++;exBump("order");
+   draw();$("#slot").classList.add(good?"ok":"bad");$("#chk")?.remove();$("#clr")?.remove();$("#skip")?.remove();
+   sfx(good?"ok":"bad");
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?"Ordem perfeita! 🌟":"Quase! Confira a ordem natural em inglês:"}</b>${!good&&built?`<div class="mt1">${colorWords(tgt,m.flags)}</div>`:""}<div class="small mt1">✅ <b>${esc(q.sentence)}</b> ${sayBtn(q.sentence)} <button class="say" data-say="${esc(q.sentence)}" data-rate="0.7">🐢</button></div><div class="small mt1">💡 ${esc(q.explain)}</div></div><button class="btn primary" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
+   const nx=$("#nx");nx.focus();nx.onclick=()=>{i++;i<qs.length?show():result(ctx,ok/qs.length);};
+  };
+  $("#clr").onclick=()=>{picked=[];draw();};
+  $("#chk").onclick=()=>{if(!picked.length)return toast("Clique nas palavras para montar a frase primeiro 🙂","warn");check(false);};
+  $("#skip").onclick=()=>check(true);
+  draw();
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExTalk(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>(EX_TALK[l]||[]).map(q=>({lv:l,qEn:q[0],qPt:q[1],hint:q[2],sample:q[3]})));
+ const qs=sample(pool,Math.min(EX_CNT,pool.length));
+ const ctx=exCtx("speaking","talk","🗣️ Conversação Falada com Correção",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExTalk);
+ let i=0;const scores=[];
+ const show=()=>{const q=qs[i];
+  main(`${head(ctx)}<div class="card fade" style="max-width:780px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div>
+   <div class="row between"><div class="row">${lvChip(q.lv)}<span class="ex-tag w">🎤 Fale + Correção Real</span></div><span class="muted small">Pergunta ${i+1} de ${qs.length}</span></div>
+   <h2 class="mt" style="font-size:1.55rem">“${esc(q.qEn)}”</h2>
+   <div class="row"><button class="btn sm" data-say="${esc(q.qEn)}">🔊 Ouvir pergunta</button><button class="btn sm" data-say="${esc(q.qEn)}" data-rate="0.7">🐢 Devagar</button><button class="btn sm ghost" id="showpt">🇧🇷 Ver tradução</button><button class="btn sm ghost" id="showhint">💡 Ver dica</button></div>
+   <div id="helpbox"></div>
+   ${SR?`<div class="center mt2"><button class="mic" id="mic">🎤</button><div class="muted small mt1" id="micst">Clique no microfone e responda em inglês — o que você falar aparece abaixo para correção!</div></div>`:`<div class="fb warn small mt">Seu navegador não tem microfone automático (use o Google Chrome). Fale sua resposta em voz alta e digite-a abaixo para corrigir!</div>`}
+   <label>Sua resposta em inglês (transcrita do microfone ou digitada):</label>
+   <textarea id="tk_txt" style="min-height:90px" placeholder="Fale no microfone acima OU escreva sua resposta em inglês aqui..."></textarea>
+   <div class="row mt"><button class="btn primary" id="chk">✨ Corrigir minha resposta</button><button class="btn ghost" id="exbtn">👀 Ver exemplo nativo</button><button class="btn ghost" id="skip">Pular →</button></div>
+   <div id="fb"></div></div>`);
+  setTimeout(()=>speak(q.qEn),350);
+  const ta=$("#tk_txt"),hb=$("#helpbox");
+  $("#showpt").onclick=()=>{hb.innerHTML+=`<div class="example small mt1">🇧🇷 <b>Tradução:</b> ${esc(q.qPt)}</div>`;$("#showpt").remove();};
+  $("#showhint").onclick=()=>{hb.innerHTML+=`<div class="example small mt1">💡 <b>Dica de estrutura:</b> ${esc(q.hint)}</div>`;$("#showhint").remove();};
+  $("#exbtn").onclick=()=>{$("#fb").innerHTML=`<div class="example mt">🌟 <b>Exemplo natural:</b> “${esc(q.sample)}” ${sayBtn(q.sample)}</div>`;};
+  $("#skip").onclick=()=>{stopAll();scores.push(0.5);i++;i<qs.length?show():result(ctx,scores.reduce((a,b)=>a+b,0)/scores.length);};
+  if(SR){
+   const mic=$("#mic"),st=$("#micst");
+   mic.onclick=()=>{
+    if(REC){try{REC.stop();}catch(e){}return;}
+    stopSpeech();mic.classList.add("rec");st.textContent="Ouvindo... responda em inglês 🎙️";
+    REC=listenOnce(alts=>{
+     const said=(alts[0]||"").trim();
+     if(said){
+      const cap=said.charAt(0).toUpperCase()+said.slice(1);
+      ta.value=ta.value.trim()?`${ta.value.trim()}. ${cap}`:cap;
+      sfx("ok");st.textContent="Captado! Pode falar mais uma frase ou clicar em ✨ Corrigir minha resposta.";
+     }
+    },err=>{
+     if(err==="aborted")return;
+     const msgs={"not-allowed":"Permita o microfone no cadeado ao lado do endereço no Chrome.","no-speech":"Não ouvi nada. Tente falar um pouco mais perto.","network":"O reconhecimento de voz do Chrome precisa de internet.","audio-capture":"Nenhum microfone encontrado — pode digitar sua resposta abaixo!"};
+     st.textContent=msgs[err]||"Não consegui ouvir ("+err+"). Você pode digitar abaixo!";
+    },()=>{REC=null;mic.classList.remove("rec");});
+   };
+  }
+  $("#chk").onclick=async()=>{
+   stopAll();const t=ta.value.trim();if(wcount(t)<2)return toast("Fale ou escreva pelo menos 2 palavras em inglês 🙂","warn");
+   const btn=$("#chk");btn.disabled=true;btn.textContent="🔎 Corrigindo sua fala...";
+   const corr=await checkEnglish(t);
+   const wc=wcount(t),sc=Math.max(0.45,Math.min(1,(wc>=5?1:0.8)-corr.issues.length*0.09));
+   scores.push(sc);exBump("talk");ta.disabled=true;btn.remove();$("#exbtn")?.remove();$("#skip")?.remove();
+   sfx(sc>=0.8?"ok":"bad");
+   $("#fb").innerHTML=`${renderCorrectionHTML(corr,t)}<div class="example mt">🌟 <b>Exemplo de resposta natural:</b> “${esc(q.sample)}” ${sayBtn(q.sample)} <button class="say" data-say="${esc(q.sample)}" data-rate="0.7">🐢</button></div><div class="row mt"><button class="btn primary" id="nx">${i+1<qs.length?"Próxima pergunta →":"Ver resultado"}</button></div>`;
+   const nx=$("#nx");nx.focus({preventScroll:true});nx.onclick=()=>{i++;i<qs.length?show():result(ctx,scores.reduce((a,b)=>a+b,0)/scores.length);};
+  };
+ };
+ show();window.scrollTo(0,0);
+}
+
+function startExSpeak(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>LEVEL[l].units.flatMap(u=>u.speak));
+ const items=sample(pool,Math.min(EX_CNT,pool.length));
+ const u={id:"ex_speak_"+EX_LV,level:EX_LV==="ALL"?"A1–C2":EX_LV,icon:"🎤",title:exLvLabel(EX_LV),speak:items};
+ const ctx=exCtx("speaking","speak","🎤 Treino Intensivo de Pronúncia",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExSpeak,u,items.length);
+ ACT.speaking(ctx);window.scrollTo(0,0);
+}
+
+function startExListen(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>LEVEL[l].units.flatMap(u=>u.listen));
+ const items=sample(pool,Math.min(EX_CNT,pool.length));
+ const u={id:"ex_listen_"+EX_LV,level:EX_LV==="ALL"?"A1–C2":EX_LV,icon:"🎧",title:exLvLabel(EX_LV),listen:items};
+ const ctx=exCtx("listening","listen","🎧 Ditado Intensivo",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExListen,u,items.length);
+ ACT.listening(ctx);window.scrollTo(0,0);
+}
+
+function startExVocab(){
+ stopAll();closeModal();
+ const pool=exLvList(EX_LV).flatMap(l=>LEVEL[l].units.flatMap(u=>u.vocab));
+ const qs=vocabQs(pool,Math.min(EX_CNT,pool.length),pool);
+ const ctx=exCtx("vocab","vocab","🗂️ Vocabulário Intensivo",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExVocab,null,qs.length);
+ runQuiz(ctx,qs);window.scrollTo(0,0);
+}
+
+function startExWrite(lv){
+ stopAll();closeModal();
+ if(lv)EX_LV=lv;
+ const ls=exLvList(EX_LV);
+ EX_WRITE_LIST=[];
+ ls.forEach(l=>{
+  (EX_WRITE[l]||[]).forEach((w,k)=>EX_WRITE_LIST.push({id:`exw_${l}_${k}`,lv:l,icon:"✨",tag:"Extra",title:w[0],write:{prompt:w[1],min:w[2],keys:w[3],model:w[4]}}));
+  LEVEL[l].units.forEach(u=>EX_WRITE_LIST.push({id:u.id,lv:l,icon:u.icon,tag:u.title,title:u.pt,write:u.write}));
+ });
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="exercises"));
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('exercises')">← Voltar aos Exercícios</button><div style="flex:1;min-width:200px"><div class="muted small">✍️ Correção automática real (LanguageTool + dicas BR)</div><h2 style="margin:4px 0 0">Escrita Guiada · ${EX_WRITE_LIST.length} propostas</h2></div><div class="row"><button class="btn sm primary" onclick="launchExWrite(Math.floor(Math.random()*EX_WRITE_LIST.length))">🎲 Sortear tema</button><button class="btn sm" onclick="openFreeChecker('exercises')">✨ Corretor Livre</button></div></div>
+ <div class="t-tabs">${["ALL",...LV].map(k=>`<button class="btn sm ${EX_LV===k?"primary":""}" onclick="startExWrite('${k}')">${k==="ALL"?"✨ Todos":k}</button>`).join("")}</div>
+ <div class="grid g2">${EX_WRITE_LIST.map((item,idx)=>`<div class="card ex-card fade" onclick="launchExWrite(${idx})"><div><div class="row between"><div class="row">${lvChip(item.lv)}<span class="chip">${item.icon} ${esc(item.tag)}</span></div><span class="tiny muted">~${item.write.min} palavras</span></div><h3 class="mt1" style="margin-bottom:4px">${esc(item.title)}</h3><p class="small muted" style="margin:0">${esc(item.write.prompt)}</p></div><div class="row mt1">${item.write.keys.map(k=>`<span class="chip" style="font-size:.76rem">${esc(k)}</span>`).join("")}</div></div>`).join("")}</div>`);
+ window.scrollTo(0,0);
+}
+
+function launchExWrite(idx){
+ const item=EX_WRITE_LIST[idx];if(!item)return;
+ stopAll();closeModal();
+ const u={id:item.id,level:item.lv,icon:item.icon,title:item.title,write:item.write};
+ const ctx=exCtx("writing","write","✍️ Escrita Guiada com Correção",`${lvChip(item.lv)} ${esc(item.title)}`,()=>launchExWrite(idx),u,1);
+ ctx.back=()=>startExWrite();
+ ACT.writing(ctx);window.scrollTo(0,0);
 }
 
 /* ============================= PRATICAR ============================= */
