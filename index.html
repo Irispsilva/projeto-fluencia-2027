@@ -40,27 +40,28 @@ ul{padding-left:20px;margin:8px 0}
 .bulb{animation:twinkle 2.4s ease-in-out infinite}
 .bulb.b2{animation-delay:.6s}.bulb.b3{animation-delay:1.2s}.bulb.b4{animation-delay:1.8s}
 @keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.45;filter:none}}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 body.no-snow #snow{display:none}
-.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px rgba(120,160,210,.55);user-select:none;animation:snowfall linear infinite}
-[data-theme=light] .flake{color:#d7e7f7;text-shadow:0 0 3px rgba(140,175,215,.65)}
-@keyframes snowfall{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.85}100%{transform:translate3d(var(--drift,24px),105vh,0) rotate(360deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){#snow,.bulb{animation:none!important}#snow{display:none}}
+.flake{position:absolute;top:-28px;color:#6daee2;text-shadow:0 0 6px rgba(255,255,255,.95),0 1px 2px rgba(45,95,150,.35);user-select:none;will-change:transform;animation:snowfall linear infinite}
+[data-theme=dark] .flake{color:#ffffff;text-shadow:0 0 8px rgba(186,230,253,.9)}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}8%{opacity:.95}92%{opacity:.9}100%{transform:translate3d(var(--drift,28px),105vh,0) rotate(360deg);opacity:0}}
 /* faixa ziguezague estilo Charlie Brown */
 .zigzag{height:10px;width:100%;margin:10px 0 0;opacity:.22;background:repeating-linear-gradient(135deg,#231f20 0 8px,transparent 8px 16px),repeating-linear-gradient(45deg,#231f20 0 8px,transparent 8px 16px);background-size:16px 10px;border-radius:4px}
 /* layout */
 .app{display:flex;min-height:100vh;position:relative;z-index:1}
-.side{width:258px;flex-shrink:0;background:var(--card);border-right:2px solid var(--border);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;z-index:50}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.22rem;padding:2px 8px 18px;border-bottom:2px dashed var(--border);margin-bottom:8px}
-.logo .mark{width:48px;height:48px;border-radius:15px;background:var(--primary-soft);overflow:hidden;display:grid;place-items:center;box-shadow:0 3px 0 rgba(35,31,32,.1);flex-shrink:0;border:1.5px solid var(--border)}
-.logo .mark img{width:44px;height:44px;object-fit:contain;display:block}
-.logo small{display:block;font-weight:600;font-size:.74rem;color:var(--pine)}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;color:var(--muted);text-decoration:none;font-weight:600;transition:.15s;cursor:pointer;user-select:none;border:1.5px solid transparent}
+.side{width:258px;flex-shrink:0;background:var(--card);border-right:2px solid var(--border);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px;z-index:50}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.18rem;padding:2px 6px 14px;border-bottom:2px dashed var(--border);margin-bottom:6px;flex-shrink:0}
+.logo .mark{width:46px;height:46px;border-radius:15px;background:var(--primary-soft);overflow:hidden;display:grid;place-items:center;box-shadow:0 3px 0 rgba(35,31,32,.1);flex-shrink:0;border:1.5px solid var(--border)}
+.logo .mark img{width:42px;height:42px;object-fit:contain;display:block}
+.logo small{display:block;font-weight:600;font-size:.73rem;color:var(--pine)}
+.nav{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:.15s;cursor:pointer;user-select:none;border:1.5px solid transparent}
 .nav a:hover{background:var(--card2);color:var(--text)}
 .nav a.active{background:var(--primary-soft);color:var(--primary);border-color:rgba(214,40,40,.25)}
-.nav .ico{font-size:1.15rem;width:24px;text-align:center}
-.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.nav .ico{font-size:1.12rem;width:22px;text-align:center}
+.side-foot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .main{flex:1;min-width:0;padding:28px clamp(16px,4vw,44px) 110px;max-width:1200px}
 /* components */
 .card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
@@ -2248,7 +2249,7 @@ function statCard(e,v,l,small){return `<div class="card stat"><div class="row" s
 function lvChip(id){return `<span class="chip" style="background:${LEVEL[id].color};color:#fff">${id}</span>`;}
 function updateSide(){const el=$("#sideStats");if(!el||!S.profile)return;el.innerHTML=`<div class="row between small"><b>⭐ ${S.xp} XP</b><b>🔥 ${streak()}</b></div><div class="tiny muted mt1">Hoje: ${todayXP()} / ${goal()} XP</div><div class="bar mt1"><div style="width:${Math.min(100,todayXP()/goal()*100)}%"></div></div>`;}
 function toggleTheme(){S.settings.theme=S.settings.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.settings.theme;save();}
-function initSnow(){const box=$("#snow");if(!box||box.childElementCount)return;const glyphs=["❄","❅","❆","•"];box.innerHTML=[...Array(26)].map((_,i)=>{const left=(i*3.9+Math.random()*3)%100,dur=9+Math.random()*11,del=-Math.random()*16,sz=10+Math.random()*10,dr=((Math.random()-.5)*60).toFixed(0);return `<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;--drift:${dr}px">${glyphs[i%glyphs.length]}</span>`;}).join("");}
+function initSnow(){const box=$("#snow");if(!box||box.childElementCount)return;const glyphs=["❄","❅","❆","✦"];box.innerHTML=[...Array(38)].map((_,i)=>{const left=(i*2.65+Math.random()*2.5)%99,dur=8+Math.random()*10,del=-Math.random()*18,sz=13+Math.random()*11,dr=((Math.random()-.5)*70).toFixed(0);return `<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;--drift:${dr}px">${glyphs[i%glyphs.length]}</span>`;}).join("");}
 function applySnow(){const on=S.settings.snow!==false;document.body.classList.toggle("no-snow",!on);const b=$("#snowBtn");if(b)b.textContent=on?"❄️ Neve":"❄️ Sem neve";}
 function toggleSnow(){S.settings.snow=S.settings.snow===false;applySnow();save();}
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
