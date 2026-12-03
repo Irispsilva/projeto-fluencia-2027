@@ -97,6 +97,13 @@ body.no-snow #snow{display:none}
 .snoopy-modal-png{width:156px;height:156px;margin:0 auto 10px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.16));display:block}
 .spot-wrap{border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:#121212;margin-top:10px}
 .spot-wrap iframe{display:block;width:100%;height:80px;border:0}
+.yt-wrap{position:relative;width:100%;max-width:640px;margin:10px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:2px solid var(--border);background:#000;box-shadow:var(--shadow)}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.biling-row{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:13px;border:1.5px solid var(--border);background:var(--card);margin-top:8px;transition:.15s}
+.biling-row.ok{border-color:var(--ok);background:var(--ok-soft)}
+.biling-en{font-size:1.08rem;font-weight:700;line-height:1.55}
+.biling-pt{font-size:.92rem;color:var(--muted);margin-top:3px}
+.biling-hide .biling-pt{display:none}
 .lyric-line{font-size:1.25rem;font-weight:700;line-height:1.65;padding:14px 16px;border-radius:14px;background:var(--card2);border-left:4px solid var(--primary);margin:14px 0}
 .lyric-gap{display:inline-block;min-width:96px;border-bottom:3px solid var(--primary);color:var(--primary);text-align:center;padding:0 6px;font-weight:800}
 .mp3-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--card2);margin-top:10px}
@@ -2149,8 +2156,8 @@ const GOALS={
 
 /* ============================== ESTADO ============================== */
 const STORE="fluentpath_v1";
-function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
-function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.videos=Object.assign({},s.videos||{});return m;}}catch(e){}return d;}
+function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
+function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});return m;}}catch(e){}return d;}
 let S=load();
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}}
 
@@ -2544,35 +2551,35 @@ const ARTISTS=[
  {id:"mt",tag:"🎸 Missão Lolla · 21/03!",name:"Malcolm Todd",vibe:"Indie R&B / bedroom pop",color:"#d62828",spotArtist:"3X02TzvJ0v7wnCjdfb2uW7",
   why:"Ritmo leve, voz suave e muita fala cotidiana jovem — ótimo para treinar connected speech (palavras ligadas) sem ficar tenso(a).",
   songs:[
-   {id:"mt_chest",t:"Chest Pain (I Love)",spot:"216vjlnFVeCAHaS48vTLtv",tip:"Hit gigante! Foque primeiro no refrão repetitivo e nas frases curtinhas."},
-   {id:"mt_room",t:"Roomates",spot:"",tip:"Refrão bem melódico e fácil de acompanhar no ritmo; ótimo primeiro passo!"},
-   {id:"mt_art",t:"Art House",spot:"",tip:"Vibe calma e confessional — boa para ouvir acompanhando a letra devagar."},
-   {id:"mt_ear",t:"Earrings",spot:"",tip:"Vocabulário do dia a dia e cadência gostosa para praticar shadowing."},
-   {id:"mt_sweet",t:"Sweet Boy",spot:"",tip:"Frases diretas e refrão grudento para soltar a voz."}
+   {id:"mt_chest",t:"Chest Pain (I Love)",spot:"216vjlnFVeCAHaS48vTLtv",yt:"R5zWw5o7rQo",tip:"Hit gigante! Foque primeiro no refrão repetitivo e nas frases curtinhas."},
+   {id:"mt_room",t:"Roomates",spot:"",yt:"YRGtgkN-8QU",tip:"Refrão bem melódico e fácil de acompanhar no ritmo; ótimo primeiro passo!"},
+   {id:"mt_art",t:"Art House",spot:"",yt:"S-WzHrkNELw",tip:"Vibe calma e confessional — boa para ouvir acompanhando a letra devagar."},
+   {id:"mt_ear",t:"Earrings",spot:"",yt:"",tip:"Vocabulário do dia a dia e cadência gostosa para praticar shadowing."},
+   {id:"mt_sweet",t:"Sweet Boy",spot:"",yt:"",tip:"Frases diretas e refrão grudento para soltar a voz."}
   ],
   vocab:[["roommate","colega de quarto","My roommate loves indie music."],["chest pain","dor no peito","That chorus gives me chills."],["earrings","brincos","She wears silver earrings."],["late night","madrugada / tarde da noite","We drove around late at night."],["text back","responder mensagem","Did you text back yet?"],["hang around","ficar por perto / dar um rolê","Let's hang around after the show."]]
  },
  {id:"nbhd",tag:"🖤 Missão Lolla · 21/03!",name:"The Neighbourhood",vibe:"Indie rock atmosférico",color:"#1c1f33",
   why:"Refrões super marcantes, batida constante e palavras que se repetem bastante — perfeito para cantar em coro no Lollapalooza!",
   songs:[
-   {id:"nb_sw",t:"Sweater Weather",spot:"2QjOHCTQ1Jl3zawyYOpxh6",tip:"Clássico absoluto do festival! Comece pela parte do friozinho ('too cold') — todo mundo canta junto!"},
-   {id:"nb_di",t:"Daddy Issues",spot:"5E30LdtzTAJqRvzqIus6MV",tip:"Ritmo cadenciado e refrão hipnótico — super fácil de pegar o tempo da melodia."},
-   {id:"nb_sc",t:"Softcore",spot:"2K7xn816auNHJZ0yXCiRnL",tip:"Batida envolvente e frases curtas para treinar pronúncia de vogais."},
-   {id:"nb_ref",t:"Reflections",spot:"58ZsNpqnDWd1bsq7m6ciJM",tip:"Melodia limpa e ótimo vocabulário de sentimentos e espelhos."},
-   {id:"nb_af",t:"Afraid",spot:"7duuZWvA0Iqj3f9yL1a91K",tip:"Refrão com bastante repetição — excelente para ganhar confiança cantando."},
-   {id:"nb_yg",t:"You Get Me So High",spot:"7zwn1uxzWnOPW07w4q0vYI",tip:"Música curtinha e viciante — dá para treinar inteira em 10 minutos!"}
+   {id:"nb_sw",t:"Sweater Weather",spot:"2QjOHCTQ1Jl3zawyYOpxh6",yt:"GCdwKhTtNNw",tip:"Clássico absoluto do festival! Comece pela parte do friozinho ('too cold') — todo mundo canta junto!"},
+   {id:"nb_di",t:"Daddy Issues",spot:"5E30LdtzTAJqRvzqIus6MV",yt:"dvXcaWpf0aI",tip:"Ritmo cadenciado e refrão hipnótico — super fácil de pegar o tempo da melodia."},
+   {id:"nb_sc",t:"Softcore",spot:"2K7xn816auNHJZ0yXCiRnL",yt:"wXoU2v7gYg0",tip:"Batida envolvente e frases curtas para treinar pronúncia de vogais."},
+   {id:"nb_ref",t:"Reflections",spot:"58ZsNpqnDWd1bsq7m6ciJM",yt:"b4l0z5k9D_Y",tip:"Melodia limpa e ótimo vocabulário de sentimentos e espelhos."},
+   {id:"nb_af",t:"Afraid",spot:"7duuZWvA0Iqj3f9yL1a91K",yt:"zr_xL_VU_Wc",tip:"Refrão com bastante repetição — excelente para ganhar confiança cantando."},
+   {id:"nb_yg",t:"You Get Me So High",spot:"7zwn1uxzWnOPW07w4q0vYI",yt:"",tip:"Música curtinha e viciante — dá para treinar inteira em 10 minutos!"}
   ],
   vocab:[["sweater weather","clima de usar suéter / friozinho","March nights can be sweater weather."],["sleeves","mangas (de blusa)","Pull down the sleeves of your sweater."],["too cold","frio demais","It's too cold for you here."],["hold my hand","segurar minha mão","Hold my hand in the crowd."],["inside my head","dentro da minha cabeça","That melody is stuck inside my head."],["afraid","com medo","Don't be afraid to sing out loud!"]]
  },
  {id:"ts",tag:"✨ Ótima para aprender!",name:"Taylor Swift",vibe:"Pop / Storytelling (A1–B2)",color:"#1b7a43",
   why:"Você acertou em cheio: a Taylor tem dicção cristalina, conta histórias com começo-meio-fim e usa exatamente a gramática do A1 ao B1!",
   songs:[
-   {id:"ts_ybwm",t:"You Belong With Me (A1–A2)",spot:"1COgxxeZFGvE05Y6F6O4yq",tip:"Vocabulário de escola, roupas (sneakers, T-shirts) e Present Simple claríssimo!"},
-   {id:"ts_ls",t:"Love Story (A2)",spot:"3CeCwYWvdfXbZLXFhBrbnG",tip:"História de Romeu e Julieta no Simple Past — fácil acompanhar cada cena."},
-   {id:"ts_sio",t:"Shake It Off (A2)",spot:"0cqRj7pUJDkTCEsJkx8snD",tip:"Refrão super repetitivo e ensina um phrasal verb clássico (shake it off = deixar pra lá)."},
-   {id:"ts_bs",t:"Blank Space (A2–B1)",spot:"1p80LdxRV74UKvL8gnDcF7",tip:"Ritmo bem marcado e pronúncia muito nítida — excelente para shadowing!"},
-   {id:"ts_cs",t:"Cruel Summer (B1)",spot:"1BxfuPKGuaTgP7aM0Bbdwr",tip:"Ótima para treinar velocidade na ponte (bridge) depois que pegar o refrão."},
-   {id:"ts_ah",t:"Anti-Hero (B1–B2)",spot:"",tip:"Vocabulário ótimo de autoconhecimento e frases cotidianas."}
+   {id:"ts_ybwm",t:"You Belong With Me (A1–A2)",spot:"1COgxxeZFGvE05Y6F6O4yq",yt:"VuNIsY6JdUw",tip:"Vocabulário de escola, roupas (sneakers, T-shirts) e Present Simple claríssimo!"},
+   {id:"ts_ls",t:"Love Story (A2)",spot:"3CeCwYWvdfXbZLXFhBrbnG",yt:"8xg3vE8Ie_E",tip:"História de Romeu e Julieta no Simple Past — fácil acompanhar cada cena."},
+   {id:"ts_sio",t:"Shake It Off (A2)",spot:"0cqRj7pUJDkTCEsJkx8snD",yt:"nfWlot6h_JM",tip:"Refrão super repetitivo e ensina um phrasal verb clássico (shake it off = deixar pra lá)."},
+   {id:"ts_bs",t:"Blank Space (A2–B1)",spot:"1p80LdxRV74UKvL8gnDcF7",yt:"e-ORhEE9VVg",tip:"Ritmo bem marcado e pronúncia muito nítida — excelente para shadowing!"},
+   {id:"ts_cs",t:"Cruel Summer (B1)",spot:"1BxfuPKGuaTgP7aM0Bbdwr",yt:"ic8j13xXtHg",tip:"Ótima para treinar velocidade na ponte (bridge) depois que pegar o refrão."},
+   {id:"ts_ah",t:"Anti-Hero (B1–B2)",spot:"",yt:"",tip:"Vocabulário ótimo de autoconhecimento e frases cotidianas."}
   ],
   vocab:[["belong with","pertencer a / combinar com","You belong with me."],["shake it off","deixar pra lá / sacudir a poeira","Just shake it off and keep going!"],["blank space","espaço em branco","Write your name in the blank space."],["daydream","sonhar acordado","I often daydream about traveling."],["midnight","meia-noite","Meet me at midnight."],["getaway","fuga / escapada","Let's plan a weekend getaway."]]
  }
@@ -2899,24 +2906,122 @@ function addCustomSong(){
 function delCustomSong(id){S.immersion.customSongs=S.immersion.customSongs.filter(x=>x.id!==id);delete S.immersion.songs[id];save();renderImmerse();}
 function logEpisode(){S.immersion.episodes=(S.immersion.episodes||0)+1;addXP(10,"listening",15,false);save();toast(`📺 Episódio #${S.immersion.episodes} registrado! +10 XP 🎉`,"ok");sfx("win");renderImmerse();}
 
-/* ===== COMPLETE A MÚSICA (player + ouvir por parte + modo escolher/digitar) ===== */
+/* ===== PLAYER (YOUTUBE + SPOTIFY + MP3) + ESTÚDIO DA MÚSICA + COMPLETE ===== */
 function parseSpotifyId(url){const m=String(url||"").match(/track\/([A-Za-z0-9]+)/);return m?m[1]:"";}
-function findSongMeta(id){for(const a of ARTISTS){const s=a.songs.find(x=>x.id===id);if(s)return{song:s,artist:a};}return null;}
-function playerBox(title,artistName,spotTrack,spotArtist){
- const q=encodeURIComponent(`${title.replace(/\s*\([^)]*\)/g,"")} ${artistName}`);
- const yt=`https://www.youtube.com/results?search_query=${q}+lyrics`;
+function parseYtId(url){const m=String(url||"").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:"";}
+function findSongMeta(id){
+ for(const a of ARTISTS){const s=a.songs.find(x=>x.id===id);if(s)return{song:s,artist:a};}
+ const cs=(S.immersion.customSongs||[]).find(x=>x.id===id);
+ if(cs)return{song:{id:cs.id,t:cs.t,spot:cs.spot||"",yt:cs.yt||"",tip:cs.a||"Minha playlist"},artist:{name:cs.a||"Minha playlist",spotArtist:""}};
+ return null;
+}
+function playerBox(title,artistName,spotTrack,spotArtist,ytId,autoShow=false){
+ const cleanT=title.replace(/\s*\([^)]*\)/g,"");
+ const q=encodeURIComponent(`${cleanT} ${artistName}`);
+ const ytSearch=`https://www.youtube.com/results?search_query=${q}+lyrics`;
  const sp=spotTrack?`https://open.spotify.com/track/${spotTrack}`:`https://open.spotify.com/search/${q}`;
- const embedUrl=spotTrack?`https://open.spotify.com/embed/track/${spotTrack}?utm_source=generator&theme=0`:spotArtist?`https://open.spotify.com/embed/artist/${spotArtist}?utm_source=generator&theme=0`:"";
- return `<div class="card fade" style="margin-bottom:16px"><div class="row between"><b class="small">🎧 Ouvir a música original (enquanto completa!)</b><div class="row">${embedUrl?`<button class="btn sm primary" id="spotBtn" data-src="${embedUrl}" data-h="${spotTrack?80:152}">▶ Player Spotify aqui</button>`:""}<a class="btn sm" href="${sp}" target="_blank" rel="noopener">🟢 Abrir no Spotify</a><a class="btn sm" href="${yt}" target="_blank" rel="noopener">▶️ YouTube (use 0.75x)</a><label class="btn sm" style="margin:0;cursor:pointer">📂 MP3 do PC<input type="file" id="mp3in" accept="audio/*" hidden></label></div></div><div id="spotSlot"></div><div id="mp3wrap" style="display:none" class="mp3-bar"><audio id="mp3el" controls></audio><button class="btn sm" id="mp3s1">🐢 0.75x</button><button class="btn sm" id="mp3s2">▶ 1x</button><button class="btn sm" id="mp3rw">↺ -5s</button></div><div class="tiny muted mt1">💡 Clique em <b>▶ Player Spotify aqui</b> (com internet) ou carregue um MP3 do seu PC. Para ouvir verso por verso offline, use <b>🔊 Ouvir esta parte</b> e <b>🐢 Devagar</b> logo abaixo!</div></div>`;
+ const letrasUrl=`https://www.letras.mus.br/?q=${q}`;
+ const spotUrl=spotTrack?`https://open.spotify.com/embed/track/${spotTrack}?utm_source=generator&theme=0`:spotArtist?`https://open.spotify.com/embed/artist/${spotArtist}?utm_source=generator&theme=0`:"";
+ const isWeb=location.protocol==="https:"||location.protocol==="http:";
+ const initial=autoShow&&isWeb?(ytId?`<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`:spotUrl?`<div class="spot-wrap"><iframe src="${spotUrl}" style="height:${spotTrack?80:152}px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`:""):"";
+ return `<div class="card fade" style="margin-bottom:16px"><div class="row between"><b class="small">🎧 Ouvir a música original</b><div class="row">
+  ${ytId?`<button class="btn sm ${initial.includes("yt-wrap")?"primary":""}" id="ytBtn" data-yt="${ytId}">▶️ Player YouTube (0.75x)</button>`:""}
+  ${spotUrl?`<button class="btn sm ${initial.includes("spot-wrap")?"primary":""}" id="spotBtn" data-src="${spotUrl}" data-h="${spotTrack?80:152}">🟢 Player Spotify</button>`:""}
+  <a class="btn sm" href="${letrasUrl}" target="_blank" rel="noopener">📖 Letra + Tradução (Letras.mus.br) ↗</a>
+  <a class="btn sm" href="${ytSearch}" target="_blank" rel="noopener">🔍 YouTube ↗</a>
+  <label class="btn sm" style="margin:0;cursor:pointer">📂 MP3<input type="file" id="mp3in" accept="audio/*" hidden></label>
+ </div></div><div id="playerSlot">${initial}</div><div id="mp3wrap" style="display:none" class="mp3-bar"><audio id="mp3el" controls></audio><button class="btn sm" id="mp3s1">🐢 0.75x</button><button class="btn sm" id="mp3s2">▶ 1x</button><button class="btn sm" id="mp3rw">↺ -5s</button></div><div class="tiny muted mt1">💡 No <b>Player YouTube</b> online, clique na engrenagem ⚙️ → <b>Velocidade 0.75x</b> para cantar junto bem devagarinho!</div></div>`;
 }
 function wireMp3(){
- const sb=$("#spotBtn");
- if(sb)sb.onclick=()=>{const slot=$("#spotSlot");if(slot.innerHTML){slot.innerHTML="";sb.textContent="▶ Player Spotify aqui";return;}slot.innerHTML=`<div class="spot-wrap"><iframe src="${sb.dataset.src}" style="height:${sb.dataset.h}px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;sb.textContent="✕ Ocultar player";};
+ const slot=$("#playerSlot"),ytb=$("#ytBtn"),spb=$("#spotBtn");
+ if(ytb)ytb.onclick=()=>{
+  if(slot.querySelector(".yt-wrap")){slot.innerHTML="";ytb.classList.remove("primary");return;}
+  slot.innerHTML=`<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${ytb.dataset.yt}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  ytb.classList.add("primary");spb?.classList.remove("primary");
+ };
+ if(spb)spb.onclick=()=>{
+  if(slot.querySelector(".spot-wrap")){slot.innerHTML="";spb.classList.remove("primary");return;}
+  slot.innerHTML=`<div class="spot-wrap"><iframe src="${spb.dataset.src}" style="height:${spb.dataset.h}px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
+  spb.classList.add("primary");ytb?.classList.remove("primary");
+ };
  const inp=$("#mp3in");if(!inp)return;
  inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const a=$("#mp3el");a.src=URL.createObjectURL(f);$("#mp3wrap").style.display="flex";a.play().catch(()=>{});
   $("#mp3s1").onclick=()=>{a.playbackRate=0.75;toast("Velocidade: 0.75x 🐢","ok",1800);};
   $("#mp3s2").onclick=()=>{a.playbackRate=1;toast("Velocidade: 1x ▶","ok",1800);};
   $("#mp3rw").onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);};};
+}
+function buildLinesFromText(rawEn,rawPt=""){
+ const enL=String(rawEn||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>=5&&!/^\[.*\]$/.test(l));
+ const ptL=String(rawPt||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0&&!/^\[.*\]$/.test(l));
+ const stop=new Set(["the","and","for","are","but","not","you","all","can","her","was","one","our","out","with","that","this","from","have","your","just","like","when","what","they","them","then","into","over","will","been","were"]);
+ const wordsPool=new Set(EXTRA_DIST);
+ enL.forEach(l=>(l.match(/[A-Za-z']{3,}/g)||[]).forEach(w=>{const lw=w.toLowerCase();if(!stop.has(lw))wordsPool.add(lw);}));
+ const poolArr=[...wordsPool];
+ return enL.slice(0,12).map((l,idx)=>{
+  const ms=[...l.matchAll(/[A-Za-z']{3,}/g)].filter(m=>!stop.has(m[0].toLowerCase()));
+  const chosen=ms.length?pick(ms):[...l.matchAll(/[A-Za-z']+/g)].pop();
+  if(!chosen)return null;
+  const ans=chosen[0],pre=l.slice(0,chosen.index).trim(),post=l.slice(chosen.index+ans.length).trim();
+  const wrongs=sample(poolArr.filter(w=>w.toLowerCase()!==ans.toLowerCase()),3);
+  return{pre,ans,post,pt:ptL[idx]||"",opts:[ans,...wrongs],tip:"Ouça no 🐢 devagar e repita em voz alta acompanhando o ritmo!"};
+ }).filter(Boolean);
+}
+function openSongStudio(songId,tab="lyrics"){
+ stopAll();closeModal();
+ const m=findSongMeta(songId);if(!m)return;
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="immerse"));
+ updateSide();
+ const saved=S.immersion.lyrics[songId]||(S.immersion.lyrics[songId]={en:"",pt:"",done:{},yt:""});
+ const ytId=saved.yt||m.song.yt||"";
+ const cleanT=m.song.t.replace(/\s*\([^)]*\)/g,"");
+ const letrasUrl=`https://www.letras.mus.br/?q=${encodeURIComponent(cleanT+" "+m.artist.name)}`;
+ let curTab=tab,hidePt=false,editing=!saved.en;
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('immerse')">← Voltar às Músicas</button><div style="flex:1"><div class="muted small">🎧 Estúdio da Música · ${esc(m.artist.name)}</div><h2 style="margin:4px 0 0">${esc(m.song.t)}</h2></div>${SONG_GAMES[songId]?`<button class="btn primary sm" onclick="playSongGame('${songId}')">🎮 Complete a música</button>`:""}</div>
+ ${playerBox(m.song.t,m.artist.name,m.song.spot,m.artist.spotArtist,ytId,true)}
+ <div class="t-tabs" id="st_tabs"><button class="btn ${curTab==="lyrics"?"primary":""}" data-st="lyrics">📖 Letra + Tradução (Acompanhar)</button><button class="btn ${curTab==="xray"?"primary":""}" data-st="xray">🔍 Frases-chave, Tradução & Raio-X</button></div>
+ <div id="st_body"></div>`);
+ wireMp3();
+ const drawBody=()=>{
+  $$("#st_tabs button").forEach(b=>b.classList.toggle("primary",b.dataset.st===curTab));
+  if(curTab==="xray"){
+   const list=SONG_GAMES[songId]||[];
+   $("#st_body").innerHTML=list.length?`<div class="card fade"><div class="row between"><h3 style="margin:0">🔍 Frases-chave com Tradução e Raio-X</h3><button class="btn sm primary" onclick="playSongGame('${songId}')">🎮 Treinar no Complete a Música</button></div><p class="small muted">Ouça cada frase devagar, veja a tradução e entenda a estrutura peça por peça:</p>
+    ${list.map((it,idx)=>{const full=`${it.pre} ${it.ans} ${it.post}`.replace(/\s+([.,!?;:])/g,"$1").trim();return `<div class="theory-sec"><div class="row between"><b>${idx+1}. “${esc(full)}”</b><div class="row">${sayBtn(full,"🔊 Ouvir")}<button class="say" data-say="${esc(full)}" data-rate="0.65">🐢 Devagar</button></div></div><div class="pt-box"><b>🇧🇷 Tradução:</b> ${esc(it.pt)}</div><div class="xray">${it.parts.map(p=>`<div class="xray-item"><span class="xray-tok">${esc(p[0])}</span><span>${esc(p[1])}</span></div>`).join("")}</div></div>`;}).join("")}</div>`
+    :`<div class="card fade"><div class="empty"><div class="e">🎵</div>Cole a letra na aba <b>📖 Letra + Tradução</b> para treinar verso por verso e gerar um jogo Complete a Música!</div></div>`;
+   return;
+  }
+  if(editing||!saved.en){
+   $("#st_body").innerHTML=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Acompanhe a Letra + Tradução tocando lá em cima!</h3><p class="small muted" style="margin:4px 0 0">Por direitos autorais, letras completas não ficam salvas no GitHub público — mas você pode colar aqui uma única vez e ela fica <b>salva no seu navegador</b> com áudio clicável em cada palavra! 🎧</p></div><a class="btn sm primary" href="${letrasUrl}" target="_blank" rel="noopener">🔗 Pegar letra + tradução no Letras.mus.br ↗</a></div>
+    <div class="grid g2 mt">
+     <div><label>🇺🇸 Letra em inglês (1 verso por linha)</label><textarea id="ly_en" style="min-height:200px" placeholder="Cole os versos em inglês aqui...">${esc(saved.en)}</textarea></div>
+     <div><label>🇧🇷 Tradução em português (1 verso por linha · opcional)</label><textarea id="ly_pt" style="min-height:200px" placeholder="Cole a tradução linha por linha aqui...">${esc(saved.pt)}</textarea></div>
+    </div>
+    <label>Link de outro vídeo no YouTube (opcional — ex.: lyric video)</label><input id="ly_yt" value="${esc(saved.yt?`https://youtu.be/${saved.yt}`:"")}" placeholder="Cole o link do YouTube se quiser trocar o vídeo acima">
+    <div class="row mt"><button class="btn primary" id="ly_save">💾 Salvar letra para acompanhar</button>${saved.en?`<button class="btn ghost" id="ly_cancel">Cancelar</button>`:""}</div></div>`;
+   $("#ly_save").onclick=()=>{
+    const en=$("#ly_en").value.trim(),pt=$("#ly_pt").value.trim(),ytRaw=$("#ly_yt").value.trim();
+    if(!en)return toast("Cole pelo menos alguns versos em inglês 🙂","warn");
+    saved.en=en;saved.pt=pt;const yid=parseYtId(ytRaw);if(yid)saved.yt=yid;else if(!ytRaw)saved.yt="";
+    save();editing=false;toast("Letra salva no seu navegador! Clique em qualquer palavra para ouvir 🔊","ok");
+    if(yid)openSongStudio(songId,"lyrics");else drawBody();
+   };
+   if($("#ly_cancel"))$("#ly_cancel").onclick=()=>{editing=false;drawBody();};
+  } else {
+   const enLines=saved.en.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+   const ptLines=saved.pt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+   const doneCnt=enLines.filter((_,i)=>saved.done[i]).length;
+   const clickWords=line=>line.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="w" data-say="${esc(t.replace(/[^A-Za-z'’-]/g,""))}">${esc(t)}</span>`:t).join("");
+   $("#st_body").innerHTML=`<div class="card fade ${hidePt?"biling-hide":""}" id="bilingCard"><div class="row between"><div><h3 style="margin:0">📖 Letra + Tradução (${doneCnt}/${enLines.length} versos dominados)</h3><div class="tiny muted">Clique em qualquer palavra em inglês para ouvir a pronúncia · clique em ✅ quando já conseguir cantar o verso!</div></div>
+    <div class="row"><button class="btn sm" id="b_hide">${hidePt?"🇧🇷 Mostrar tradução":"🙈 Esconder tradução (testar!)"}</button><button class="btn sm primary" id="b_play">🎮 Jogar Complete com ESTA letra</button><button class="btn sm" id="b_edit">✏️ Editar</button></div></div>
+    <div class="mt reading" style="font-size:1rem;line-height:1.5">${enLines.map((l,i)=>{const ok=!!saved.done[i];const pt=ptLines[i]||"";return `<div class="biling-row ${ok?"ok":""}"><button class="btn ghost sm" style="padding:4px 7px" data-li="${i}" title="Marcar verso dominado">${ok?"✅":"⬜"}</button><div style="flex:1;min-width:0"><div class="biling-en">${clickWords(l)}</div>${pt?`<div class="biling-pt">🇧🇷 ${esc(pt)}</div>`:""}</div><div class="row" style="gap:4px">${sayBtn(l,"🔊")}<button class="say" data-say="${esc(l)}" data-rate="0.65" title="Devagar">🐢</button></div></div>`;}).join("")}</div></div>`;
+   $("#b_hide").onclick=()=>{hidePt=!hidePt;drawBody();};
+   $("#b_edit").onclick=()=>{editing=true;drawBody();};
+   $("#b_play").onclick=()=>{const ls=buildLinesFromText(saved.en,saved.pt);if(!ls.length)return toast("Precisa de versos em inglês para gerar o jogo.","warn");runSongQuiz({id:songId,title:m.song.t,artist:m.artist.name,spot:m.song.spot,spotArtist:m.artist.spotArtist,yt:ytId},ls);};
+   $$("[data-li]").forEach(b=>b.onclick=()=>{const k=+b.dataset.li;saved.done[k]=!saved.done[k];save();drawBody();});
+  }
+ };
+ $$("#st_tabs button").forEach(b=>b.onclick=()=>{curTab=b.dataset.st;drawBody();});
+ drawBody();window.scrollTo(0,0);
 }
 function autoXray(s){
  const out=[];
@@ -2944,7 +3049,7 @@ function runSongQuiz(meta,lines){
  updateSide();
  const fullLine=it=>`${it.pre} ${it.ans} ${it.post}`.replace(/\s+([.,!?;:])/g,"$1").trim();
  const mountShell=()=>{
-  main(`<div class="act-head fade"><button class="btn ghost" onclick="go('immerse')">← Voltar às Músicas</button><div style="flex:1"><div class="muted small">🎤 Complete a Música · ${esc(meta.artist)}</div><h2 style="margin:4px 0 0">${esc(meta.title)}</h2></div><div class="row"><button class="btn sm ${mode==="pick"?"primary":""}" id="m_pick">👆 Escolher</button><button class="btn sm ${mode==="type"?"primary":""}" id="m_type">⌨️ Digitar</button></div></div>${playerBox(meta.title,meta.artist,meta.spot,meta.spotArtist)}<div id="sqbox"></div>`);
+  main(`<div class="act-head fade"><button class="btn ghost" onclick="go('immerse')">← Voltar às Músicas</button><div style="flex:1"><div class="muted small">🎤 Complete a Música · ${esc(meta.artist)}</div><h2 style="margin:4px 0 0">${esc(meta.title)}</h2></div><div class="row">${meta.id?`<button class="btn sm" onclick="openSongStudio('${meta.id}','lyrics')">📖 Letra & Player</button>`:""}<button class="btn sm ${mode==="pick"?"primary":""}" id="m_pick">👆 Escolher</button><button class="btn sm ${mode==="type"?"primary":""}" id="m_type">⌨️ Digitar</button></div></div>${playerBox(meta.title,meta.artist,meta.spot,meta.spotArtist,meta.yt,false)}<div id="sqbox"></div>`);
   wireMp3();
   $("#m_pick").onclick=()=>{mode="pick";$("#m_pick").classList.add("primary");$("#m_type").classList.remove("primary");drawStep();};
   $("#m_type").onclick=()=>{mode="type";$("#m_type").classList.add("primary");$("#m_pick").classList.remove("primary");drawStep();};
@@ -2993,8 +3098,9 @@ function runSongQuiz(meta,lines){
 }
 function playSongGame(songId){
  const m=findSongMeta(songId),lines=SONG_GAMES[songId];
- if(!m||!lines)return openLyricStudio(m?`${m.song.t} - ${m.artist.name}`:"");
- runSongQuiz({id:songId,title:m.song.t,artist:m.artist.name,spot:m.song.spot,spotArtist:m.artist.spotArtist},lines);
+ if(!m||!lines)return openSongStudio(songId,"lyrics");
+ const saved=S.immersion.lyrics[songId];
+ runSongQuiz({id:songId,title:m.song.t,artist:m.artist.name,spot:m.song.spot,spotArtist:m.artist.spotArtist,yt:saved?.yt||m.song.yt||""},lines);
 }
 const EXTRA_DIST=["tonight","forever","heart","night","dream","never","always","close","cold","light","hand","head","time","away","feel","stay","smile","world","home","alone"];
 function openLyricStudio(prefill=""){
@@ -3026,9 +3132,9 @@ function openLyricStudio(prefill=""){
 }
 
 function songPill(id,title,tip,delBtn="",hasGame=false){
- const st=S.immersion.songs[id]||0;
+ const st=S.immersion.songs[id]||0,hasLy=!!S.immersion.lyrics[id]?.en;
  const lbl=["⬜ Ainda não comecei","🎧 Entendi o refrão","🎤 Canto junto!"][st];
- return `<div class="task ${st===2?"done":""}" style="opacity:${st===2?.92:1}"><button class="btn sm ${st===2?"primary":""}" style="${st===1?"border-color:var(--warn);color:var(--warn)":""}" onclick="cycleSong('${id}')">${lbl}</button><div class="grow"><b>${esc(title)}</b>${tip?`<div class="small muted">${esc(tip)}</div>`:""}</div>${hasGame?`<button class="btn sm primary" onclick="playSongGame('${id}')">🎮 Complete a música</button>`:""}${delBtn}</div>`;
+ return `<div class="task ${st===2?"done":""}" style="opacity:${st===2?.92:1}"><button class="btn sm ${st===2?"primary":""}" style="${st===1?"border-color:var(--warn);color:var(--warn)":""}" onclick="cycleSong('${id}')">${lbl}</button><div class="grow"><b>${esc(title)}</b> ${hasLy?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">📖 Letra salva</span>':""}${tip?`<div class="small muted">${esc(tip)}</div>`:""}</div><button class="btn sm" onclick="openSongStudio('${id}','lyrics')">▶️ Ouvir & Letra</button>${hasGame?`<button class="btn sm primary" onclick="playSongGame('${id}')">🎮 Complete</button>`:""}${delBtn}</div>`;
 }
 function renderImmerse(tab){
  if(tab)IMM_TAB=tab;
@@ -3053,7 +3159,7 @@ function renderImmerse(tab){
    <div class="grid g2">${ar.vocab.map(w=>`<div class="vcard row between" style="flex-wrap:nowrap"><div><b>${esc(w[0])}</b> <span class="muted small">· ${esc(w[1])}</span><div class="tiny muted">“${esc(w[2])}”</div></div>${sayBtn(w[0])}</div>`).join("")}</div></div>`).join("")}
   <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">➕ Adicionar outra música ou montar meu "Complete a Música"</h3><p class="small muted" style="margin:4px 0 0">Quer treinar um refrão específico? Use o gerador ou adicione à sua playlist abaixo!</p></div><button class="btn primary" onclick="openLyricStudio()">✨ Colar refrão e gerar jogo</button></div>
    <div class="grid g2 mt"><input id="cs_t" placeholder="Nome da música (ex.: Cardigan)"><input id="cs_a" placeholder="Artista (ex.: Taylor Swift / Lolla)"></div><button class="btn mt1" onclick="addCustomSong()">+ Adicionar à minha lista</button>
-   ${(S.immersion.customSongs||[]).length?`<div class="mt">${S.immersion.customSongs.map(s=>songPill(s.id,s.t,s.a,`<button class="btn sm" onclick="openLyricStudio('${esc(s.t)} - ${esc(s.a)}')">🎮 Treinar</button><button class="btn ghost sm" onclick="delCustomSong('${s.id}')">🗑️</button>`)).join("")}</div>`:""}</div>`;
+   ${(S.immersion.customSongs||[]).length?`<div class="mt">${S.immersion.customSongs.map(s=>songPill(s.id,s.t,s.a,`<button class="btn ghost sm" onclick="delCustomSong('${s.id}')">🗑️</button>`)).join("")}</div>`:""}</div>`;
  } else {
   body=`<div class="card hero fade"><div class="row between"><div><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">📺 Imersão ativa</span><h2 class="mt1" style="margin-bottom:4px">Como aprender inglês com Séries (ex.: Friends) ☕</h2><p style="opacity:.92;margin:0;max-width:640px">Só assistir com legenda em português diverte, mas ensina pouco. Com este método simples de 15 minutos, <b>Friends</b> vira uma aula incrível de inglês real!</p></div><div class="center"><div style="font-size:2.2rem;font-weight:800">${S.immersion.episodes||0}</div><div class="small" style="opacity:.9">episódio(s) estudado(s)</div><button class="btn sm mt1" style="background:#fff;color:var(--primary);border:0" onclick="logEpisode()">+ Estudei 1 hoje (+10 XP)</button></div></div></div>
   <div class="card mt fade"><h3>🗺️ Qual legenda usar em cada nível?</h3><div class="grid g3 mt1">
