@@ -104,6 +104,9 @@ body.no-snow #snow{display:none}
 .biling-en{font-size:1.08rem;font-weight:700;line-height:1.55}
 .biling-pt{font-size:.92rem;color:var(--muted);margin-top:3px}
 .biling-hide .biling-pt{display:none}
+.err-mark{background:var(--bad-soft);color:var(--bad);border-bottom:2px wavy var(--bad);padding:0 3px;border-radius:4px;font-weight:700}
+.corr-box{padding:12px 14px;border-radius:13px;background:var(--ok-soft);border:1.5px solid rgba(27,122,67,.3);margin-top:10px;color:var(--text)}
+.corr-item{padding:10px 12px;border-radius:11px;background:var(--card);border-left:4px solid var(--bad);margin-top:8px;font-size:.92rem;color:var(--text)}
 .lyric-line{font-size:1.25rem;font-weight:700;line-height:1.65;padding:14px 16px;border-radius:14px;background:var(--card2);border-left:4px solid var(--primary);margin:14px 0}
 .lyric-gap{display:inline-block;min-width:96px;border-bottom:3px solid var(--primary);color:var(--primary);text-align:center;padding:0 6px;font-weight:800}
 .mp3-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--card2);margin-top:10px}
@@ -2287,7 +2290,7 @@ function renderHome(){
   <div class="card stat center fade unit" onclick="go('cards')"><div style="font-size:2.4rem">🃏</div><div class="v">${cardsToday}</div><div class="l">flashcards para hoje</div></div>
   <div class="card stat center fade unit" onclick="go('plan')"><div style="font-size:2.4rem">${ps.diff<0?"⚠️":"✅"}</div><div class="v vs">${ps.diff<0?ps.behind+" atividade(s) atrasada(s)":ps.diff>=baseTasks()?"Adiantado(a) 🚀":"Em dia"}</div><div class="l">status do plano</div></div>
  </div>
- <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm" onclick="go('theory')">📚 Teoria & Guias</button><button class="btn sm primary" onclick="go('immerse')">🎤 Complete a Música</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
+ <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm" onclick="openFreeChecker()">✨ Corretor de Frases</button><button class="btn sm" onclick="go('theory')">📚 Teoria & Guias</button><button class="btn sm primary" onclick="go('immerse')">🎤 Músicas & Letras</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
  <div class="grid g2 mt">
   <div class="card fade"><div class="row between"><h3>📋 Plano de hoje</h3><span class="chip">${tp.done.length}/${tp.study?tp.done.length+tp.items.length:0} atividades</span></div>${todayHtml}</div>
   <div class="card fade"><h3>🧭 Continue sua trilha</h3>${nxt?`<div class="row mt1" style="flex-wrap:nowrap"><div style="font-size:2.6rem">${nxt.u.icon}</div><div style="flex:1;min-width:0">${lvChip(nxt.u.level)} <b>${esc(nxt.u.title)}</b><div class="small muted">${esc(nxt.u.pt)}</div><div class="bar mt1"><div style="width:${unitProgress(nxt.u)*100}%"></div></div></div></div><div class="row mt"><button class="btn primary" onclick="startActivity('${nxt.u.id}','${nxt.k}',()=>go('home'))">▶ ${SKILLS[nxt.k].e} ${SKILLS[nxt.k].n}</button><button class="btn" onclick="openUnit('${nxt.u.id}')">Ver unidade</button></div>`:`<div class="empty"><div class="e">🏆</div>Você concluiu toda a trilha! Continue revisando com flashcards e treinos livres.</div>`}
@@ -2429,6 +2432,106 @@ function vocabQs(words,n,pool){pool=pool||words;return sample(words,Math.min(n,w
  if(t===2)return mkQ("🎧 Ouça e escolha a palavra que você ouviu:",w[0],o.slice(0,3).map(x=>x[0]),{audio:w[0]});
  return mkQ(`O que significa <b>“${esc(w[0])}”</b>?`,w[1],o.slice(0,3).map(x=>x[1]),{audio:w[0]});});}
 
+/* ===================== CORRETOR DE INGLÊS (ONLINE + BR) ===================== */
+const BR_RULES=[
+ [/\b(i|he|she|we|they|you)\s+have\s+(\d+)\s+years(\s+old)?\b/gi,"Idade em inglês sempre usa o verbo to be, nunca 'have'!",m=>{const p=m.split(/\s+/)[0];const be=/^i$/i.test(p)?"am":/^(he|she)$/i.test(p)?"is":"are";const num=(m.match(/\d+/)||["20"])[0];return `${/^i$/i.test(p)?"I":p} ${be} ${num} years old`;}],
+ [/\b(i'm|i am|he's|he is|she's|she is|we're|we are|they're|they are)\s+agree\b/gi,"'Agree' já é um verbo normal — não use am/is/are antes!",m=>m.replace(/(i'm|i am)/i,"I").replace(/(he's|he is)/i,"he").replace(/(she's|she is)/i,"she").replace(/(we're|we are)/i,"we").replace(/(they're|they are)/i,"they")],
+ [/\bdidn't\s+(went|saw|bought|ate|had|made|came|took|did|was|were|sang|wrote|spoke|drove)\b/gi,"Depois de 'didn't', o verbo principal volta para a forma base (ex.: didn't go, didn't see)!",null],
+ [/\b(he|she|it)\s+don't\b/gi,"Com he, she e it no presente, a negativa é 'doesn't'!",m=>m.replace(/don't/i,"doesn't")],
+ [/\bdoesn't\s+([a-z]{2,})s\b/gi,"Depois de 'doesn't', o verbo perde o '-s' (ex.: doesn't like, não doesn't likes)!",m=>m.replace(/s$/,"")],
+ [/\b(should|must|mustn't|can|can't|could|will|won't|would)\s+to\s+[a-z]+\b/gi,"Depois de verbos modais (can, should, must, will, would), nunca use 'to'!",m=>m.replace(/\s+to\s+/i," ")],
+ [/\bdespite\s+of\b/gi,"'Despite' nunca leva 'of'! Use 'despite' sozinho ou 'in spite of'.",()=>"despite"],
+ [/\bif\s+[^.,!?;]{1,35}\bwill\b/gi,"Em orações condicionais, nunca use 'will' no lado do 'if' (ex.: If it rains, I will...).",null],
+ [/\bthere\s+is\s+(two|three|four|five|six|many|several|lots of)\b/gi,"No plural, use sempre 'there are'!",m=>m.replace(/there\s+is/i,"there are")],
+ [/\bmore\s+(better|worse|cheaper|bigger|smaller|older|taller|faster|easier)\b/gi,"Não misture 'more' com adjetivo curto/irregular que já está no comparativo!",m=>m.replace(/more\s+/i,"")],
+ [/\b(goed|buyed|eated|seed|taked|maked|singed|teached|bringed|thinked|writed|speaked)\b/gi,"Verbo irregular no passado! (go→went, buy→bought, eat→ate, see→saw, take→took, make→made, sing→sang, teach→taught, bring→brought, think→thought, write→wrote, speak→spoke)",m=>({goed:"went",buyed:"bought",eated:"ate",seed:"saw",taked:"took",maked:"made",singed:"sang",teached:"taught",bringed:"brought",thinked:"thought",writed:"wrote",speaked:"spoke"}[m.toLowerCase()]||m)],
+ [/(^|\s)i(?=(\s|'|’|[.,!?]|$))/g,"Em inglês, o pronome 'I' (eu) é SEMPRE escrito com letra maiúscula!",m=>m.replace("i","I")]
+];
+const LT_CAT={TYPOS:"Ortografia",GRAMMAR:"Gramática",PUNCTUATION:"Pontuação",CASING:"Maiúscula",CONFUSED_WORDS:"Palavra parecida",STYLE:"Estilo",REDUNDANCY:"Repetição",MISC:"Dica"};
+function brChecks(text){
+ const issues=[];
+ BR_RULES.forEach(([re,why,fixFn])=>{
+  re.lastIndex=0;let m;
+  while((m=re.exec(text))!==null){
+   const raw=m[0].trim(),off=m.index+(m[0].length-m[0].trimStart().length);
+   const rep=fixFn?fixFn(raw):null;
+   issues.push({offset:off,length:raw.length,wrong:raw,replacements:rep?[rep]:[],message:why,cat:"Dica para brasileiros",src:"br"});
+  }
+ });
+ return issues;
+}
+async function checkEnglish(text){
+ const local=brChecks(text);
+ let online=[],usedApi=false;
+ try{
+  const body=new URLSearchParams({text,language:"en-US"});
+  const ctrl=new AbortController();const tid=setTimeout(()=>ctrl.abort(),6500);
+  const res=await fetch("https://api.languagetool.org/v2/check",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body,signal:ctrl.signal});
+  clearTimeout(tid);
+  if(res.ok){
+   const data=await res.json();usedApi=true;
+   online=(data.matches||[]).map(m=>({
+    offset:m.offset,length:m.length,wrong:text.slice(m.offset,m.offset+m.length),
+    replacements:(m.replacements||[]).slice(0,3).map(r=>r.value),
+    message:m.message||m.shortMessage||"Revise este trecho.",
+    cat:LT_CAT[m.rule?.category?.id]||"Gramática",src:"lt"
+   }));
+  }
+ }catch(e){}
+ // Combinar sem duplicar trechos sobrepostos (priorizando dica BR quando o trecho coincide)
+ const merged=[...online];
+ local.forEach(b=>{
+  const ov=merged.some(o=>Math.max(o.offset,b.offset)<Math.min(o.offset+o.length,b.offset+b.length));
+  if(!ov)merged.push(b);
+  else{const ex=merged.find(o=>Math.max(o.offset,b.offset)<Math.min(o.offset+o.length,b.offset+b.length));if(ex)ex.brNote=b.message;}
+ });
+ merged.sort((a,b)=>a.offset-b.offset);
+ // Montar texto destacado e versão corrigida automática
+ let hl="",corr="",pos=0;
+ merged.forEach(it=>{
+  if(it.offset<pos)return;
+  hl+=esc(text.slice(pos,it.offset));
+  corr+=text.slice(pos,it.offset);
+  const seg=text.slice(it.offset,it.offset+it.length);
+  hl+=`<mark class="err-mark" title="${esc(it.message)}">${esc(seg)}</mark>`;
+  const firstFix=it.replacements[0]&&!it.replacements[0].includes(" / ")?it.replacements[0]:seg;
+  corr+=firstFix;
+  pos=it.offset+it.length;
+ });
+ hl+=esc(text.slice(pos));corr+=text.slice(pos);
+ return{issues:merged,hl,corrected:corr,usedApi};
+}
+function renderCorrectionHTML(res,orig){
+ const n=res.issues.length;
+ if(!n)return `<div class="corr-box"><b>🎉 Nenhum erro de gramática ou ortografia encontrado!</b><div class="small mt1">Sua frase ficou limpinha: <b>“${esc(orig)}”</b> ${sayBtn(orig)}</div>${res.usedApi?`<div class="tiny muted mt1">Verificado online com <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> + regras para brasileiros.</div>`:`<div class="tiny muted mt1">Modo offline (conecte-se à internet para correção gramatical completa via LanguageTool).</div>`}</div>`;
+ return `<div class="mt"><div class="card" style="padding:14px;background:var(--card2);box-shadow:none"><b class="small">🔎 Onde estão os ajustes (${n} encontrado(s)):</b><div class="mt1" style="font-size:1.05rem;line-height:1.7">${res.hl}</div></div>
+ ${res.issues.map(it=>`<div class="corr-item"><div class="row between"><span class="chip">${esc(it.cat)}</span></div><div class="mt1">❌ <span class="bad-t">${esc(it.wrong)}</span>${it.replacements.length?` &nbsp;→&nbsp; ✅ <span class="ok-t">${it.replacements.map(esc).join(" / ")}</span>`:""}</div><div class="small muted mt1">💡 ${esc(it.message)}</div>${it.brNote?`<div class="small mt1" style="color:var(--primary)">🇧🇷 ${esc(it.brNote)}</div>`:""}</div>`).join("")}
+ <div class="corr-box"><div class="row between"><b>✨ Versão corrigida da sua frase:</b><div class="row">${sayBtn(res.corrected,"🔊 Ouvir")}<button class="say" data-say="${esc(res.corrected)}" data-rate="0.7">🐢 Devagar</button></div></div><div class="mt1" style="font-size:1.06rem;font-weight:600">“${esc(res.corrected)}”</div></div>
+ <div class="tiny muted mt1">${res.usedApi?`Correção automática com <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> + detector de erros comuns de brasileiros.`:"Verificação offline ativa (online a correção fica ainda mais completa via LanguageTool!)."}</div></div>`;
+}
+function openFreeChecker(){
+ stopAll();closeModal();
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="practice"));
+ updateSide();
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('practice')">← Voltar para Praticar</button><div><div class="muted small">✨ Correção automática online + dicas para brasileiros</div><h2 style="margin:4px 0 0">✍️ Corretor Livre de Frases em Inglês</h2></div></div>
+ <div class="card fade"><p class="small muted" style="margin-top:0">Escreva qualquer frase, legenda, e-mail ou diário em inglês! O app destaca cada erro de gramática ou ortografia, explica como melhorar e mostra a versão corrigida com áudio 🔊.</p>
+ <textarea id="fc_txt" placeholder="Ex.: Yesterday I goed to the park and I have 20 years old. She don't like rain!"></textarea>
+ <div class="row mt"><button class="btn primary" id="fc_go">✨ Corrigir meu inglês</button><button class="btn" id="fc_ex">🧪 Testar com frase de exemplo</button><button class="btn ghost" id="fc_clr">Limpar</button></div>
+ <div id="fc_out"></div></div>`);
+ $("#fc_ex").onclick=()=>{$("#fc_txt").value="Yesterday I goed to the park with my friends. I have 20 years old and she don't like rain, despite of the music was great.";};
+ $("#fc_clr").onclick=()=>{$("#fc_txt").value="";$("#fc_out").innerHTML="";};
+ $("#fc_go").onclick=async()=>{
+  const t=$("#fc_txt").value.trim();if(t.length<3)return toast("Escreva uma frase em inglês primeiro 🙂","warn");
+  const btn=$("#fc_go");btn.disabled=true;btn.textContent="🔎 Analisando seu inglês...";
+  const res=await checkEnglish(t);
+  btn.disabled=false;btn.textContent="✨ Corrigir meu inglês";
+  const gtUrl=`https://translate.google.com/?sl=en&tl=pt&text=${encodeURIComponent(res.corrected)}&op=translate`;
+  $("#fc_out").innerHTML=renderCorrectionHTML(res,t)+`<div class="row mt1"><a class="btn sm" href="${gtUrl}" target="_blank" rel="noopener">🇧🇷 Conferir tradução no Google Tradutor ↗</a></div>`;
+  addXP(3,"writing",2,false);save();
+ };
+ window.scrollTo(0,0);
+}
+
 const ACT={
  grammar(ctx){const u=ctx.unit;
   main(`${head(ctx)}<div class="card fade">${theoryBody(u)}<div class="fb warn small mt">💡 Leia os exemplos em voz alta antes dos exercícios. Quando se sentir pronto(a), teste o que aprendeu!</div><div class="row mt"><button class="btn primary" id="go">Fazer os exercícios (${u.quiz.length} perguntas) →</button></div></div>`);
@@ -2474,15 +2577,18 @@ const ACT={
   main(`${head(ctx)}<div class="card fade"><h3>✍️ Proposta</h3><p style="font-size:1.08rem">${esc(w.prompt)}</p><div class="row small"><span class="muted">Tente usar:</span>${w.keys.map(k=>`<span class="chip key" data-k="${esc(k)}">${esc(k)}</span>`).join("")}</div><textarea id="txt" class="mt" placeholder="Write here... (escreva em inglês, sem tradutor 😉)"></textarea><div class="row between small mt1"><span id="wc" class="muted">0 / ${w.min} palavras</span><span class="muted">Sem medo de errar: é assim que se aprende!</span></div><div class="row mt"><button class="btn primary" id="send">Enviar e ver feedback</button><button class="btn ghost" id="model">👀 Ver exemplo de resposta</button></div><div id="fb"></div></div>`);
   const ta=$("#txt");ta.oninput=()=>{const n=wcount(ta.value);$("#wc").textContent=`${n} / ${w.min} palavras`;$("#wc").style.color=n>=w.min?"var(--ok)":"";$$(".key").forEach(c=>c.classList.toggle("on",hasKey(ta.value,c.dataset.k)));};
   $("#model").onclick=()=>{$("#fb").innerHTML=`<div class="example mt"><b>Exemplo:</b> ${esc(w.model)} ${sayBtn(w.model)}</div>`;};
-  $("#send").onclick=()=>{const t=ta.value.trim(),n=wcount(t);if(n<3)return toast("Escreva um pouquinho mais 🙂","warn");
+  $("#send").onclick=async()=>{const t=ta.value.trim(),n=wcount(t);if(n<3)return toast("Escreva um pouquinho mais 🙂","warn");
+   const btn=$("#send");btn.disabled=true;btn.textContent="🔎 Corrigindo seu texto...";
+   const corr=await checkEnglish(t);
    const found=w.keys.filter(k=>hasKey(t,k)),sents=t.split(/(?<=[.!?])\s+/).filter(x=>x.trim());
-   const capOk=sents.filter(x=>/^[^a-zA-Z]*[A-Z]/.test(x)).length/Math.max(1,sents.length),iLower=/(^|\s)i(\s|'|’)/.test(t),endOk=/[.!?]["”']?$/.test(t);
-   const sc=Math.min(1,0.5*Math.min(1,n/w.min)+0.3*(found.length/w.keys.length)+0.2*((capOk+(iLower?0:1)+(endOk?1:0))/3));
+   const capOk=sents.filter(x=>/^[^a-zA-Z]*[A-Z]/.test(x)).length/Math.max(1,sents.length),endOk=/[.!?]["”']?$/.test(t);
+   const errPen=Math.min(0.28,corr.issues.length*0.06);
+   const sc=Math.max(0.25,Math.min(1,0.45*Math.min(1,n/w.min)+0.3*(found.length/w.keys.length)+0.25*Math.max(0,(capOk+(endOk?1:0))/2-errPen)));
    const tips=[n<w.min?`📏 Tente chegar a ${w.min} palavras (você escreveu ${n}).`:`📏 Tamanho ótimo: ${n} palavras!`,found.length===w.keys.length?"🧩 Você usou todas as estruturas sugeridas!":`🧩 Você usou ${found.length} de ${w.keys.length} estruturas sugeridas. Faltou: ${w.keys.filter(k=>!found.includes(k)).map(esc).join(", ")}.`];
-   if(capOk<1)tips.push("🔠 Comece cada frase com letra maiúscula.");if(iLower)tips.push("🔠 Em inglês, “I” (eu) é sempre maiúsculo.");if(!endOk)tips.push("✒️ Termine o texto com um ponto final.");
+   if(capOk<1)tips.push("🔠 Comece cada frase com letra maiúscula.");if(!endOk)tips.push("✒️ Termine o texto com um ponto final.");
    S.journal.unshift({d:today(),unit:ctx.unit.id,prompt:w.prompt,text:t});save();
-   $("#send").disabled=true;$("#model").remove();ta.disabled=true;
-   $("#fb").innerHTML=`<div class="fb ${sc>=.7?"ok":"warn"} mt"><b>Feedback automático</b><ul>${tips.map(x=>`<li>${x}</li>`).join("")}</ul><div class="small">ℹ️ A correção aqui é básica (tamanho, estruturas e pontuação). Para revisar a gramática do seu texto, mostre-o a um professor ou ao DIO Agent.</div></div><div class="example"><b>Compare com um exemplo:</b> ${esc(w.model)} ${sayBtn(w.model)}</div><div class="row mt"><button class="btn primary" id="fin">Concluir →</button></div>`;
+   btn.textContent="✓ Corrigido";$("#model")?.remove();ta.disabled=true;
+   $("#fb").innerHTML=`<div class="fb ${sc>=.7?"ok":"warn"} mt"><b>Feedback da sua escrita</b><ul>${tips.map(x=>`<li>${x}</li>`).join("")}</ul></div>${renderCorrectionHTML(corr,t)}<div class="example mt"><b>Compare com um exemplo:</b> ${esc(w.model)} ${sayBtn(w.model)}</div><div class="row mt"><button class="btn primary" id="fin">Concluir →</button></div>`;
    $("#fin").onclick=()=>result(ctx,sc);};},
  task(ctx){
   main(`${head(ctx)}<div class="card fade" style="max-width:760px"><div style="font-size:2.8rem">🎯</div><h3>Missão do mundo real</h3><p style="font-size:1.15rem">${esc(ctx.unit.task)}</p><div class="fb warn small">💡 Por que isso funciona? Usar o inglês fora do app, em situações reais, é o que transforma conhecimento em habilidade.</div><label>Como foi? Anote algo que você aprendeu (opcional)</label><textarea id="note" style="min-height:90px" placeholder="Ex.: aprendi que “fridge” é geladeira!"></textarea><div class="row mt"><button class="btn primary" id="done">✅ Fiz a missão!</button><button class="btn ghost" onclick="backFrom()">Faço depois</button></div></div>`);
@@ -2966,6 +3072,59 @@ function buildLinesFromText(rawEn,rawPt=""){
   return{pre,ans,post,pt:ptL[idx]||"",opts:[ans,...wrongs],tip:"Ouça no 🐢 devagar e repita em voz alta acompanhando o ritmo!"};
  }).filter(Boolean);
 }
+/* ===== BUSCA AUTOMÁTICA DE LETRA INTEIRA (LRCLIB / LYRICS.OVH) + TRADUÇÃO (MYMEMORY) ===== */
+async function fetchFullLyrics(artist,title){
+ const cleanT=title.replace(/\s*\((A1|A2|B1|B2|C1|C2)[^)]*\)/gi,"").trim();
+ const shortT=cleanT.replace(/\s*\([^)]*\)/g,"").trim();
+ const hdr={"Lrclib-Client":"ProjetoFluencia2027/1.0 (https://irispsilva.github.io/projeto-fluencia-2027/)"};
+ const stripTs=s=>String(s||"").replace(/\[\d+:\d+(?:\.\d+)?\]\s*/g,"").trim();
+ const pickBest=(arr)=>{
+  if(!Array.isArray(arr)||!arr.length)return"";
+  const aLow=artist.toLowerCase();
+  const good=arr.find(x=>(x.plainLyrics||x.syncedLyrics)&&String(x.artistName||"").toLowerCase().includes(aLow))||arr.find(x=>x.plainLyrics||x.syncedLyrics);
+  return good?(good.plainLyrics||stripTs(good.syncedLyrics)).trim():"";
+ };
+ const urls=[
+  `https://lrclib.net/api/search?track_name=${encodeURIComponent(cleanT)}&artist_name=${encodeURIComponent(artist)}`,
+  shortT!==cleanT?`https://lrclib.net/api/search?track_name=${encodeURIComponent(shortT)}&artist_name=${encodeURIComponent(artist)}`:null,
+  `https://lrclib.net/api/search?q=${encodeURIComponent(artist+" "+shortT)}`
+ ].filter(Boolean);
+ for(const u of urls){
+  try{const r=await fetch(u,{headers:hdr});if(r.ok){const txt=pickBest(await r.json());if(txt)return txt;}}catch(e){}
+ }
+ try{const r=await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(artist)}/${encodeURIComponent(shortT)}`);if(r.ok){const d=await r.json();if(d.lyrics)return d.lyrics.replace(/^Paroles de la chanson.*\r?\n/i,"").trim();}}catch(e){}
+ return"";
+}
+async function mmTranslate(text){
+ const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|pt-BR`);
+ if(!r.ok)throw 0;
+ const d=await r.json();
+ const out=d?.responseData?.translatedText||"";
+ if(/MYMEMORY WARNING/i.test(out))throw 0;
+ return out;
+}
+async function translateLyricsToPt(enText,onStep){
+ const lines=enText.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ const uniq=[],seen=new Map();
+ lines.forEach(l=>{const k=l.toLowerCase();if(!seen.has(k)){seen.set(k,"");uniq.push(l);}});
+ // Agrupar versos únicos em lotes de até 380 caracteres
+ const batches=[];let cur=[],len=0;
+ uniq.forEach(l=>{if(cur.length&&(len+l.length+1>380||cur.length>=7)){batches.push(cur);cur=[];len=0;}cur.push(l);len+=l.length+1;});
+ if(cur.length)batches.push(cur);
+ for(let b=0;b<batches.length;b++){
+  if(onStep)onStep(b+1,batches.length);
+  const chunk=batches[b];
+  try{
+   const tr=await mmTranslate(chunk.join("\n"));
+   const parts=tr.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   if(parts.length===chunk.length){chunk.forEach((orig,j)=>seen.set(orig.toLowerCase(),parts[j]));}
+   else{
+    for(const orig of chunk){try{seen.set(orig.toLowerCase(),await mmTranslate(orig));}catch(e){}}
+   }
+  }catch(e){}
+ }
+ return lines.map(l=>seen.get(l.toLowerCase())||"").join("\n");
+}
 function openSongStudio(songId,tab="lyrics"){
  stopAll();closeModal();
  const m=findSongMeta(songId);if(!m)return;
@@ -2973,31 +3132,52 @@ function openSongStudio(songId,tab="lyrics"){
  updateSide();
  const saved=S.immersion.lyrics[songId]||(S.immersion.lyrics[songId]={en:"",pt:"",done:{},yt:""});
  const ytId=saved.yt||m.song.yt||"";
- const cleanT=m.song.t.replace(/\s*\([^)]*\)/g,"");
+ const cleanT=m.song.t.replace(/\s*\((A1|A2|B1|B2|C1|C2)[^)]*\)/gi,"").trim();
  const letrasUrl=`https://www.letras.mus.br/?q=${encodeURIComponent(cleanT+" "+m.artist.name)}`;
- let curTab=tab,hidePt=false,editing=!saved.en;
+ let curTab=tab,hidePt=false,editing=false,loadingMsg="";
  main(`<div class="act-head fade"><button class="btn ghost" onclick="go('immerse')">← Voltar às Músicas</button><div style="flex:1"><div class="muted small">🎧 Estúdio da Música · ${esc(m.artist.name)}</div><h2 style="margin:4px 0 0">${esc(m.song.t)}</h2></div>${SONG_GAMES[songId]?`<button class="btn primary sm" onclick="playSongGame('${songId}')">🎮 Complete a música</button>`:""}</div>
  ${playerBox(m.song.t,m.artist.name,m.song.spot,m.artist.spotArtist,ytId,true)}
- <div class="t-tabs" id="st_tabs"><button class="btn ${curTab==="lyrics"?"primary":""}" data-st="lyrics">📖 Letra + Tradução (Acompanhar)</button><button class="btn ${curTab==="xray"?"primary":""}" data-st="xray">🔍 Frases-chave, Tradução & Raio-X</button></div>
+ <div class="t-tabs" id="st_tabs"><button class="btn ${curTab==="lyrics"?"primary":""}" data-st="lyrics">📖 Letra Inteira + Tradução</button><button class="btn ${curTab==="xray"?"primary":""}" data-st="xray">🔍 Frases-chave, Tradução & Raio-X</button></div>
  <div id="st_body"></div>`);
  wireMp3();
+ const autoLoad=async(force=false)=>{
+  if(loadingMsg)return;
+  if(!force&&saved.en)return;
+  loadingMsg="🔎 Buscando a letra completa de “"+cleanT+"”...";editing=false;drawBody();
+  const en=await fetchFullLyrics(m.artist.name,m.song.t);
+  if(!en){
+   loadingMsg="";editing=true;drawBody();
+   return toast("Não consegui puxar essa letra automaticamente agora. Você pode colar do Letras.mus.br abaixo! 🙂","warn",5000);
+  }
+  saved.en=en;save();
+  loadingMsg="🇧🇷 Letra encontrada! Traduzindo verso por verso para português...";drawBody();
+  const pt=await translateLyricsToPt(en,(step,tot)=>{loadingMsg=`🇧🇷 Traduzindo verso por verso... (${step}/${tot})`;const el=$("#ly_status");if(el)el.textContent=loadingMsg;});
+  saved.pt=pt;loadingMsg="";save();
+  toast("🎉 Letra inteira + tradução carregadas e salvas no seu navegador!","ok");
+  drawBody();
+ };
  const drawBody=()=>{
   $$("#st_tabs button").forEach(b=>b.classList.toggle("primary",b.dataset.st===curTab));
   if(curTab==="xray"){
    const list=SONG_GAMES[songId]||[];
    $("#st_body").innerHTML=list.length?`<div class="card fade"><div class="row between"><h3 style="margin:0">🔍 Frases-chave com Tradução e Raio-X</h3><button class="btn sm primary" onclick="playSongGame('${songId}')">🎮 Treinar no Complete a Música</button></div><p class="small muted">Ouça cada frase devagar, veja a tradução e entenda a estrutura peça por peça:</p>
     ${list.map((it,idx)=>{const full=`${it.pre} ${it.ans} ${it.post}`.replace(/\s+([.,!?;:])/g,"$1").trim();return `<div class="theory-sec"><div class="row between"><b>${idx+1}. “${esc(full)}”</b><div class="row">${sayBtn(full,"🔊 Ouvir")}<button class="say" data-say="${esc(full)}" data-rate="0.65">🐢 Devagar</button></div></div><div class="pt-box"><b>🇧🇷 Tradução:</b> ${esc(it.pt)}</div><div class="xray">${it.parts.map(p=>`<div class="xray-item"><span class="xray-tok">${esc(p[0])}</span><span>${esc(p[1])}</span></div>`).join("")}</div></div>`;}).join("")}</div>`
-    :`<div class="card fade"><div class="empty"><div class="e">🎵</div>Cole a letra na aba <b>📖 Letra + Tradução</b> para treinar verso por verso e gerar um jogo Complete a Música!</div></div>`;
+    :`<div class="card fade"><div class="empty"><div class="e">🎵</div>Use a aba <b>📖 Letra Inteira + Tradução</b> para carregar a letra e gerar um jogo Complete a Música!</div></div>`;
+   return;
+  }
+  if(loadingMsg){
+   $("#st_body").innerHTML=`<div class="card center fade" style="padding:36px 20px"><div style="font-size:2.6rem">🎧</div><h3 id="ly_status">${esc(loadingMsg)}</h3><p class="small muted">Isso acontece só na primeira vez — depois fica salvo no seu navegador e abre na hora!</p></div>`;
    return;
   }
   if(editing||!saved.en){
-   $("#st_body").innerHTML=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Acompanhe a Letra + Tradução tocando lá em cima!</h3><p class="small muted" style="margin:4px 0 0">Por direitos autorais, letras completas não ficam salvas no GitHub público — mas você pode colar aqui uma única vez e ela fica <b>salva no seu navegador</b> com áudio clicável em cada palavra! 🎧</p></div><a class="btn sm primary" href="${letrasUrl}" target="_blank" rel="noopener">🔗 Pegar letra + tradução no Letras.mus.br ↗</a></div>
+   $("#st_body").innerHTML=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Letra Inteira + Tradução</h3><p class="small muted" style="margin:4px 0 0">Clique em <b>✨ Buscar letra + tradução automaticamente</b> (online) ou cole manualmente do Letras.mus.br!</p></div><div class="row"><button class="btn sm primary" id="ly_auto">✨ Buscar letra + tradução automaticamente</button><a class="btn sm" href="${letrasUrl}" target="_blank" rel="noopener">🔗 Letras.mus.br ↗</a></div></div>
     <div class="grid g2 mt">
-     <div><label>🇺🇸 Letra em inglês (1 verso por linha)</label><textarea id="ly_en" style="min-height:200px" placeholder="Cole os versos em inglês aqui...">${esc(saved.en)}</textarea></div>
+     <div><label>🇺🇸 Letra em inglês (1 verso por linha)</label><textarea id="ly_en" style="min-height:200px" placeholder="Cole os versos em inglês aqui ou clique no botão acima...">${esc(saved.en)}</textarea></div>
      <div><label>🇧🇷 Tradução em português (1 verso por linha · opcional)</label><textarea id="ly_pt" style="min-height:200px" placeholder="Cole a tradução linha por linha aqui...">${esc(saved.pt)}</textarea></div>
     </div>
     <label>Link de outro vídeo no YouTube (opcional — ex.: lyric video)</label><input id="ly_yt" value="${esc(saved.yt?`https://youtu.be/${saved.yt}`:"")}" placeholder="Cole o link do YouTube se quiser trocar o vídeo acima">
     <div class="row mt"><button class="btn primary" id="ly_save">💾 Salvar letra para acompanhar</button>${saved.en?`<button class="btn ghost" id="ly_cancel">Cancelar</button>`:""}</div></div>`;
+   $("#ly_auto").onclick=()=>autoLoad(true);
    $("#ly_save").onclick=()=>{
     const en=$("#ly_en").value.trim(),pt=$("#ly_pt").value.trim(),ytRaw=$("#ly_yt").value.trim();
     if(!en)return toast("Cole pelo menos alguns versos em inglês 🙂","warn");
@@ -3011,17 +3191,21 @@ function openSongStudio(songId,tab="lyrics"){
    const ptLines=saved.pt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
    const doneCnt=enLines.filter((_,i)=>saved.done[i]).length;
    const clickWords=line=>line.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="w" data-say="${esc(t.replace(/[^A-Za-z'’-]/g,""))}">${esc(t)}</span>`:t).join("");
-   $("#st_body").innerHTML=`<div class="card fade ${hidePt?"biling-hide":""}" id="bilingCard"><div class="row between"><div><h3 style="margin:0">📖 Letra + Tradução (${doneCnt}/${enLines.length} versos dominados)</h3><div class="tiny muted">Clique em qualquer palavra em inglês para ouvir a pronúncia · clique em ✅ quando já conseguir cantar o verso!</div></div>
-    <div class="row"><button class="btn sm" id="b_hide">${hidePt?"🇧🇷 Mostrar tradução":"🙈 Esconder tradução (testar!)"}</button><button class="btn sm primary" id="b_play">🎮 Jogar Complete com ESTA letra</button><button class="btn sm" id="b_edit">✏️ Editar</button></div></div>
-    <div class="mt reading" style="font-size:1rem;line-height:1.5">${enLines.map((l,i)=>{const ok=!!saved.done[i];const pt=ptLines[i]||"";return `<div class="biling-row ${ok?"ok":""}"><button class="btn ghost sm" style="padding:4px 7px" data-li="${i}" title="Marcar verso dominado">${ok?"✅":"⬜"}</button><div style="flex:1;min-width:0"><div class="biling-en">${clickWords(l)}</div>${pt?`<div class="biling-pt">🇧🇷 ${esc(pt)}</div>`:""}</div><div class="row" style="gap:4px">${sayBtn(l,"🔊")}<button class="say" data-say="${esc(l)}" data-rate="0.65" title="Devagar">🐢</button></div></div>`;}).join("")}</div></div>`;
+   $("#st_body").innerHTML=`<div class="card fade ${hidePt?"biling-hide":""}" id="bilingCard"><div class="row between"><div><h3 style="margin:0">📖 Letra Inteira + Tradução (${doneCnt}/${enLines.length} versos dominados)</h3><div class="tiny muted">Clique em qualquer palavra em inglês para ouvir a pronúncia · clique em ✅ quando já conseguir cantar o verso!</div></div>
+    <div class="row"><button class="btn sm" id="b_hide">${hidePt?"🇧🇷 Mostrar tradução":"🙈 Esconder tradução"}</button><button class="btn sm primary" id="b_play">🎮 Jogar Complete com ESTA letra</button><button class="btn sm" id="b_reload">🔄 Recarregar</button><button class="btn sm" id="b_edit">✏️ Editar</button></div></div>
+    <div class="mt reading" style="font-size:1rem;line-height:1.5">${enLines.map((l,i)=>{const ok=!!saved.done[i];const pt=ptLines[i]||"";return `<div class="biling-row ${ok?"ok":""}"><button class="btn ghost sm" style="padding:4px 7px" data-li="${i}" title="Marcar verso dominado">${ok?"✅":"⬜"}</button><div style="flex:1;min-width:0"><div class="biling-en">${clickWords(l)}</div>${pt?`<div class="biling-pt">🇧🇷 ${esc(pt)}</div>`:""}</div><div class="row" style="gap:4px">${sayBtn(l,"🔊")}<button class="say" data-say="${esc(l)}" data-rate="0.65" title="Devagar">🐢</button></div></div>`;}).join("")}</div>
+    <div class="tiny muted mt">🌐 Letra carregada dinamicamente via LRCLIB e traduzida via MyMemory (salva só no seu navegador).</div></div>`;
    $("#b_hide").onclick=()=>{hidePt=!hidePt;drawBody();};
    $("#b_edit").onclick=()=>{editing=true;drawBody();};
+   $("#b_reload").onclick=()=>autoLoad(true);
    $("#b_play").onclick=()=>{const ls=buildLinesFromText(saved.en,saved.pt);if(!ls.length)return toast("Precisa de versos em inglês para gerar o jogo.","warn");runSongQuiz({id:songId,title:m.song.t,artist:m.artist.name,spot:m.song.spot,spotArtist:m.artist.spotArtist,yt:ytId},ls);};
    $$("[data-li]").forEach(b=>b.onclick=()=>{const k=+b.dataset.li;saved.done[k]=!saved.done[k];save();drawBody();});
   }
  };
  $$("#st_tabs button").forEach(b=>b.onclick=()=>{curTab=b.dataset.st;drawBody();});
- drawBody();window.scrollTo(0,0);
+ const isWeb=location.protocol==="https:"||location.protocol==="http:";
+ if(!saved.en&&isWeb&&curTab==="lyrics")autoLoad(false);else drawBody();
+ window.scrollTo(0,0);
 }
 function autoXray(s){
  const out=[];
@@ -3186,7 +3370,7 @@ function renderImmerse(tab){
 function renderPractice(){
  main(`<div class="page-title"><div><h1>🏋️ Praticar</h1><p class="muted">Treine a habilidade que quiser com o conteúdo das unidades liberadas. Repetir é o que fixa!</p></div></div>
  <div class="grid g3">${Object.entries(SKILLS).map(([k,s])=>`<div class="card unit fade" onclick="pickUnit('${k}')"><div class="emoji">${s.e}</div><h3 class="mt1" style="margin-bottom:2px">${s.n}</h3><p class="muted small" style="margin:0">${SKILL_DESC[k]}</p><div class="tiny muted mt1">⏱️ ~${s.min} min</div></div>`).join("")}</div>
- <h2 class="mt2">⚡ Treinos rápidos</h2><div class="grid g2"><div class="card unit fade" onclick="mixedVocab()"><div class="emoji">🎲</div><h3 class="mt1">Treino misto de vocabulário</h3><p class="muted small" style="margin:0">10 perguntas com todas as palavras dos seus flashcards.</p></div><div class="card unit fade" onclick="mixedGrammar()"><div class="emoji">🔀</div><h3 class="mt1">Revisão mista de gramática</h3><p class="muted small" style="margin:0">10 perguntas sorteadas das unidades que você já estudou.</p></div></div>
+ <h2 class="mt2">⚡ Treinos rápidos</h2><div class="grid g3"><div class="card unit fade" onclick="openFreeChecker()" style="border-color:var(--primary)"><div class="emoji">✨</div><h3 class="mt1">Corretor livre de frases</h3><p class="muted small" style="margin:0">Escreva qualquer frase em inglês e receba correção real de gramática e ortografia!</p></div><div class="card unit fade" onclick="mixedVocab()"><div class="emoji">🎲</div><h3 class="mt1">Treino misto de vocabulário</h3><p class="muted small" style="margin:0">10 perguntas com todas as palavras dos seus flashcards.</p></div><div class="card unit fade" onclick="mixedGrammar()"><div class="emoji">🔀</div><h3 class="mt1">Revisão mista de gramática</h3><p class="muted small" style="margin:0">10 perguntas sorteadas das unidades que você já estudou.</p></div></div>
  <h2 class="mt2">📓 Meu diário de escrita</h2><div class="card fade">${S.journal.length?S.journal.slice(0,30).map(j=>`<div class="example"><div class="tiny muted">${fmtDate(j.d)} · ${esc(j.prompt)}</div><div class="mt1" style="white-space:pre-wrap">${esc(j.text)}</div></div>`).join(""):`<div class="empty"><div class="e">📓</div>Seus textos e anotações das missões aparecem aqui. Reler textos antigos mostra o quanto você evoluiu!</div>`}</div>`);
 }
 function pickUnit(skill){const unl=ALL_UNITS.filter(u=>levelUnlocked(u.level)),rnd=pick(unl);
