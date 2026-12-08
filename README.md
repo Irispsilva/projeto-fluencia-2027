@@ -4,6 +4,11 @@ Aplicativo web completo e 100% offline (em um único arquivo HTML) para aprender
 
 ## ✨ O que tem no app
 
+- **🌟 Módulo A1 Aprofundado (Base Sólida do Zero):**
+  - Todas as 9 unidades A1 com **aulas completas passo a passo**, **diálogos reais comentados com áudio**, **drills mentais de transformação**, **20 palavras por unidade**, **leituras graduadas longas (4 perguntas)** e **6 frases de escuta e fala**.
+  - **📖 Banco de 530+ Palavras Essenciais do A1** (14 categorias temáticas com busca, áudio, quiz e exportação 1-clique para Flashcards).
+  - **🎓 Prova Oficial de Fechamento A1 (CEFR):** simulado completo em 4 partes (Gramática, Leitura, Escuta e Escrita com corretor real) + diagnóstico exato de quais aulas revisar.
+  - **🗺️ Roteiro Real de Fluência (0 → B2/C1):** calculadora real de horas CEFR, rotina de 4 pilares (30 ou 60 min), checklist de 12 competências A1 e biblioteca curada de materiais gratuitos (British Council, BBC Learning English, ELLLO, News in Levels, Cambridge Dictionary e DIO English4Tech).
 - **🧗 Trilha completa do A1 ao C2 (49 unidades · padrão CEFR):**
   - **A1 (9 unidades):** Fonética e sons do inglês, *To be*, pronomes, artigos, plurais, demonstrativos, *Present Simple*, *Present Continuous*, *Can/Can't*, preposições, *Wh-questions*, posse `'s`, imperativo e futuro inicial.
   - **A2 (10 unidades):** *Past Simple*, verbos irregulares, *Past Continuous*, *Present Perfect* inicial, comparativos/superlativos, quantificadores, pronomes reflexivos e indefinidos, *too/enough*, modais, *verb patterns* e *phrasal verbs* iniciais.

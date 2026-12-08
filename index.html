@@ -297,6 +297,21 @@ th{color:var(--muted);font-weight:600}
 .wchip.placed{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
 .wchip.used{opacity:.28;pointer-events:none}
 .wrong-box{padding:14px 16px;border-radius:14px;background:var(--bad-soft);border-left:4px solid var(--bad);font-size:1.12rem;font-weight:700;margin:10px 0}
+/* modulo A1 profundo, dialogos, drills e roteiro */
+.deep-sec{padding:14px 16px;border-radius:14px;background:var(--card2);border-left:4px solid var(--pine);margin:10px 0}
+.deep-sec h5{margin:0 0 6px;font-size:1.02rem;color:var(--pine)}
+.deep-sec p{margin:4px 0 8px}
+.dlg-box{padding:14px;border-radius:16px;background:var(--card2);border:1.5px solid var(--border);margin:10px 0}
+.dlg-line{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--border);margin-top:8px}
+.dlg-spk{display:inline-block;font-size:.76rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);margin-right:6px}
+.dlg-box.hide-pt .dlg-pt{display:none}
+.drill-box{padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--border);margin-top:8px}
+.drill-ans{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.drill-box.open .drill-ans{display:block}
+.cando-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1.5px solid transparent;cursor:pointer;margin-top:8px;transition:.15s}
+.cando-item:hover{border-color:var(--primary)}
+.cando-item.on{background:var(--ok-soft);border-color:var(--ok)}
+.cando-item input{width:18px;height:18px;margin-top:2px;accent-color:var(--ok);flex-shrink:0}
 </style>
 </head>
 <body>
@@ -2595,6 +2610,856 @@ const EX_WRITE={
 
 
 <script>
+/* =====================================================================
+   MÓDULO A1 PROFUNDO — AULAS COMPLETAS, DIÁLOGOS COMENTADOS, DRILLS,
+   LEITURAS MAIORES E EXPANSÃO DAS 9 UNIDADES A1 (a1u0 → a1u8)
+   ===================================================================== */
+const A1_DEEP={
+ a1u0:{
+  sections:[
+   ["1. Por que inglês não se lê como se escreve?",
+    "<p>No português, quase sempre uma letra tem o mesmo som. Em inglês, <b>26 letras representam cerca de 44 sons diferentes</b>! Por isso tentar 'chutar' a pronúncia lendo como português gera tanta confusão — e entender os padrões básicos logo no primeiro dia muda tudo.</p><ul><li><b>Vogais curtas vs. longas:</b> <i>ship</i> (/ɪ/, curto = navio) vs. <i>sheep</i> (/iː/, longo = ovelha); <i>live</i> (morar) vs. <i>leave</i> (sair); <i>full</i> vs. <i>fool</i>.</li><li><b>A regra do 'E' mudo no final (Magic E):</b> um <b>e</b> no final da palavra quase nunca é pronunciado, mas <b>muda o som da vogal anterior</b> para o nome dela no alfabeto! Veja: <i>hat → hate</i>, <i>kit → kite</i>, <i>not → note</i>, <i>cut → cute</i>.</li><li><b>A vogal secreta do inglês (Schwa /ə/):</b> quase toda sílaba fraca vira um som bem relaxado de 'â', como o 'a' de 'cama': <i>sof<b>a</b></i>, <i>ban<b>a</b>n<b>a</b></i>, <i><b>a</b>bout</i>, <i>doct<b>o</b>r</i>, <i>st<b>u</b>dent</i>.</li></ul>"],
+   ["2. Os 5 sons que mais entregam o sotaque brasileiro (e como acertar)",
+    "<ul><li><b>TH (/θ/ e /ð/):</b> nunca troque por S, Z, T ou D! Encoste suavemente a pontinha da língua entre os dentes. Sem voz (só ar): <i>think, thank you, three, birthday</i>. Com vibração na garganta: <i>this, that, the, mother, brother</i>.</li><li><b>R americano (caipira suave):</b> no inglês americano, o R no começo (<i>red, right, rain</i>) não arranha a garganta como em 'rato' — curve a ponta da língua para trás sem encostar no céu da boca.</li><li><b>H inicial aspirado:</b> tem som de sopro leve (tipo nosso R de 'rato'): <i>hello, house, happy, hot</i>. Exceções com H mudo: <i>hour, honest, honor</i>.</li><li><b>L no final das palavras (Dark L):</b> em português viramos 'u' (Brasil → Brasiu). Em inglês, encoste a ponta da língua atrás dos dentes de cima em <i>feel, cool, school, table, people</i>!</li><li><b>Final de palavras sem 'i' extra:</b> evite falar 'faceboo-ki' ou 'sto-pi'. Termine seco na consoante: <i>stop, laptop, notebook, good, friend</i>.</li></ul>"],
+   ["3. Soletrando nomes, e-mails e códigos na vida real",
+    "<p>No aeroporto, hotel, cadastro ou entrevista, vão te perguntar: <b>How do you spell that?</b> (Como se soletra isso?).</p><ul><li><b>Vogais que mais confundem:</b> <b>A</b> = <i>êi</i> · <b>E</b> = <i>í</i> · <b>I</b> = <i>ái</i> · <b>O</b> = <i>ôu</i> · <b>U</b> = <i>iú</i>.</li><li><b>Consoantes traiçoeiras:</b> <b>G</b> (<i>djí</i>) vs. <b>J</b> (<i>djêi</i>) · <b>K</b> (<i>kêi</i>) vs. <b>Q</b> (<i>kiú</i>) · <b>R</b> (<i>ár</i>) · <b>W</b> (<i>dâbliu</i>) · <b>Y</b> (<i>uái</i>).</li><li><b>Símbolos de e-mail em inglês:</b> <b>@</b> = <i>at</i> · <b>.</b> = <i>dot</i> · <b>_</b> = <i>underscore</i> · <b>-</b> = <i>hyphen / dash</i> · duas letras iguais = <i>double</i> (ex.: <i>double S</i>).</li></ul>"]
+  ],
+  dialogue:{
+   title:"Soletrando nome e e-mail na recepção de um curso",
+   context:"Iris está fazendo a matrícula em um curso de inglês online e a atendente confirma os dados dela.",
+   lines:[
+    ["Receptionist","Good morning! Welcome to the English course. What is your full name, please?","Bom dia! Bem-vinda ao curso de inglês. Qual é o seu nome completo, por favor?","'Full name' = nome completo (first name + last name)."],
+    ["Iris","Hi! My name is Iris Silva.","Oi! Meu nome é Iris Silva.","Apresentação curta e direta."],
+    ["Receptionist","Nice to meet you, Iris! How do you spell your first name?","Prazer em conhecer você, Iris! Como se soletra seu primeiro nome?","'How do you spell...?' = pergunta obrigatória para soletrar."],
+    ["Iris","It's I-R-I-S. That's I like ice, R like red, I like ice, S like sun.","É I-R-I-S. I de gelo, R de vermelho, I de gelo, S de sol.","Dar uma palavra-exemplo ('I like ice') ajuda muito ao telefone!"],
+    ["Receptionist","Got it! And what is your email address?","Entendi! E qual é o seu endereço de e-mail?","'Got it!' = Entendi / Anotei! (super natural)."],
+    ["Iris","It is iris_silva@gmail.com — that's iris underscore silva at gmail dot com.","É iris_silva@gmail.com — iris underline silva arroba gmail ponto com.","@ = at · . = dot · _ = underscore."],
+    ["Receptionist","Sorry, could you repeat that slowly, please?","Desculpe, você poderia repetir devagar, por favor?","Frase de ouro para pedir para alguém falar mais devagar!"],
+    ["Iris","Of course! I-R-I-S, underscore, S-I-L-V-A, at gmail dot com.","Claro! I-R-I-S, underline, S-I-L-V-A, arroba gmail ponto com.","'Of course!' = Claro / Com certeza!"]
+   ]
+  },
+  drills:[
+   ["Como se lê o e-mail: ana.costa@mail.com?","ana dot costa at mail dot com","Ponto = dot · Arroba = at."],
+   ["Qual a diferença de som entre 'hat' e 'hate'?","hat (vogal curta) vs. hate ('hêit' — o E mudo alonga o A!)","Magic E no final transforma a vogal no nome dela no alfabeto."],
+   ["Como perguntar 'Como se soletra isso?' em inglês?","How do you spell that?","Estrutura fixa super usada em viagens e ligações."],
+   ["Como pedir educadamente para alguém repetir devagar?","Could you repeat that slowly, please?","Mais educado que só 'Repeat!'."],
+   ["Em qual palavra o H é mudo: 'house', 'happy' ou 'hour'?","hour","'Hour' soa igual a 'our' (/aʊər/), com H totalmente mudo."]
+  ],
+  moreVocab:[
+   ["letter","letra / carta","What is the first letter of your name?"],
+   ["vowel","vogal","English has five vowel letters, but many vowel sounds."],
+   ["consonant","consoante","Try not to add an extra 'i' after final consonants."],
+   ["pronunciation","pronúncia","Good pronunciation starts with careful listening."],
+   ["accent","sotaque","Everyone in the world speaks with an accent."],
+   ["slowly","devagar","Please speak a little more slowly."],
+   ["repeat","repetir","Could you repeat that word, please?"],
+   ["understand","entender","I understand the main idea!"],
+   ["mean","significar","What does this word mean?"],
+   ["question","pergunta","Can I ask a quick question?"],
+   ["answer","resposta / responder","Please write your answer in the notebook."],
+   ["practice","praticar / prática","Daily practice makes a huge difference."]
+  ],
+  moreQuiz:[
+   ["Como lemos o símbolo '@' em um endereço de e-mail?","at",["dot","dash","and"],"Em inglês, '@' se lê 'at' e '.' se lê 'dot'."],
+   ["O que o 'E' mudo no final faz em 'kit → kite' e 'not → note'?","Muda o som da vogal anterior para o nome dela no alfabeto",["Deixa a palavra no plural","Não muda nada no som","Muda o tempo verbal"],"É a regra do Magic E (e silencioso no final)."],
+   ["Qual é a forma mais educada de pedir para alguém soletrar uma palavra?","How do you spell that, please?",["Spell now!","What letter this?","You spell?"],"'How do you spell...?' é a expressão padrão."],
+   ["Qual par de palavras tem a vogal CURTA primeiro e LONGA depois?","ship / sheep",["sheep / ship","cat / car","hot / hat"],"ship (/ɪ/ curto) vs. sheep (/iː/ longo)."],
+   ["Como se diz 'O que esta palavra significa?' em inglês?","What does this word mean?",["What mean this word?","How means this word?","What is mean this?"],"Guarde essa frase de ouro de sobrevivência em sala e estudos!"]
+  ],
+  deepReading:{
+   title:"First Day at the Language Center",
+   text:"Today is Monday, and it is Lucas's first day at the International Language Center. At the front desk, the receptionist smiles and says, 'Good morning! Welcome! What is your full name?' Lucas answers slowly, 'My name is Lucas Ferreira.' Because Ferreira is not common in Canada, the receptionist asks, 'How do you spell your last name, please?' Lucas takes a deep breath and spells carefully: 'F-E-double R-E-I-R-A.' Next, she asks for his email address. Lucas says, 'It is lucas dot ferreira at mail dot com.' He feels a little nervous about his accent, so he asks, 'Sorry, did you understand me?' The receptionist laughs kindly and replies, 'Yes, perfectly! Your pronunciation is very clear. Remember: you don't need a native accent — you just need clear sounds!' Lucas smiles and walks into Room 12, ready to practice.",
+   qs:[
+    ["Why does the receptionist ask Lucas to spell his last name?","Because 'Ferreira' is not common in Canada.",["Because she forgot her glasses.","Because Lucas didn't say his name."]],
+    ["How does Lucas say the two 'R's in Ferreira?","Double R.",["Two R's minus one.","Big R."]],
+    ["How does Lucas feel about his accent at first?","A little nervous.",["Very angry.","Completely bored."]],
+    ["What reassuring advice does the receptionist give him?","You don't need a native accent, just clear sounds.",["Never speak until you are perfect.","Speak as fast as possible."]]
+   ]
+  },
+  moreListen:["How do you spell your last name?","Could you repeat that slowly, please?","What does this word mean?"],
+  moreSpeak:["It is dot com, not dash com.","Thank you for speaking slowly.","Three thousand thanks, my friend!"]
+ },
+
+ a1u1:{
+  sections:[
+   ["1. A estrutura de ferro do inglês: Sujeito + Verbo + Complemento",
+    "<p>No português, podemos dizer 'Sou do Brasil' ou 'Está quente' sem falar o sujeito. <b>Em inglês, isso é proibido!</b> Quase toda frase precisa ter um sujeito explícito (<i>I, you, he, she, it, we, they</i>).</p><ul><li><b>I</b> (eu — SEMPRE em letra maiúscula, mesmo no meio da frase!).</li><li><b>You</b> serve tanto para <b>você</b> (singular) quanto para <b>vocês</b> (plural) — o verbo é sempre <b>are</b>!</li><li><b>It</b> é usado para <b>coisas, animais (em geral), lugares, clima e horas</b>: <i>It is sunny. / It is a great song. / It is 8 o'clock.</i></li><li><b>They</b> é o plural de TUDO: pessoas (eles/elas) <b>E</b> coisas no plural (<i>My books? <b>They</b> are on the desk!</i>).</li></ul>"],
+   ["2. Verbo To Be completo + Contrações na fala real",
+    "<p>Nativos quase sempre usam as <b>contrações</b> na conversa do dia a dia. Pratique as duas formas (completa para textos formais, contraída para falar naturalmente):</p><ul><li>I am → <b>I'm</b> · You are → <b>You're</b> · We are → <b>We're</b> · They are → <b>They're</b></li><li>He is → <b>He's</b> · She is → <b>She's</b> · It is → <b>It's</b></li><li><b>Dica de profissões:</b> em inglês, antes de profissão no singular, <b>SEMPRE</b> coloque <b>a</b> ou <b>an</b>: <i>I'm <b>a</b> student. / She's <b>an</b> engineer.</i> (No plural não usa: <i>We are students.</i>)</li></ul>"],
+   ["3. Adjetivos Possessivos (my, your, his, her, its, our, their)",
+    "<p>Diferente do português ('seu/sua' que serve pra tudo e gera confusão), em inglês cada dono tem o seu possessivo exato:</p><ul><li>I → <b>my</b> (meu/minha/meus/minhas — nunca vai pro plural!)</li><li>You → <b>your</b> · He → <b>his</b> (dele) · She → <b>her</b> (dela) · It → <b>its</b> (dele/dela p/ coisa ou animal, SEM apóstrofo!)</li><li>We → <b>our</b> (nosso) · They → <b>their</b> (deles/delas)</li><li>⚠️ <b>Cuidado clássico:</b> <i>it's</i> (com apóstrofo) = <i>it is</i>; <i>its</i> (sem apóstrofo) = possessivo! Ex.: <i>It's a cute dog. Its name is Snoopy.</i></li></ul>"]
+  ],
+  dialogue:{
+   title:"Primeiro dia em uma turma internacional",
+   context:"Sofia conhece dois colegas novos antes da aula começar.",
+   lines:[
+    ["Sofia","Hi! I'm Sofia. Nice to meet you!","Oi! Eu sou a Sofia. Prazer em conhecer vocês!","'I'm' é bem mais natural que 'I am' na fala."],
+    ["Liam","Hey, Sofia! I'm Liam, and this is my classmate, Yuki.","Ei, Sofia! Eu sou o Liam, e esta é minha colega de turma, Yuki.","'This is...' = Esta é / Este é (para apresentar alguém)."],
+    ["Yuki","Hello! Nice to meet you too, Sofia. Where are you from?","Olá! Prazer em conhecer você também, Sofia. De onde você é?","'Too' no final = também."],
+    ["Sofia","I'm from Brazil! My city is São Paulo. What about you guys?","Eu sou do Brasil! Minha cidade é São Paulo. E vocês?","'What about you (guys)?' = E vocês? (super usado!)."],
+    ["Liam","I'm from Ireland — I'm a software developer, and she's from Japan.","Eu sou da Irlanda — sou desenvolvedor de software, e ela é do Japão.","Note o artigo 'a' obrigatório antes de 'software developer'."],
+    ["Yuki","Yes, I'm Japanese! I'm a university student, and my favorite hobby is photography.","Sim, eu sou japonesa! Sou estudante universitária e meu hobby favorito é fotografia.","Nacionalidades sempre com letra maiúscula: Brazilian, Japanese, Irish."],
+    ["Sofia","Awesome! Look, our teacher is here. What is her name?","Demais! Olha, nossa professora está aqui. Qual é o nome dela?","'Our' (nossa) e 'her' (dela)."],
+    ["Liam","Her name is Clara. She's really friendly and patient!","O nome dela é Clara. Ela é muito simpática e paciente!","To be + adjetivo para descrever personalidade."]
+   ]
+  },
+  drills:[
+   ["Traduza: 'Ela é médica e o nome dela é Paula.'","She is a doctor and her name is Paula.","Não esqueça o 'a' antes de doctor e 'her' para dela!"],
+   ["Traduza: 'Eles são meus amigos. Eles são do Brasil.'","They are my friends. They are from Brazil.","'My' não ganha -s no plural (nunca 'mys')."],
+   ["Complete com it's ou its: '___ a nice city. ___ parks are huge.'","It's / Its","It's = It is · Its = possessivo (seus parques)."],
+   ["Passe para a forma contraída: 'We are happy and he is excited.'","We're happy and he's excited.","Contrações deixam sua fala muito mais fluida."],
+   ["Corrija o erro: 'Am very tired today because is hot.'","I am very tired today because it is hot.","Em inglês nunca omita o sujeito ('I' e 'it')!"]
+  ],
+  moreVocab:[
+   ["classmate","colega de turma","My classmates are very helpful."],
+   ["coworker","colega de trabalho","She is my coworker at the tech company."],
+   ["nationality","nacionalidade","What is your nationality?"],
+   ["Brazilian","brasileiro(a)","I am Brazilian and proud of it!"],
+   ["American","americano(a)","He is an American musician."],
+   ["British","britânico(a)","They love British humor."],
+   ["engineer","engenheiro(a)","My brother is a civil engineer."],
+   ["doctor","médico(a)","Her aunt is a great doctor."],
+   ["nurse","enfermeiro(a)","The nurse is kind and calm."],
+   ["developer","desenvolvedor(a)","I want to be a software developer."],
+   ["friendly","simpático(a) / amigável","Everyone here is super friendly."],
+   ["excited","animado(a) / empolgado(a)","We are excited about our new project!"]
+  ],
+  moreQuiz:[
+   ["___ a cold morning, and ___ wind is strong!","It's / its",["Its / it's","It / its","Is / it's"],"It's = It is; its = possessivo (o vento dela)."],
+   ["My sister is ___ architect in Rio.","an",["a","the","—"],"Profissão no singular começando com som de vogal → an."],
+   ["Look at those notebooks. ___ are new!","They",["It","He","Their"],"Plural de coisas também usa 'They'."],
+   ["This is Pedro. ___ favorite band is The Neighbourhood.","His",["Her","He","Your"],"Dono masculino ('Pedro') → His."],
+   ["We love ___ English class because ___ teacher is patient.","our / our",["we / our","ours / our","our / we"],"Possessivo de 'we' é 'our' (antes de substantivo)."]
+  ],
+  deepReading:{
+   title:"New Friends Around the World",
+   text:"Hello! My name is Ana, and I'm 22 years old. I'm Brazilian, from Recife, a sunny city by the ocean. I'm a technology student, and this year I'm part of an international online study group. My group is small, but it's wonderful! Our leader is Marco. He's Italian, and he's a friendly teacher from Milan. His lessons are clear and fun. My study partner is Hana. She's from Japan, and she's an engineer. Her English is calm and easy to understand. We also have two friends from Mexico, Diego and Sofia. They're brother and sister, and they're university students. We're from different countries and different time zones, but our goal is the same: we're here to learn, help each other, and become confident English speakers!",
+   qs:[
+    ["Where is Ana from and what does she study?","Recife, Brazil; she studies technology.",["Milan, Italy; she studies music.","Tokyo, Japan; she studies medicine."]],
+    ["Who is Marco?","An Italian teacher who leads the group.",["Ana's brother from Recife.","A student from Mexico."]],
+    ["What is Hana's profession?","She is an engineer.",["She is a doctor.","She is a singer."]],
+    ["What do all the members of the group have in common?","Their goal is to learn and become confident English speakers.",["They all live in the same city.","They are all siblings."]]
+   ]
+  },
+  moreListen:["She is an engineer from Brazil.","His name is Marco and he is very friendly.","We are excited to learn English together."],
+  moreSpeak:["I'm a student and I'm from Brazil.","Her name is Clara and she's our teacher.","They're my classmates from the online course."]
+ },
+
+ a1u2:{
+  sections:[
+   ["1. Negativa e Interrogativa com To Be (sem usar DO!)",
+    "<p>O verbo <b>to be</b> é 'independente': ele <b>não precisa de do/does</b> para negar nem perguntar!</p><ul><li><b>Negativa:</b> coloque <b>not</b> logo depois → <i>I'm not · You aren't · He/She/It isn't · We aren't · They aren't</i>. (Note que existe <i>you're not / he's not</i> também — ambas são 100% corretas!)</li><li><b>Pergunta:</b> só troque de lugar (verbo na frente do sujeito!) → <i>You are ready. → <b>Are you</b> ready?</i> · <i>She is Brazilian. → <b>Is she</b> Brazilian?</i></li><li><b>Respostas curtas naturais:</b> em inglês, responder só 'Yes' ou 'No' soa seco demais. Use: <i>Yes, I am. / No, I'm not. · Yes, he is. / No, he isn't.</i> (⚠️ Na resposta curta afirmativa, NUNCA contraia: diga <i>Yes, I am</i>, nunca <i>Yes, I'm</i>!)</li></ul>"],
+   ["2. Números de 0 a 1.000 e a armadilha -TEEN vs. -TY",
+    "<p>Muita gente confunde <b>13</b> com <b>30</b>, <b>14</b> com <b>40</b>, <b>15</b> com <b>50</b> ao ouvir ou falar! O segredo está na <b>sílaba forte</b>:</p><ul><li><b>13–19 (-teen):</b> sílaba forte no FINAL e mais alongada → thir<b>TEEN</b> (13), four<b>TEEN</b> (14), fif<b>TEEN</b> (15), six<b>TEEN</b> (16), seven<b>TEEN</b> (17), eigh<b>TEEN</b> (18), nine<b>TEEN</b> (19).</li><li><b>20–90 (-ty):</b> sílaba forte no COMEÇO e curta → <b>TWEN</b>ty (20), <b>THIR</b>ty (30), <b>FOR</b>ty (40 — sem 'u'!), <b>FIF</b>ty (50), <b>SIX</b>ty (60), <b>SE</b>venty (70), <b>EIGH</b>ty (80), <b>NINE</b>ty (90).</li><li><b>Números de telefone:</b> diga dígito por dígito; o <b>0</b> geralmente se fala <b>oh</b> ('ôu') ou <b>zero</b>!</li></ul>"],
+   ["3. Idade, Estado Civil, Endereço e Perguntas Pessoais",
+    "<ul><li><b>Idade:</b> <i>How old are you? — I'm 21 (years old).</i> (JAMAIS 'I have 21'!).</li><li><b>Estado civil:</b> <i>Are you single or married? — I'm single / I'm married / I'm engaged (noivo/a).</i></li><li><b>Endereço em inglês:</b> o número vem ANTES do nome da rua! Ex.: <i>25 Green Street</i> (Rua Verde, 25).</li><li><b>Estado físico/emocional:</b> fome, sede, sono, frio, calor e medo também usam <b>to be</b>! <i>I'm hungry</i> (estou com fome), <i>I'm thirsty</i> (com sede), <i>I'm cold</i> (com frio), <i>I'm sleepy</i> (com sono).</li></ul>"]
+  ],
+  dialogue:{
+   title:"Check-in no hotel (confirmando dados pessoais)",
+   context:"Pedro chega em um hotel em Londres e faz o check-in na recepção.",
+   lines:[
+    ["Clerk","Good evening, sir! Welcome to Park Hotel. Are you Mr. Pedro Santos?","Boa noite, senhor! Bem-vindo ao Park Hotel. O senhor é o Sr. Pedro Santos?","Inversão direta com 'Are you...?'."],
+    ["Pedro","Yes, I am! Nice to meet you.","Sim, sou eu! Prazer em conhecer você.","Resposta curta afirmativa sem contração: 'Yes, I am!'."],
+    ["Clerk","Are you here on business or on vacation?","O senhor está aqui a trabalho ou de férias?","'On business' (a trabalho) vs. 'on vacation' (de férias)."],
+    ["Pedro","I'm not here on business — I'm on vacation with my sister!","Não estou aqui a trabalho — estou de férias com minha irmã!","Negativa natural: 'I'm not...'."],
+    ["Clerk","Wonderful! Is your sister here with you now?","Maravilha! Sua irmã está aqui com você agora?","'Is your sister...?' (your sister = she → is)."],
+    ["Pedro","No, she isn't. She's at the coffee shop across the street.","Não, ela não está. Ela está na cafeteria do outro lado da rua.","Resposta curta negativa: 'No, she isn't.'."],
+    ["Clerk","No problem. What is your phone number and room preference?","Sem problema. Qual é o seu número de telefone e preferência de quarto?","Confirmando informações pessoais."],
+    ["Pedro","My phone number is 555-0194 — five five five, oh one nine four. And I'm very tired, so a quiet room is great!","Meu telefone é 555-0194. E estou muito cansado, então um quarto silencioso é ótimo!","'0' falado como 'oh' em telefones."]
+   ]
+  },
+  drills:[
+   ["Transforme em pergunta: 'She is from Curitiba.'","Is she from Curitiba?","Só inverter 'is' e 'she'!"],
+   ["Transforme em negativa: 'We are ready for the test.'","We aren't ready for the test.","Também vale 'We're not ready for the test.'."],
+   ["Responda curto (afirmativa): 'Are you Brazilian?'","Yes, I am.","Nunca contraia resposta curta afirmativa (não diga 'Yes, I'm')."],
+   ["Traduza: 'Estou com fome e com frio, mas não estou com sono.'","I'm hungry and cold, but I'm not sleepy.","Sensações em inglês usam to be, não 'have'!"],
+   ["Escreva por extenso: 40 e 14.","forty / fourteen","Atenção: 'forty' perde o 'u', enquanto 'fourteen' mantém!"]
+  ],
+  moreVocab:[
+   ["age","idade","Please write your name and age on the form."],
+   ["birthday","aniversário","When is your birthday?"],
+   ["hungry","com fome","Are you hungry? Let's eat!"],
+   ["thirsty","com sede","I am really thirsty after the walk."],
+   ["tired","cansado(a)","She is tired after a long day."],
+   ["sleepy","com sono","I am not sleepy yet."],
+   ["cold","frio / com frio","It is cold outside today."],
+   ["hot","quente / com calor","Is it hot in your city in December?"],
+   ["busy","ocupado(a)","Are you busy right now?"],
+   ["free","livre / grátis","I am free on Saturday afternoon."],
+   ["ready","pronto(a)","Are you ready to start?"],
+   ["sure","certeza / seguro","Are you sure about the address?"]
+  ],
+  moreQuiz:[
+   ["Are you a student? — ___","Yes, I am.",["Yes, I'm.","Yes, I do.","Yes, am I."],"Resposta curta afirmativa nunca leva contração!"],
+   ["Qual é a grafia correta do número 40 em inglês?","forty",["fourty","forteen","fourteen"],"Four (4) e fourteen (14) têm 'u', mas forty (40) NÃO tem!"],
+   ["I ___ hungry, I'm just thirsty.","am not",["don't","isn't","haven't"],"Fome e sede usam verbo to be!"],
+   ["___ your parents from São Paulo? — No, they ___.","Are / aren't",["Is / isn't","Do / don't","Are / isn't"],"Your parents = they → Are / aren't."],
+   ["What is your address? — It's ___.","42 Flower Street",["Street Flower 42","In 42 of Flower","Number 42 Street of Flower"],"Em inglês o número vem ANTES do nome da rua!"]
+  ],
+  deepReading:{
+   title:"Checking In at the Hostel",
+   text:"Carla and her brother Bruno are in Lisbon for a five-day vacation. It is 9 p.m., and they are finally at the Cozy Sun Hostel. They are tired and hungry after a long flight from Brazil, but they are very happy to be there. At the reception desk, a young receptionist asks for their personal information. 'Are you Carla Mendes?' she asks. 'Yes, I am, and this is my brother Bruno.' The receptionist checks the computer: 'Great! How old are you both?' Carla answers, 'I'm 24 years old, and Bruno isn't 24 — he's 19.' Next, she asks for their phone number and home address in Brazil. Carla gives her phone number clearly, digit by digit, and says their address is 88 Palm Avenue, Curitiba. 'Are your passports ready?' the receptionist asks. 'Yes, they are!' says Bruno. Five minutes later, they have their room keys and are ready for dinner!",
+   qs:[
+    ["How long is Carla and Bruno's vacation in Lisbon?","Five days.",["Two weeks.","One month."]],
+    ["How old is Bruno?","19 years old.",["24 years old.","29 years old."]],
+    ["How do they feel when they arrive at the hostel?","Tired and hungry, but very happy.",["Angry and cold.","Sick and sad."]],
+    ["What is their address in Brazil?","88 Palm Avenue, Curitiba.",["24 Lisbon Street.","55 Sun Road."]]
+   ]
+  },
+  moreListen:["Are you hungry or thirsty right now?","No, she isn't from Rio — she's from Curitiba.","My phone number is five five five, oh one nine four."],
+  moreSpeak:["Yes, I am ready to learn!","I am twenty-four years old, not fourteen.","Are you busy today or are you free?"]
+ },
+
+ a1u3:{
+  sections:[
+   ["1. Quando usar o Simple Present de verdade?",
+    "<p>Apesar do nome 'Present', o Simple Present <b>NÃO</b> serve para o que está acontecendo agora (isso é o Present Continuous). Ele serve para:</p><ul><li><b>Rotinas e hábitos:</b> <i>I wake up at 7. / She drinks coffee every morning.</i></li><li><b>Fatos permanentes e verdades:</b> <i>I live in Brazil. / Water boils at 100°C.</i></li><li><b>Horários fixos (transporte, aulas, shows):</b> <i>The class starts at 8 p.m. / The train leaves at 6:30.</i></li></ul>"],
+   ["2. A regra do -S na 3ª pessoa (He / She / It) — sem errar nunca!",
+    "<p>No inglês o verbo quase não muda — só ganha uma marquinha no <b>he, she, it</b> (ou qualquer singular: <i>my mom, the dog, Ana, the bus</i>):</p><ul><li><b>Regra geral (+s):</b> work → work<b>s</b> · play → play<b>s</b> · live → live<b>s</b> · eat → eat<b>s</b>.</li><li><b>Terminou em -s, -sh, -ch, -x, -z, -o (+es):</b> watch → watch<b>es</b> · wash → wash<b>es</b> · fix → fix<b>es</b> · go → go<b>es</b> · do → do<b>es</b>.</li><li><b>Consoante + Y (troca y por -ies):</b> study → stud<b>ies</b> · try → tr<b>ies</b> · fly → fl<b>ies</b>. (⚠️ Vogal + Y só ganha -s: <i>play → plays, stay → stays</i>!)</li><li><b>Irregular único:</b> <b>have → has</b> (nunca 'haves'!).</li></ul>"],
+   ["3. Expressões de tempo de rotina (Preposições IN / AT / ON)",
+    "<ul><li><b>in the morning / in the afternoon / in the evening</b> (partes do dia usam IN).</li><li><b>at night / at noon / at midnight / at 7:00</b> (horários e 'night' usam AT).</li><li><b>on Monday / on Fridays / on weekends</b> (dias da semana usam ON).</li><li><b>every day / every week / once a week / twice a day</b> (sem preposição antes de 'every'!).</li></ul>"]
+  ],
+  dialogue:{
+   title:"Comparando a rotina da semana",
+   context:"Dois amigos conversam sobre como organizam trabalho, estudos e descanso.",
+   lines:[
+    ["Maya","You always look so energized! What is your morning routine like?","Você sempre parece tão cheia de energia! Como é a sua rotina da manhã?","'What is ... like?' = Como é ...?"],
+    ["Leo","Well, I wake up at 6:30 every day. First, I drink a big glass of water and stretch.","Bem, eu acordo às 6h30 todo dia. Primeiro, bebo um copo grande de água e me alongo.","Rotina diária com 'I' → verbo sem -s."],
+    ["Maya","Wow, that's early! My brother wakes up at 6, too, and he runs in the park.","Uau, que cedo! Meu irmão acorda às 6 também, e ele corre no parque.","'My brother' = he → wakes / runs (com -s!)."],
+    ["Leo","Nice! After breakfast, I check my emails and start work at 8. My wife teaches online classes in the morning.","Legal! Depois do café, checo meus e-mails e começo o trabalho às 8. Minha esposa dá aulas online de manhã.","'Teach' termina em -ch → teaches!"],
+    ["Maya","And when do you study English?","E quando você estuda inglês?","'Study' para hábito."],
+    ["Leo","I study for thirty minutes after lunch, and my wife watches series in English at night.","Eu estudo por trinta minutos depois do almoço, e minha esposa assiste séries em inglês à noite.","Watch → watches · at night (com AT)."],
+    ["Maya","That sounds super consistent! On Saturdays, I sleep late and visit my family.","Isso parece super consistente! Aos sábados, eu durmo até tarde e visito minha família.","'On Saturdays' = aos sábados (rotina)."],
+    ["Leo","Me too! Everyone needs rest on the weekend.","Eu também! Todo mundo precisa de descanso no fim de semana.","'Everyone' pede verbo no singular: needs!"]
+   ]
+  },
+  drills:[
+   ["Passe para 'She': 'I study English and watch movies every night.'","She studies English and watches movies every night.","study → studies (-ies) · watch → watches (-es)."],
+   ["Passe para 'He': 'I have breakfast, go to work, and do my tasks.'","He has breakfast, goes to work, and does his tasks.","have → has · go → goes · do → does!"],
+   ["Escolha a preposição certa: '___ the morning, ___ 7 a.m., ___ Mondays.'","in / at / on","in (partes do dia) · at (horas) · on (dias)."],
+   ["Corrija: 'My friend play guitar and stay home on Sundays.'","My friend plays guitar and stays home on Sundays.","Vogal + y só recebe -s (plays, stays)."],
+   ["Traduza: 'A aula começa às 8 da noite toda terça-feira.'","The class starts at 8 p.m. every Tuesday.","'The class' = it → starts; sem preposição antes de 'every'."]
+  ],
+  moreVocab:[
+   ["get up","levantar-se (da cama)","I wake up at 6:30, but I get up at 6:45."],
+   ["take a shower","tomar banho","He takes a shower before breakfast."],
+   ["brush my teeth","escovar os dentes","I always brush my teeth after lunch."],
+   ["leave home","sair de casa","She leaves home at 7:30."],
+   ["get home","chegar em casa","We get home around 6 p.m."],
+   ["cook","cozinhar","My dad cooks dinner on Fridays."],
+   ["clean","limpar","I clean my room on Saturday mornings."],
+   ["exercise","exercitar-se","She exercises three times a week."],
+   ["walk","caminhar / andar","He walks to the subway station."],
+   ["rest","descansar","Everyone rests on Sunday afternoon."],
+   ["early","cedo","I prefer to wake up early."],
+   ["late","tarde / atrasado","She rarely goes to bed late."]
+  ],
+  moreQuiz:[
+   ["My sister ___ English every evening and ___ music.","studies / listens to",["studys / listens","studies / listen to","study / listens to"],"Consoante + y → studies; 'listen' sempre pede 'to'."],
+   ["Pedro ___ breakfast at 7 and ___ to college by subway.","has / goes",["haves / gos","has / go","have / goes"],"Irregular: have → has · go → goes."],
+   ["The English class ___ at 7:30 ___ night.","starts / at",["start / in","starts / in","start / at"],"The class = it → starts; com 'night' usamos AT."],
+   ["He ___ soccer on Saturdays and ___ home on Sundays.","plays / stays",["plaies / staies","play / stay","plays / stay"],"Vogal + y (a + y) apenas adiciona -s!"],
+   ["I study English ___ day, ___ the morning.","every / in",["in every / on","every / on","all / at"],"Sem preposição antes de 'every'; 'in the morning'."]
+  ],
+  deepReading:{
+   title:"Two Different Routines",
+   text:"Rafael and his twin sister Marina live in the same apartment in Belo Horizonte, but their daily routines are completely different! Rafael is a morning person. He wakes up at 5:45 every day, takes a quick shower, and makes strong black coffee. He leaves home at 6:40 and goes to the hospital by bus because he works as a nurse. He has lunch at noon and gets home at 4 p.m. In the afternoon, he studies English for thirty minutes and walks in the park. Marina, on the other hand, is a night owl! She works from home as a graphic designer. She gets up at 8:30, eats fruit for breakfast, and starts her meetings at 9:30. She cooks dinner for both of them at 7 p.m. After dinner, Rafael reads a book and goes to bed early at 10, while Marina watches English series and listens to indie playlists until midnight. Despite their opposite schedules, they always have breakfast together on Sundays!",
+   qs:[
+    ["What is Rafael's job and how does he go to work?","He is a nurse and goes by bus.",["He is a designer and works from home.","He is a teacher and drives a car."]],
+    ["When does Rafael study English?","In the afternoon, for thirty minutes.",["At midnight.","Before 6 a.m."]],
+    ["Who cooks dinner for both of them?","Marina, at 7 p.m.",["Rafael, at 4 p.m.","They always order pizza."]],
+    ["What do they always do together on Sundays?","They have breakfast together.",["They go to the hospital.","They stay up until midnight."]]
+   ]
+  },
+  moreListen:["She studies English in the afternoon.","He takes a shower and has breakfast at seven.","We always cook dinner together on Fridays."],
+  moreSpeak:["I wake up early and make coffee.","She teaches online classes in the morning.","He gets home at six and rests."]
+ },
+
+ a1u4:{
+  sections:[
+   ["1. O segredo do DO e DOES (os 'ajudantes' invisíveis do inglês)",
+    "<p>No inglês, verbos comuns (<i>like, eat, drink, work, live, want</i>) <b>não conseguem negar nem perguntar sozinhos</b>. Eles chamam o auxiliar <b>DO</b> (ou <b>DOES</b> para he/she/it):</p><ul><li><b>Negativa:</b> <i>I/You/We/They <b>don't</b> + verbo</i> · <i>He/She/It <b>doesn't</b> + verbo (SEM -S!)</i>.</li><li><b>Pergunta:</b> <i><b>Do</b> you/we/they + verbo?</i> · <i><b>Does</b> he/she/it + verbo (SEM -S!)?</i></li><li>💡 <b>Macete infalível:</b> o <b>-S</b> já foi 'roubado' pelo <b>DOES</b>! Por isso o verbo principal volta à forma pelada: <i>Does she <b>like</b> tea?</i> (NUNCA <i>Does she likes?</i>).</li></ul>"],
+   ["2. Quando usar DO/DOES vs. AM/IS/ARE?",
+    "<p>Essa é a dúvida nº 1 de quem começa do zero! A regra é cristalina:</p><ul><li>Se tem <b>ação</b> (<i>work, like, eat, study, live, speak, go</i>) → use <b>DO / DOES</b>! Ex.: <i><b>Do</b> you work here? / She <b>doesn't</b> eat meat.</i></li><li>Se tem <b>estado, nome, idade, lugar, profissão ou adjetivo</b> (sem outro verbo de ação) → use <b>AM / IS / ARE</b>! Ex.: <i><b>Are</b> you hungry? / She <b>isn't</b> tired.</i></li><li>❌ Erro clássico: <i>'Are you like pizza?'</i> → ✅ <i>'Do you like pizza?'</i>!</li></ul>"],
+   ["3. Falando de gostos (love, like, don't mind, hate) + Comida no restaurante",
+    "<ul><li><b>Escala de gostos:</b> <i>I <b>love</b>...</i> (amo) → <i>I <b>really like</b>...</i> → <i>I <b>like</b>...</i> → <i>I <b>don't mind</b>...</i> (não me importo) → <i>I <b>don't like</b>...</i> → <i>I <b>hate</b>...</i> (odeio).</li><li><b>Com verbos depois:</b> <i>I like <b>cooking</b> / I love <b>listening</b> to music.</i></li><li><b>Pedindo comida educadamente:</b> nunca diga 'I want water' num restaurante — use <b>I'd like...</b> (= I would like, 'Eu gostaria de') ou <b>Can I have...?</b>! Ex.: <i>I'd like a cup of coffee, please.</i></li></ul>"]
+  ],
+  dialogue:{
+   title:"Pedindo comida em uma cafeteria",
+   context:"Clara e Thiago estão em um café escolhendo o lanche da tarde.",
+   lines:[
+    ["Waiter","Hi! Are you ready to order?","Oi! Vocês estão prontos para pedir?","'Ready' é adjetivo → usa 'Are', não 'Do'!"],
+    ["Clara","Yes, we are! Do you have oat milk for the coffee?","Sim, estamos! Vocês têm leite de aveia para o café?","'Have' é verbo comum → pergunta com 'Do you have...?'."],
+    ["Waiter","Yes, we do! Would you like an iced latte or a hot cappuccino?","Sim, nós temos! Você gostaria de um latte gelado ou um cappuccino quente?","Resposta curta com auxiliar: 'Yes, we do!'."],
+    ["Clara","I'd like a hot cappuccino with oat milk and a cheese croissant, please.","Eu gostaria de um cappuccino quente com leite de aveia e um croissant de queijo, por favor.","'I'd like...' é o jeito educado de pedir."],
+    ["Waiter","Great choice! And what about you, sir? Do you like coffee too?","Ótima escolha! E você, senhor? Você gosta de café também?","Pergunta de gosto com 'Do you like...?'."],
+    ["Thiago","Actually, I don't drink coffee in the afternoon. Does this tea have sugar?","Na verdade, eu não tomo café à tarde. Este chá tem açúcar?","'This tea' = it → 'Does ... have?' (sem 'has'!)."],
+    ["Waiter","No, it doesn't! It's natural peach iced tea.","Não, não tem! É chá gelado natural de pêssego.","Resposta curta negativa com 'it': 'No, it doesn't.'."],
+    ["Thiago","Perfect! Can I have a large peach iced tea and a slice of carrot cake?","Perfeito! Pode me trazer um chá gelado grande de pêssego e uma fatia de bolo de cenoura?","'Can I have...?' = super natural em cafés e restaurantes."]
+   ]
+  },
+  drills:[
+   ["Transforme em negativa: 'She eats meat and drinks soda.'","She doesn't eat meat and doesn't drink soda.","Com doesn't, eat e drink perdem o -s!"],
+   ["Transforme em pergunta: 'Your brother lives in São Paulo.'","Does your brother live in São Paulo?","Your brother = he → Does + verbo sem -s (live)."],
+   ["Escolha Do/Does ou Am/Is/Are: '___ you hungry?' vs. '___ you want pizza?'","Are you hungry? / Do you want pizza?","Hungry = adjetivo (Are); want = verbo de ação (Do)."],
+   ["Peça educadamente um copo d'água num café:","Can I have a glass of water, please? / I'd like a glass of water, please.","Evite 'Give me water' ou 'I want water'."],
+   ["Responda curto (negativa): 'Does he like fish?'","No, he doesn't.","Use sempre o mesmo auxiliar da pergunta!"]
+  ],
+  moreVocab:[
+   ["rice","arroz","Brazilians eat rice and beans almost every day."],
+   ["beans","feijão","Do you like black beans?"],
+   ["meat","carne","She doesn't eat red meat."],
+   ["fish","peixe","Does your family like grilled fish?"],
+   ["cheese","queijo","I love warm bread with cheese."],
+   ["egg","ovo","He eats two eggs for breakfast."],
+   ["salad","salada","I'd like a fresh green salad, please."],
+   ["juice","suco","Orange juice is my favorite drink."],
+   ["tea","chá","She drinks green tea after lunch."],
+   ["sugar","açúcar","I don't put sugar in my coffee."],
+   ["salt","sal","This soup needs a little salt."],
+   ["menu","cardápio","Excuse me, can I see the menu, please?"]
+  ],
+  moreQuiz:[
+   ["___ you like Japanese food? — Yes, I ___!","Do / do",["Are / am","Does / does","Do / like"],"Verbo de ação ('like') com 'you' → Do / do."],
+   ["He ___ drink milk because he doesn't ___ the taste.","doesn't / like",["don't / likes","doesn't / likes","isn't / like"],"Com he → doesn't + verbo na forma base (like)."],
+   ["___ she thirsty, or ___ she want some coffee?","Is / does",["Does / is","Is / is","Are / does"],"Thirsty = adjetivo (Is); want = ação (does)."],
+   ["Qual é a forma mais educada de fazer um pedido no restaurante?","I'd like the chicken soup, please.",["Give me soup.","I want chicken soup now.","Bring to me soup."],"'I'd like...' ou 'Can I have...' soam super educados."],
+   ["Does your dog eat fruit? — No, it ___.","doesn't",["don't","isn't","not"],"Auxiliar da pergunta é Does → resposta negativa: doesn't."]
+  ],
+  deepReading:{
+   title:"Sunday Dinner at Aunt Paula's House",
+   text:"Every Sunday, our whole family meets at Aunt Paula's house for lunch. Everyone in my family has very different tastes in food, so cooking for us is a real adventure! My dad loves grilled meat with rice and beans, and he always drinks cold juice. My mom doesn't eat meat — she prefers fresh salad, roasted vegetables, and grilled fish. My little brother Lucas is picky: he hates onions and tomatoes, and he doesn't like soup at all, but he loves pasta with lots of cheese! What about me? I don't mind vegetables, and I really love Aunt Paula's homemade bread and chicken pie. After lunch, the adults drink strong black coffee without sugar, while the kids eat fruit salad or chocolate cake. Even when we don't like the exact same dishes, we all love spending Sunday afternoon together around the big kitchen table.",
+   qs:[
+    ["What does the narrator's mom prefer to eat?","Fresh salad, roasted vegetables, and grilled fish.",["Grilled meat and soda.","Only pasta and cheese."]],
+    ["Which foods does little brother Lucas hate?","Onions and tomatoes.",["Pasta and cheese.","Chocolate cake."]],
+    ["How do the adults drink their coffee after lunch?","Strong and black, without sugar.",["Iced with oat milk.","With lots of sugar and cream."]],
+    ["What does the whole family love doing together?","Spending Sunday afternoon around the kitchen table.",["Going to a restaurant every night.","Cooking soup on Mondays."]]
+   ]
+  },
+  moreListen:["I'd like a cup of coffee without sugar, please.","She doesn't eat meat, but she loves salad.","Do you want orange juice or water?"],
+  moreSpeak:["Can I see the menu, please?","I don't drink coffee at night.","Does your friend like Brazilian food?"]
+ },
+
+ a1u5:{
+  sections:[
+   ["1. Artigos A, AN, THE e quando NÃO usar artigo nenhum",
+    "<p>Muitos erros de iniciantes vêm de traduzir 'o/a/os/as' do português direto para <b>the</b>. Domine as 4 situações:</p><ul><li><b>A / AN (= um/uma, singular contável não específico):</b> a escolha depende do <b>SOM</b> inicial, não da letra! <i><b>a</b> book, <b>a</b> university (/juː/)</i> vs. <i><b>an</b> apple, <b>an</b> hour (H mudo!)</i>.</li><li><b>THE (= o/a/os/as, algo específico que os dois já sabem qual é):</b> <i>Close <b>the</b> door, please. / <b>The</b> coffee on the table is hot.</i></li><li><b>ZERO ARTICLE (sem artigo!):</b> NUNCA use 'the' para falar de <b>coisas em geral no plural ou incontáveis</b>! Ex.: <i>I love <b>dogs</b>.</i> (não 'the dogs'); <i><b>Music</b> makes me happy.</i> (não 'the music'); nem antes de nomes de pessoas ou da maioria dos países (<i>Brazil, Japan</i> — exceções: <i>the USA, the UK</i>).</li></ul>"],
+   ["2. Plurais regulares, irregulares e Substantivos Incontáveis",
+    "<ul><li><b>Regra geral (+s):</b> book → book<b>s</b>, chair → chair<b>s</b>.</li><li><b>-s, -sh, -ch, -x, -z (+es):</b> bus → bus<b>es</b>, box → box<b>es</b>, watch → watch<b>es</b>.</li><li><b>Consoante + Y (-ies):</b> city → cit<b>ies</b>, family → famil<b>ies</b>.</li><li><b>-f / -fe (-ves):</b> knife → kni<b>ves</b>, leaf → lea<b>ves</b>, life → li<b>ves</b>.</li><li><b>Irregulares obrigatórios:</b> <i>man → men · woman → women · child → children · person → people · tooth → teeth · foot → feet · mouse → mice</i>.</li><li><b>Incontáveis (NUNCA vão pro plural nem levam a/an!):</b> <i>water, milk, coffee, rice, bread, money, music, information, advice, homework, furniture</i>. (Diga <i>some advice / a piece of advice</i>, nunca <i>an advice</i> ou <i>advices</i>!)</li></ul>"],
+   ["3. Demonstrativos (THIS, THAT, THESE, THOSE) + THERE IS / THERE ARE",
+    "<ul><li><b>Perto de você:</b> <b>this</b> (1 coisa: <i>this cup</i>) · <b>these</b> (várias: <i>these cups</i>).</li><li><b>Longe de você:</b> <b>that</b> (1 coisa: <i>that car</i>) · <b>those</b> (várias: <i>those cars</i>).</li><li><b>Existir ('tem' de haver):</b> <i>There is a bed in my room.</i> (singular/incontável) · <i>There are two windows.</i> (plural) · Nunca use 'Have two windows'!</li></ul>"]
+  ],
+  dialogue:{
+   title:"Mostrando o apartamento novo para uma amiga",
+   context:"Julia acabou de se mudar e faz um tour pelo apartamento com sua amiga Bia.",
+   lines:[
+    ["Julia","Come in, Bia! Welcome to my new apartment!","Entra, Bia! Bem-vinda ao meu apartamento novo!","Imperativo acolhedor: 'Come in!'."],
+    ["Bia","Wow, it's so bright! Look at these big windows!","Uau, é tão iluminado! Olha estas janelas grandes!","Perto + plural → these."],
+    ["Julia","Right? This is the living room. There is a cozy sofa, a small coffee table, and an armchair over there.","Né? Esta é a sala. Tem um sofá aconchegante, uma mesinha de centro e uma poltrona ali.","'An armchair' (som de vogal) + 'There is'."],
+    ["Bia","I love that lamp in the corner! Where is the kitchen?","Amei aquela luminária no canto! Onde fica a cozinha?","Longe + singular → that."],
+    ["Julia","It's right next to the living room. There are two shelves for my mugs, and there's a big fridge.","É bem ao lado da sala. Tem duas prateleiras para minhas canecas e tem uma geladeira grande.","Plural → There are · Singular → There's."],
+    ["Bia","What are those boxes near the door?","O que são aquelas caixas perto da porta?","Longe + plural → those · box → boxes (+es)."],
+    ["Julia","Oh, those are my books and winter clothes! I still need some furniture for the bedroom.","Ah, aquelas são meus livros e roupas de inverno! Ainda preciso de alguns móveis para o quarto.","'Furniture' é incontável — nunca 'furnitures'!"],
+    ["Bia","Don't worry! Moving takes time, and you already have an amazing place.","Não se preocupe! Mudar leva tempo, e você já tem um lugar incrível.","'An amazing place' (vogal)."]
+   ]
+  },
+  drills:[
+   ["Complete com a, an ou — (nada): 'I love ___ music, and I want ___ guitar and ___ acoustic piano.'","— / a / an","Music em geral = sem artigo; guitar = a; acoustic = an."],
+   ["Passe para o plural: 'This child has a new tooth and a red box.'","These children have new teeth and red boxes.","this→these, child→children, tooth→teeth, box→boxes."],
+   ["Corrija o erro: 'Have three chairs and two womans in the room.'","There are three chairs and two women in the room.","Existir = There are; plural de woman = women!"],
+   ["Escolha this/that/these/those: '___ shoes here are cheap, but ___ boots over there are expensive.'","These / those","Aqui + plural = these · Lá + plural = those."],
+   ["Corrija: 'Can you give me an advice about the dogs in general?'","Can you give me some advice about dogs in general?","Advice é incontável (sem 'an'); dogs em geral não leva 'the'."]
+  ],
+  moreVocab:[
+   ["apartment","apartamento","Her apartment is small and cozy."],
+   ["living room","sala de estar","We watch series in the living room."],
+   ["bedroom","quarto","There is a desk in my bedroom."],
+   ["kitchen","cozinha","The coffee maker is in the kitchen."],
+   ["bathroom","banheiro","The bathroom is clean and bright."],
+   ["sofa","sofá","That green sofa looks comfortable."],
+   ["desk","escrivaninha / mesa de estudo","My notebook is on the desk."],
+   ["shelf","prateleira (plural: shelves)","There are three shelves full of books."],
+   ["window","janela","Open the window to let fresh air in."],
+   ["mirror","espelho","There is a round mirror on the wall."],
+   ["furniture","móveis (incontável)","We need new furniture for the office."],
+   ["neighbor","vizinho(a)","Our neighbors are very quiet and polite."]
+  ],
+  moreQuiz:[
+   ["I love ___ cats, especially ___ black cat on my street!","— / the",["the / —","a / the","the / a"],"Cats em geral = sem artigo; um gato específico = the."],
+   ["He waited for ___ hour to buy ___ uniform.","an / a",["a / an","an / an","a / a"],"Hour (H mudo → an); uniform (som de /juː/ → a)!"],
+   ["There are five ___ and three ___ in the waiting room.","people / children",["persons / childs","peoples / children","people / childs"],"Plurais irregulares: person → people · child → children."],
+   ["I need ___ information about ___ trains in Europe.","some / —",["an / the","many / a","a / the"],"Information é incontável (nunca 'an'); trains em geral sem 'the'."],
+   ["Look at ___ keys in my hand — they aren't ___ keys on that table!","these / those",["this / that","those / these","that / this"],"Perto plural = these · Longe plural = those."]
+  ],
+  deepReading:{
+   title:"My Favorite Room in the House",
+   text:"My family lives in a comfortable house with three bedrooms, a kitchen, a living room, and a small backyard. My favorite place in the whole house is definitely my bedroom. It isn't very big, but it has everything I need to study and relax. Near the window, there is a white wooden desk with my laptop, two notebooks, and a cup full of colorful pens. Above the desk, there are three shelves with my favorite books, a small plant, and a Snoopy figure. On the other side of the room, there is a cozy bed with soft pillows and a warm blanket. There aren't any posters on the walls yet, only a calendar with my study goals for 2027. I love listening to music in this room because it is quiet, organized, and bright in the morning. When my friends visit, they always say, 'Those shelves look awesome!'",
+   qs:[
+    ["Where is the white wooden desk located?","Near the window.",["In the kitchen.","In the backyard."]],
+    ["What is on the three shelves above the desk?","Favorite books, a small plant, and a Snoopy figure.",["Winter clothes and shoes.","Coffee mugs and plates."]],
+    ["What is currently hanging on the walls?","A calendar with study goals for 2027.",["Five movie posters.","A large mirror and a TV."]],
+    ["Why does the narrator love listening to music in this room?","Because it is quiet, organized, and bright in the morning.",["Because it is the biggest room in the neighborhood.","Because there is a piano inside."]]
+   ]
+  },
+  moreListen:["There is a cozy sofa in the living room.","These are my notebooks and those are my keys.","I love music, and I need an umbrella today."],
+  moreSpeak:["There are three shelves above my desk.","An honest friend is a wonderful gift.","These women and children are from Brazil."]
+ },
+
+ a1u6:{
+  sections:[
+   ["1. Present Continuous (o que está acontecendo AGORA) + Ortografia do -ING",
+    "<p>Fórmula fixa: <b>sujeito + am / is / are + verbo-ing</b>. Para negar: <i>isn't / aren't / I'm not + -ing</i>. Para perguntar: <i>Are you studying? / What is she doing?</i></p><ul><li><b>Regra geral (+ing):</b> study → study<b>ing</b> · watch → watch<b>ing</b> · listen → listen<b>ing</b>.</li><li><b>Terminou em E mudo (tira o E + ing):</b> make → mak<b>ing</b> · write → writ<b>ing</b> · dance → danc<b>ing</b>.</li><li><b>Consoante-Vogal-Consoante (CVC curto — dobra a última letra):</b> run → ru<b>nn</b>ing · sit → si<b>tt</b>ing · swim → swi<b>mm</b>ing · stop → sto<b>pp</b>ing.</li><li>⚠️ <b>Verbos de estado (Stative Verbs):</b> <i>like, love, hate, want, need, know, understand</i> geralmente <b>NÃO</b> ficam no -ing! Diga <i>I want coffee now</i> (e não 'I am wanting').</li></ul>"],
+   ["2. Present Simple vs. Present Continuous — o contraste definitivo",
+    "<ul><li><b>Rotina / sempre / todo dia (Simple):</b> <i>I <b>study</b> English every evening. / She <b>works</b> in a bank.</i></li><li><b>Acontecendo agora / nesta semana (Continuous):</b> <i>Right now I <b>am studying</b> grammar. / Today she <b>is working</b> from home.</i></li></ul>"],
+   ["3. Verbo Modal CAN / CAN'T + Advérbios de Frequência + Preposições de Lugar",
+    "<ul><li><b>CAN (habilidade, possibilidade e pedido educado):</b> mesma forma para TODAS as pessoas (sem -s e sem 'to'!): <i>I/He/They <b>can</b> swim. / She <b>can't</b> drive. / <b>Can</b> you help me?</i></li><li><b>Frequência (0% → 100%):</b> <i>never → rarely → sometimes → often → usually → always</i>. Posição: <b>ANTES</b> do verbo comum (<i>I <b>always</b> drink water</i>), mas <b>DEPOIS</b> do to be (<i>She is <b>never</b> late</i>).</li><li><b>Lugar:</b> <i>in</i> (dentro), <i>on</i> (em cima encostando), <i>under</i> (embaixo), <i>next to</i> (ao lado), <i>between</i> (entre 2), <i>behind</i> (atrás), <i>in front of</i> (na frente).</li></ul>"]
+  ],
+  dialogue:{
+   title:"Chamada de vídeo num sábado à tarde",
+   context:"Gabi liga de vídeo para o amigo Felipe para ver o que ele está fazendo e combinar de estudar.",
+   lines:[
+    ["Gabi","Hey, Felipe! What are you doing right now?","Ei, Felipe! O que você está fazendo agora?","Pergunta de ação no momento: 'What are you doing?'."],
+    ["Felipe","Hi, Gabi! I'm sitting on the sofa and listening to Malcolm Todd. What about you?","Oi, Gabi! Estou sentado no sofá ouvindo Malcolm Todd. E você?","sit → sitting (dobra o T!)."],
+    ["Gabi","I'm making a cup of tea and studying English! Wait — is your dog sleeping under the table?","Estou fazendo uma xícara de chá e estudando inglês! Espera — seu cachorro está dormindo embaixo da mesa?","make → making (tira o E) · 'under' = embaixo."],
+    ["Felipe","Haha, yes, he is! He always sleeps there when it's raining outside.","Haha, sim, ele está! Ele sempre dorme ali quando está chovendo lá fora.","Contraste perfeito: 'always sleeps' (rotina) + 'is raining' (agora)!"],
+    ["Gabi","Can you help me with one pronunciation question? I can't say 'comfortable' smoothly yet!","Você pode me ajudar com uma dúvida de pronúncia? Ainda não consigo falar 'comfortable' de forma fluida!","'Can you help...?' (pedido) e 'can't say' (habilidade)."],
+    ["Felipe","Sure, I can! Say 'KÂMF-tâ-bol' — we usually skip the middle syllable.","Claro que posso! Diga 'KÂMF-tâ-bol' — normalmente pulamos a sílaba do meio.","'Usually' vem ANTES de 'skip'."],
+    ["Gabi","Oh, that's much easier! You are always so patient!","Ah, bem mais fácil! Você é sempre tão paciente!","'Always' vem DEPOIS do to be ('are always')."],
+    ["Felipe","Anytime! Hey, are you watching Friends tonight?","Sempre às ordens! Ei, você vai assistir Friends hoje à noite?","Present Continuous também vale para plano próximo combinado!"]
+   ]
+  },
+  drills:[
+   ["Escreva o -ING correto de: make, sit, study, run.","making / sitting / studying / running","make (tira e) · sit/run (CVC dobra) · study (mantém y)."],
+   ["Complete (Simple ou Continuous): 'Usually she ___ (drive), but today she ___ (take) the bus.'","drives / is taking","Usually = rotina (Simple) · today = temporário (Continuous)."],
+   ["Coloque 'never' no lugar certo: 'He is late.' e 'He arrives late.'","He is never late. / He never arrives late.","Depois do to be; antes de verbos comuns!"],
+   ["Corrija: 'She can to speak English very well, and I am wanting to learn.'","She can speak English very well, and I want to learn.","Sem 'to' depois de can; 'want' não vai pro -ing."],
+   ["Transforme em pergunta: 'They are cooking dinner in the kitchen.'","Are they cooking dinner in the kitchen?","Só inverter 'are' e 'they'!"]
+  ],
+  moreVocab:[
+   ["right now","agora mesmo","I am practicing English right now."],
+   ["at the moment","no momento","She is working from home at the moment."],
+   ["swim","nadar","Can you swim in the ocean?"],
+   ["drive","dirigir","He can drive, but he prefers the subway."],
+   ["cook","cozinhar","She can cook amazing pasta."],
+   ["sing","cantar","I love singing along to indie songs."],
+   ["dance","dançar","Everyone is dancing at the concert!"],
+   ["draw","desenhar","My cousin can draw really well."],
+   ["always","sempre","I always review my flashcards."],
+   ["usually","normalmente / geralmente","We usually study after dinner."],
+   ["sometimes","às vezes","Sometimes I watch movies without subtitles."],
+   ["never","nunca","She is never rude to anyone."]
+  ],
+  moreQuiz:[
+   ["Look! The kids ___ in the pool right now.","are swimming",["swim","are swiming","swimming"],"Acontecendo agora (are + -ing) e 'swim' dobra o M (swimming)."],
+   ["I ___ coffee every morning, but today I ___ tea.","drink / am drinking",["am drinking / drink","drink / drink","drinks / am drinking"],"Every morning = Simple · Today = Continuous."],
+   ["She ___ always happy, and she ___ complains.","is / never",["always is / doesn't never","is / doesn't never","does / never"],"'Always' depois do to be; inglês não usa dupla negativa ('doesn't never')."],
+   ["___ your sister play the guitar? — Yes, she ___!","Can / can",["Does can / cans","Can / cans","Is can / can"],"Can não usa 'does' e nunca ganha '-s'."],
+   ["Where is the cat? It's hiding ___ the bed, ___ the two shoes.","under / between",["on / under","in / next","behind / in"],"Under = embaixo · between = entre dois objetos."]
+  ],
+  deepReading:{
+   title:"A Busy Saturday at the Park",
+   text:"It is a sunny Saturday morning, and Ibirapuera Park is full of life! Right now, I am sitting on a bench under a big green tree and watching everyone around me. In front of me, two friends are jogging slowly while listening to podcasts. Next to the lake, a young artist is sitting on the grass and drawing the bridge. She can draw amazingly well! Nearby, a little boy is riding his bicycle for the first time, and his dad is running behind him and cheering. Usually, I stay home and clean my apartment on Saturday mornings, so sitting outside today feels wonderful. I am drinking cold coconut water and reviewing ten English flashcards on my phone. Sometimes I can't understand every word in a song, so I listen carefully and repeat the chorus quietly. Look — a fluffy white dog is running toward my bench right now! Saturday mornings don't get better than this.",
+   qs:[
+    ["Where is the narrator sitting right now?","On a bench under a big green tree.",["Inside a café.","At home cleaning the apartment."]],
+    ["What is the young artist next to the lake doing?","Drawing the bridge.",["Riding a bicycle.","Selling coconut water."]],
+    ["What does the narrator USUALLY do on Saturday mornings?","Stays home and cleans the apartment.",["Draws pictures at the park.","Teaches English classes."]],
+    ["What two things is the narrator doing on the bench right now?","Drinking coconut water and reviewing English flashcards.",["Cooking lunch and sleeping.","Jogging and talking on the phone."]]
+   ]
+  },
+  moreListen:["What are you doing right now?","She can speak English, but she can't drive yet.","He is always early, and he usually walks to work."],
+  moreSpeak:["I am sitting at my desk and studying English.","Can you help me for a second, please?","She usually drinks coffee, but today she is drinking tea."]
+ },
+
+ a1u7:{
+  sections:[
+   ["1. Todas as Wh-Questions + a fórmula mágica das perguntas",
+    "<p>Para fazer qualquer pergunta aberta em inglês, siga a fórmula <b>Q-A-S-V</b> (<i>Question word + Auxiliar + Sujeito + Verbo</i>):</p><ul><li><b>What</b> (o quê/qual) · <b>Where</b> (onde) · <b>When</b> (quando) · <b>Who</b> (quem) · <b>Why</b> (por quê — responde com <i>Because...</i>) · <b>How</b> (como).</li><li><b>Combinações com HOW:</b> <i>How old</i> (idade), <i>How much</i> (preço / incontável), <i>How many</i> (quantos — contável plural), <i>How often</i> (com que frequência), <i>How long</i> (quanto tempo).</li><li><b>Exemplo Q-A-S-V:</b> <i><b>Where</b> (Q) + <b>do</b> (A) + <b>you</b> (S) + <b>live</b> (V)?</i> · <i><b>What time</b> (Q) + <b>does</b> (A) + <b>the show</b> (S) + <b>start</b> (V)?</i></li></ul>"],
+   ["2. Como dizer as Horas, Datas e Dias sem travar",
+    "<ul><li><b>Jeito mais fácil (digital — super comum nos EUA):</b> basta ler os dois números! <i>7:15 = seven fifteen · 8:30 = eight thirty · 9:45 = nine forty-five · 7:05 = seven oh five</i>.</li><li><b>Jeito tradicional (muito usado em provas e no UK):</b> <i>7:00 = seven o'clock · 7:15 = a quarter past seven · 7:30 = half past seven · 7:45 = a quarter to eight</i>.</li><li><b>Datas em inglês:</b> use números ordinais (<i>1st first, 2nd second, 3rd third, 4th fourth, 21st twenty-first</i>) + <b>ON</b>: <i>Lollapalooza is <b>on March 21st</b>!</i></li></ul>"],
+   ["3. Imperativo + Futuro Inicial (BE GOING TO vs. WILL)",
+    "<ul><li><b>Imperativo (instruções, convites, avisos):</b> verbo direto sem sujeito! <i><b>Listen</b> carefully! / <b>Open</b> page ten. / <b>Don't</b> forget your umbrella!</i> (Coloque <i>please</i> para ficar gentil.)</li><li><b>BE GOING TO (planos e intenções já decididos):</b> <i>I<b>'m going to</b> travel in March. / What <b>are</b> you <b>going to</b> wear?</i> (Na fala rápida vira <b>gonna</b>!)</li><li><b>WILL (decisão espontânea NA HORA ou promessa):</b> tocou a campainha? <i>I<b>'ll</b> get it!</i> Alguém com sacolas pesadas? <i>I<b>'ll</b> help you!</i> Negativa: <b>won't</b>.</li></ul>"]
+  ],
+  dialogue:{
+   title:"Combinando um festival no sábado",
+   context:"Iris e Camila planejam os horários e detalhes para ir juntas a um show em março.",
+   lines:[
+    ["Camila","Hey! When is the festival? Is it on March 20th or March 21st?","Ei! Quando é o festival? É dia 20 ou 21 de março?","Datas completas sempre com ON + ordinal."],
+    ["Iris","It's on Saturday, March 21st! What time are we going to meet?","É no sábado, dia 21 de março! Que horas vamos nos encontrar?","Plano decidido → 'are we going to meet?'."],
+    ["Camila","Let's meet at half past twelve — 12:30 — at the subway station.","Vamos nos encontrar ao meio-dia e meia — 12h30 — na estação de metrô.","'Let's...' = Vamos... · 'half past twelve' = 12:30."],
+    ["Iris","Sounds great! How many bands are we going to see?","Parece ótimo! Quantas bandas vamos ver?","'Bands' é contável plural → 'How many'."],
+    ["Camila","At least four! And how much is a subway ticket?","Pelo menos quatro! E quanto custa uma passagem de metrô?","Preço usa sempre 'How much'."],
+    ["Iris","It's about five reais. Oh, don't forget to bring a raincoat and comfortable sneakers!","Custa cerca de cinco reais. Ah, não esqueça de levar capa de chuva e tênis confortáveis!","Imperativo negativo: 'Don't forget to...'."],
+    ["Camila","Good reminder! I'm going to pack my backpack tonight. Wait — we need portable chargers!","Bom lembrete! Vou arrumar minha mochila hoje à noite. Espera — precisamos de carregadores portáteis!","Plano já decidido para hoje à noite → going to."],
+    ["Iris","Don't worry, I'll bring an extra one for you!","Não se preocupe, eu levo um extra pra você!","Decisão tomada NA HORA (oferecendo ajuda) → I'll (will)!"]
+   ]
+  },
+  drills:[
+   ["Monte a pergunta (Q-A-S-V): 'Onde ela trabalha?'","Where does she work?","Where (Q) + does (A) + she (S) + work (V)."],
+   ["Escolha How much ou How many: '___ water do you drink?' e '___ songs do you know?'","How much / How many","Water = incontável (much); songs = contável plural (many)."],
+   ["Escolha Going to ou Will: 'O telefone está tocando! — Deixa comigo, eu atendo!'","I'll answer it! / I'll get it!","Decisão espontânea no instante → WILL ('ll)."],
+   ["Escolha Going to ou Will: 'Eu já comprei a passagem: vou viajar em julho.'","I am going to travel in July.","Plano já decidido antes da conversa → BE GOING TO."],
+   ["Diga as horas de 2 jeitos: 7:30.","seven thirty / half past seven","Ambos são corretíssimos; 'seven thirty' é o mais usado no dia a dia."]
+  ],
+  moreVocab:[
+   ["o'clock","em ponto (horas exatas)","The movie starts at eight o'clock."],
+   ["half past","e meia (:30)","We have lunch at half past twelve."],
+   ["quarter","quinze minutos (:15 ou :45)","It is a quarter to nine (8:45)."],
+   ["today","hoje","What are you going to do today?"],
+   ["tomorrow","amanhã","Tomorrow is going to be sunny!"],
+   ["tonight","hoje à noite","Are you going to study tonight?"],
+   ["weekend","fim de semana","Have a wonderful weekend!"],
+   ["season","estação do ano / temporada","Spring is my favorite season."],
+   ["ticket","ingresso / passagem","How much is a concert ticket?"],
+   ["backpack","mochila","Put your water bottle in your backpack."],
+   ["bring","trazer / levar","Please bring your notebook to class."],
+   ["forget","esquecer","Don't forget your passport!"]
+  ],
+  moreQuiz:[
+   ["___ does the store open? — At nine o'clock.","What time",["How many","Who","Where"],"Pergunta sobre horário exato → What time."],
+   ["___ coffee do you drink, and ___ cups a day?","How much / how many",["How many / how much","How much / how much","How old / how many"],"Coffee = incontável (much); cups = contável plural (many)."],
+   ["I already decided: next month I ___ start a new course!","am going to",["will to","going to","am will"],"Plano já decidido antes → am going to (não esqueça o 'am'!)."],
+   ["Oh, your bag looks super heavy! Wait, I ___ carry it for you.","will",["am going","going to","am"],"Ajuda oferecida na hora (espontânea) → will ('ll)."],
+   ["___ quiet during the exam and ___ your phone!","Be / turn off",["Are / turning off","Being / turn off","Don't be / turning"],"Imperativo usa o verbo na forma base pura (Be / turn off)."]
+  ],
+  deepReading:{
+   title:"A Weekend Plan Checklist",
+   text:"Next Saturday is March 21st, and Diego is going to spend the whole day at an outdoor music festival with his best friends! He loves organizing everything in advance, so he writes a quick checklist on his phone. First, what time do the gates open? They open at 11 o'clock, so the group is going to meet at the station at 10:30 — half past ten. How many friends are going? Four people: Diego, Bia, Pedro, and Ana. Because March weather can change fast, Diego writes three clear reminders for the group chat: '1. Wear comfortable shoes! 2. Bring a light raincoat and a water bottle! 3. Don't forget sunscreen and a charger!' Ana replies immediately: 'Awesome list! Oh, I don't have a spare battery.' Pedro answers right away: 'Don't worry, Ana — I'll bring two power banks and share one with you!' Everyone is excited, and they know it is going to be an unforgettable Saturday.",
+   qs:[
+    ["What time do the festival gates open, and when will the friends meet?","Gates open at 11:00; they will meet at 10:30.",["Gates open at 9:00; they will meet at 8:00.","Gates open at 1:00 p.m.; they will meet at noon."]],
+    ["Why does Diego tell everyone to bring a light raincoat?","Because March weather can change fast.",["Because the concert is inside a swimming pool.","Because raincoats are free at the gate."]],
+    ["Why does Pedro use 'I'll bring' instead of 'I'm going to bring'?","Because it is a spontaneous offer made right at that moment.",["Because it happened last year.","Because he is refusing to help."]],
+    ["How many friends are going to the festival in total?","Four friends.",["Two friends.","Six friends."]]
+   ]
+  },
+  moreListen:["What time does the concert start tonight?","I am going to pack my backpack tomorrow morning.","Don't worry, I'll help you with those bags!"],
+  moreSpeak:["How much is a ticket to the museum?","What are you going to do on Saturday?","Don't forget to bring your umbrella!"]
+ },
+
+ a1u8:{
+  sections:[
+   ["1. Posse com 'S (Genitive Case) — o jeito natural do inglês",
+    "<p>Em português dizemos 'o carro do João'. Em inglês, <b>não</b> diga 'the car of João' para pessoas! Inverta e use <b>dono + 's + coisa</b>:</p><ul><li><b>1 dono (singular):</b> <i>Ana<b>'s</b> notebook · my brother<b>'s</b> car · the dog<b>'s</b> toy</i>.</li><li><b>Vários donos terminados em -S (plural):</b> coloque só o apóstrofo <b>'</b> depois do S! <i>my parents<b>'</b> house</i> (a casa dos meus pais) · <i>the students<b>'</b> books</i>.</li><li><b>Plural irregular (sem -S):</b> leva <b>'s</b> normal! <i>the children<b>'s</b> room · men<b>'s</b> shoes</i>.</li><li><b>Dois donos juntos:</b> o <b>'s</b> vai só no último! <i>Pedro and Ana<b>'s</b> apartment</i> (apartamento do casal).</li><li><b>Para coisas/objetos:</b> aí sim usamos <b>of</b> ou dois substantivos juntos: <i>the door of the room / the car door / the end of the movie</i>.</li></ul>"],
+   ["2. Adjetivos em inglês: 2 regras de ouro que nunca mudam!",
+    "<ul><li><b>Regra 1 — SEMPRE ANTES do substantivo:</b> <i>a <b>red</b> car</i> (nunca 'a car red') · <i>an <b>interesting</b> book</i> · <i><b>good</b> music</i>.</li><li><b>Regra 2 — NUNCA vão para o plural nem mudam de gênero!</b> <i>one tall boy / two <b>tall</b> boys</i> (nunca 'talls') · <i>a happy girl / happy girls</i>.</li><li><b>Ordem natural quando há 2 ou 3 adjetivos (Opinião → Tamanho → Idade → Cor → Origem):</b> <i>a <b>cute small white</b> cat</i> (opinião + tamanho + cor) · <i>a <b>delicious hot Brazilian</b> coffee</i>!</li></ul>"],
+   ["3. Ordem Completa da Frase (SVOPT): como parar de embaralhar palavras",
+    "<p>Guarde a sigla mágica <b>S-V-O-P-T</b> para construir frases perfeitas em inglês:</p><ul><li><b>S</b>ujeito + <b>V</b>erbo + <b>O</b>bjeto + <b>P</b>lace (lugar) + <b>T</b>ime (tempo)!</li><li>✅ <i>I (S) study (V) English (O) at home (P) every night (T).</i></li><li>✅ <i>She (S) meets (V) her friends (O) at the café (P) on Fridays (T).</i></li><li>⚠️ Nunca separe o verbo do objeto! ❌ <i>I like very much pizza.</i> → ✅ <i>I like pizza very much.</i></li></ul>"]
+  ],
+  dialogue:{
+   title:"Olhando fotos da família no celular",
+   context:"Lucas mostra fotos de sua família e pets para sua amiga Sarah.",
+   lines:[
+    ["Sarah","Oh, what a cute photo! Is that your sister's dog?","Ah, que foto fofa! Aquele é o cachorro da sua irmã?","Posse com 's: 'your sister's dog'."],
+    ["Lucas","Yes! That's my sister's little white dog. His name is Pipoca!","Sim! Aquele é o cachorrinho branco da minha irmã. O nome dele é Pipoca!","Ordem dos adjetivos: tamanho ('little') antes de cor ('white')."],
+    ["Sarah","Adorable! And whose house is that behind you?","Adorável! E de quem é aquela casa atrás de vocês?","'Whose' = De quem?"],
+    ["Lucas","That's my parents' house in Minas Gerais! They have a huge green garden.","Aquela é a casa dos meus pais em Minas Gerais! Eles têm um jardim verde enorme.","Plural terminado em -s → parents' (só o apóstrofo!)."],
+    ["Sarah","It looks peaceful! Who is the tall woman in the red jacket?","Parece tranquilo! Quem é a mulher alta de jaqueta vermelha?","Adjetivo antes do substantivo: tall woman · red jacket."],
+    ["Lucas","That's my mom! And next to her is my uncle's wife, Aunt Rosa.","Aquela é minha mãe! E ao lado dela está a esposa do meu tio, Tia Rosa.","'My uncle's wife' = a esposa do meu tio."],
+    ["Sarah","Wait — are those your cousins' guitars on the sofa?","Espera — aqueles são os violões dos seus primos no sofá?","Plural → cousins'."],
+    ["Lucas","Haha, yes! We play music together at my parents' house every Christmas!","Haha, sim! A gente toca música junto na casa dos meus pais todo Natal!","Ordem SVOPT: We play music (SVO) at my parents' house (P) every Christmas (T)!"]
+   ]
+  },
+  drills:[
+   ["Passe para o inglês com 's: 'o celular do meu irmão' e 'o carro dos meus pais'.","my brother's phone / my parents' car","Singular = 's · Plural com s = só apóstrofo (')."],
+   ["Corrija a ordem: 'I like very much Italian food and I have two dogs blacks.'","I like Italian food very much and I have two black dogs.","Não separe verbo + objeto; adjetivo antes e sem plural!"],
+   ["Ordene os adjetivos: 'a / coffee / hot / delicious / Brazilian'","a delicious hot Brazilian coffee","Opinião (delicious) → Temperatura/Físico (hot) → Origem (Brazilian)."],
+   ["Ordene pela regra SVOPT: 'at the park / every Sunday / my friends / I / meet'","I meet my friends at the park every Sunday.","Sujeito + Verbo + Objeto + Lugar + Tempo!"],
+   ["Traduza: 'De quem é esta mochila azul?'","Whose blue backpack is this?","'Whose' pergunta 'de quem'; cor antes do substantivo."]
+  ],
+  moreVocab:[
+   ["parents","pais (pai e mãe)","My parents' house is very cozy."],
+   ["mother / mom","mãe","My mom's cake is famous in our family."],
+   ["father / dad","pai","My dad's car is parked outside."],
+   ["brother","irmão","That is my brother's guitar."],
+   ["sister","irmã","My sister's bedroom is super organized."],
+   ["cousin","primo(a)","My cousins' kids are very funny."],
+   ["uncle","tio","My uncle's restaurant is downtown."],
+   ["aunt","tia","Aunt Rosa makes delicious soup."],
+   ["grandparents","avós","We visit our grandparents on Sundays."],
+   ["tall","alto(a)","He is a tall, friendly guy."],
+   ["short","baixo(a) / curto(a)","She has short dark hair."],
+   ["huge","enorme","There is a huge tree in the yard."]
+  ],
+  moreQuiz:[
+   ["That is my ___ apartment — they bought it together!","parents'",["parent's","parents's","of parents"],"Plural terminado em -s (parents) recebe apenas o apóstrofo!"],
+   ["She adopted a ___ cat yesterday.","cute small black",["black small cute","small cute black","cat cute small"],"Ordem natural: opinião (cute) → tamanho (small) → cor (black)."],
+   ["Qual frase segue a ordem natural SVOPT do inglês?","We study English at the library on Mondays.",["We study at the library English on Mondays.","We on Mondays study English at the library.","Study we English on Mondays at the library."],"Sujeito + Verbo + Objeto + Lugar (Place) + Tempo (Time)."],
+   ["___ notebook is on the teacher's desk?","Whose",["Who's","Who","Whom"],"Whose = de quem (posse); Who's = Who is."],
+   ["I bought two ___ for winter.","warm red sweaters",["sweaters warm red","warms reds sweaters","red warm sweater"],"Adjetivos sempre antes do substantivo e NUNCA vão para o plural!"]
+  ],
+  deepReading:{
+   title:"A Photo Album Full of Stories",
+   text:"On rainy Sunday afternoons, Gabriela loves opening her grandmother's old photo album. Every page tells a sweet family story! On the first page, there is a black-and-white picture of her grandparents' first little house in the countryside. In front of the wooden door, her grandfather is standing next to a classic blue bicycle. On the next page, there is a colorful photo from Gabriela's parents' wedding in 1998. Her mom is wearing a beautiful long white dress, and her dad is smiling with a nervous face! Further in the album, there are funny pictures of Gabriela's cousins at the beach, building huge sandcastles. At the very end of the album, Gabriela adds new printed photos every year — including her sister's graduation and her best friend's birthday party. 'I love family photos very much,' Gabriela says. 'They keep our happiest memories alive!'",
+   qs:[
+    ["Whose old photo album does Gabriela love opening?","Her grandmother's.",["Her teacher's.","Her neighbor's."]],
+    ["What is in front of her grandparents' first little house?","Her grandfather next to a classic blue bicycle.",["A big red truck.","Three white dogs."]],
+    ["What is her mom wearing in the 1998 wedding photo?","A beautiful long white dress.",["A red winter jacket.","Comfortable blue sneakers."]],
+    ["What does Gabriela add to the end of the album every year?","New printed photos of recent memories.",["Shopping lists and recipes.","Maps of Europe."]]
+   ]
+  },
+  moreListen:["That is my parents' house in the countryside.","She is wearing a warm red jacket today.","We study English at home every evening."],
+  moreSpeak:["Whose blue backpack is on the chair?","My sister's little white dog is super cute!","I like Brazilian music very much."]
+ }
+};
+
+/* Fundir expansão profunda diretamente nas 9 unidades A1 */
+(function(){
+ const a1=LEVELS.find(l=>l.id==="A1");
+ if(!a1)return;
+ a1.units.forEach(u=>{
+  const d=A1_DEEP[u.id];if(!d)return;
+  if(d.moreVocab){
+   const seen=new Set(u.vocab.map(w=>w[0].toLowerCase()));
+   d.moreVocab.forEach(w=>{if(!seen.has(w[0].toLowerCase())){u.vocab.push(w);seen.add(w[0].toLowerCase());}});
+  }
+  if(d.moreQuiz)u.quiz.push(...d.moreQuiz);
+  if(d.deepReading)u.reading=d.deepReading;
+  if(d.moreListen)u.listen.push(...d.moreListen);
+  if(d.moreSpeak)u.speak.push(...d.moreSpeak);
+ });
+})();
+</script>
+
+<script>
+/* =====================================================================
+   BANCO DE 550+ PALAVRAS ESSENCIAIS DO A1 + PROVA OFICIAL A1 +
+   ROTEIRO REAL DE FLUÊNCIA (CEFR 0 → B2/C1)
+   ===================================================================== */
+const A1_CORE_VOCAB=[
+ {id:"id_jobs",icon:"🪪",title:"Identificação, Países & Profissões",desc:"Apresentar-se, nacionalidades, documentos e ocupações do dia a dia.",words:[
+  ["name","nome","My first name is Iris."],["first name","primeiro nome","Write your first name here."],["last name","sobrenome","How do you spell your last name?"],["age","idade","What is your age?"],
+  ["country","país","Brazil is a huge country."],["city","cidade","My city is lively and warm."],["address","endereço","Her address is 12 Oak Street."],["email","e-mail","Send me an email tonight."],
+  ["phone number","número de telefone","What is your phone number?"],["passport","passaporte","Keep your passport safe."],["nationality","nacionalidade","What is his nationality?"],["language","idioma / língua","English is a global language."],
+  ["Brazil / Brazilian","Brasil / brasileiro(a)","She is from Brazil — she is Brazilian."],["United States / American","EUA / americano(a)","He is from the United States."],["United Kingdom / British","Reino Unido / britânico(a)","They love British tea."],["Canada / Canadian","Canadá / canadense","My cousin lives in Canada."],
+  ["Spain / Spanish","Espanha / espanhol(a)","Do you speak Spanish?"],["France / French","França / francês(a)","We want to visit France."],["Italy / Italian","Itália / italiano(a)","Italian pasta is delicious."],["Japan / Japanese","Japão / japonês(a)","Hana is from Japan."],
+  ["student","estudante","I am a university student."],["teacher","professor(a)","Our English teacher is patient."],["doctor","médico(a)","The doctor works at a clinic."],["nurse","enfermeiro(a)","Her brother is a nurse."],
+  ["engineer","engenheiro(a)","My aunt is a software engineer."],["developer","desenvolvedor(a)","She is a web developer."],["designer","designer","He works as a graphic designer."],["lawyer","advogado(a)","Her dad is a lawyer."],
+  ["driver","motorista","The bus driver is very polite."],["waiter / waitress","garçom / garçonete","Excuse me, waiter!"],["chef","chef / cozinheiro(a)","He is a talented chef."],["manager","gerente","Talk to the store manager."],
+  ["artist","artista","That artist paints landscapes."],["musician","músico(a)","My favorite musician is performing tonight."],["police officer","policial","Ask that police officer for directions."],["worker","trabalhador(a)","Every worker deserves rest."],
+  ["job","emprego / trabalho","She loves her new job."],["company","empresa","He works for a tech company."],["office","escritório","The office is downtown."],["boss","chefe","My boss is friendly and fair."]
+ ]},
+ {id:"time_nums",icon:"🗓️",title:"Números, Datas, Dias, Meses & Tempo",desc:"Contar, marcar compromissos, dizer datas e falar sobre horas.",words:[
+  ["zero","zero","Start from zero and keep going."],["one / two / three","um / dois / três","I have three notebooks."],["four / five / six","quatro / cinco / seis","Class ends at six."],["seven / eight / nine","sete / oito / nove","I wake up at seven."],
+  ["ten / eleven / twelve","dez / onze / doze","Lunch is at twelve o'clock."],["thirteen / fourteen / fifteen","treze / quatorze / quinze","It costs fifteen dollars."],["sixteen / seventeen / eighteen","dezesseis / dezessete / dezoito","He is eighteen years old."],["nineteen / twenty","dezenove / vinte","Study for twenty minutes."],
+  ["thirty / forty / fifty","trinta / quarenta / cinquenta","She is forty years old."],["sixty / seventy / eighty / ninety","sessenta / setenta / oitenta / noventa","There are sixty minutes in an hour."],["one hundred","cem","One hundred percent ready!"],["one thousand","mil","A thousand people are here."],
+  ["first / second / third","primeiro / segundo / terceiro","Today is the first day of March."],["Monday","segunda-feira","I start early on Monday."],["Tuesday","terça-feira","Our class is on Tuesday."],["Wednesday","quarta-feira","Wednesday is the middle of the week."],
+  ["Thursday","quinta-feira","See you on Thursday!"],["Friday","sexta-feira","Everyone loves Friday evening."],["Saturday","sábado","We relax on Saturday."],["Sunday","domingo","Sunday is family day."],
+  ["January / February","janeiro / fevereiro","January is very hot in Brazil."],["March / April","março / abril","The festival is on March 21st."],["May / June","maio / junho","Her birthday is in May."],["July / August","julho / agosto","July is winter in Brazil."],
+  ["September / October","setembro / outubro","Spring begins in September."],["November / December","novembro / dezembro","Christmas is in December."],["morning","manhã","Good morning!"],["afternoon","tarde","Good afternoon, everyone!"],
+  ["evening","início da noite","I study in the evening."],["night","noite","Good night, sleep well."],["noon / midnight","meio-dia / meia-noite","We eat lunch at noon."],["hour / minute / second","hora / minuto / segundo","Wait just one minute."],
+  ["day / week","dia / semana","Seven days make a week."],["month / year","mês / ano","This year is going to be great."],["today","hoje","What is the date today?"],["tomorrow","amanhã","See you tomorrow morning!"],
+  ["yesterday","ontem","Yesterday was sunny."],["now","agora","I am studying right now."],["soon","em breve / logo","See you soon!"],["early / late","cedo / tarde (atrasado)","Don't be late for class!"]
+ ]},
+ {id:"family_ppl",icon:"👨‍👩‍👧‍👦",title:"Família, Pessoas & Relacionamentos",desc:"Membros da família, fases da vida e pessoas ao seu redor.",words:[
+  ["family","família","My family is very close."],["parents","pais (pai e mãe)","My parents live in Curitiba."],["mother / mom","mãe","My mom makes great coffee."],["father / dad","pai","My dad loves classic rock."],
+  ["brother","irmão","I have one older brother."],["sister","irmã","My sister studies medicine."],["son","filho","Their son is five years old."],["daughter","filha","Her daughter plays piano."],
+  ["child / children","criança / crianças","The children are playing outside."],["baby","bebê","The baby is sleeping."],["grandmother / grandma","avó","My grandma tells great stories."],["grandfather / grandpa","avô","My grandpa loves gardening."],
+  ["grandparents","avós","We visit our grandparents on Sundays."],["aunt","tia","Aunt Clara lives near the beach."],["uncle","tio","My uncle is very funny."],["cousin","primo(a)","My cousin is visiting this week."],
+  ["husband","marido","Her husband is a chef."],["wife","esposa","His wife is an architect."],["boyfriend","namorado","She is going to the movies with her boyfriend."],["girlfriend","namorada","He is buying flowers for his girlfriend."],
+  ["friend","amigo(a)","She is my best friend."],["neighbor","vizinho(a)","Our neighbor has two cats."],["classmate","colega de classe","My classmates are super nice."],["coworker","colega de trabalho","I have lunch with my coworkers."],
+  ["person / people","pessoa / pessoas","Many people love music."],["man / men","homem / homens","That man is our teacher."],["woman / women","mulher / mulheres","She is an inspiring woman."],["boy","menino","The boy is riding a bike."],
+  ["girl","menina","The girl is reading a book."],["teenager","adolescente","Teenagers love music festivals."],["adult","adulto(a)","Adults need sleep too."],["guest","convidado(a) / hóspede","Welcome, our dear guests!"],
+  ["group","grupo","We study in a small group."],["team","equipe / time","Our team works well together."],["single","solteiro(a)","Are you single or married?"],["married","casado(a)","They are happily married."]
+ ]},
+ {id:"home_rooms",icon:"🏠",title:"Casa, Cômodos & Objetos do Lar",desc:"Descrever sua casa, móveis e objetos de uso diário.",words:[
+  ["house","casa","They live in a quiet house."],["apartment","apartamento","My apartment is on the third floor."],["home","lar / casa","There is no place like home."],["room","quarto / cômodo","This room is very bright."],
+  ["bedroom","quarto de dormir","There is a desk in my bedroom."],["living room","sala de estar","Let's watch TV in the living room."],["kitchen","cozinha","She is cooking in the kitchen."],["bathroom","banheiro","Where is the bathroom, please?"],
+  ["balcony","varanda","I drink coffee on the balcony."],["yard / garden","quintal / jardim","There are flowers in the garden."],["garage","garagem","The car is in the garage."],["floor","chão / andar","My room is on the second floor."],
+  ["wall","parede","There is a calendar on the wall."],["door","porta","Please close the door."],["window","janela","Open the window, it's warm."],["stairs","escada","Take the stairs to the left."],
+  ["bed","cama","My bed is super comfortable."],["pillow","travesseiro","I sleep with two soft pillows."],["blanket","cobertor","Grab a warm blanket tonight."],["table","mesa","Dinner is on the table."],
+  ["chair","cadeira","Sit on this chair, please."],["desk","escrivaninha","My laptop is on my desk."],["sofa / couch","sofá","He is reading on the sofa."],["shelf / shelves","prateleira(s)","Put the books on the shelf."],
+  ["wardrobe / closet","guarda-roupa","My jackets are in the closet."],["lamp","luminária / abajur","Turn on the desk lamp."],["mirror","espelho","There is a mirror in the bathroom."],["clock","relógio de parede","Look at the clock — it's 8!"],
+  ["fridge","geladeira","The juice is in the fridge."],["stove","fogão","Be careful, the stove is hot."],["microwave","micro-ondas","Heat the soup in the microwave."],["sink","pia","Put the dirty cups in the sink."],
+  ["plate","prato","Pass me a clean plate, please."],["cup / mug","xícara / caneca","This is my favorite coffee mug."],["glass","copo / vidro","Can I have a glass of water?"],["spoon / fork / knife","colher / garfo / faca","We need a fork and a knife."],
+  ["towel","toalha","There is a clean towel in the bathroom."],["soap","sabonete","Wash your hands with soap."],["key","chave","Where are my house keys?"],["trash / garbage","lixo","Take out the trash tonight."]
+ ]},
+ {id:"food_drink",icon:"🍽️",title:"Comidas, Bebidas & Restaurante",desc:"Refeições, ingredientes, frutas, bebidas e pedidos no restaurante.",words:[
+  ["breakfast","café da manhã","What do you eat for breakfast?"],["lunch","almoço","We have lunch at 12:30."],["dinner","jantar","Dinner smells delicious!"],["snack","lanche","I eat fruit as an afternoon snack."],
+  ["water","água","Drink plenty of water every day."],["coffee","café","I'd like a hot coffee, please."],["tea","chá","She loves green tea."],["milk","leite","Do you want milk in your coffee?"],
+  ["juice","suco","Fresh orange juice is great."],["soda","refrigerante","I rarely drink soda."],["bread","pão","Warm bread with butter is amazing."],["butter","manteiga","Pass the butter, please."],
+  ["cheese","queijo","I love cheese bread!"],["egg","ovo","He eats two boiled eggs."],["rice","arroz","Rice and beans are classic in Brazil."],["beans","feijão","Black beans are full of protein."],
+  ["pasta","macarrão / massa","Let's cook pasta tonight."],["pizza","pizza","Friday night is pizza night!"],["sandwich","sanduíche","I'm making a quick sandwich."],["soup","sopa","Hot soup is great on cold days."],
+  ["salad","salada","She orders a fresh green salad."],["meat / beef","carne / carne bovina","He doesn't eat red meat."],["chicken","frango","Grilled chicken is healthy."],["fish","peixe","We eat fish on Fridays."],
+  ["apple","maçã","An apple a day keeps the doctor away."],["banana","banana","Put a banana in your smoothie."],["orange","laranja","These oranges are very sweet."],["strawberry","morango","I love strawberries with yogurt."],
+  ["grape","uva","Green grapes are refreshing."],["tomato","tomate","Add fresh tomatoes to the salad."],["potato","batata","French fries are made from potatoes."],["onion","cebola","Chop the onion carefully."],
+  ["garlic","alho","Brazilian food uses lots of garlic!"],["carrot","cenoura","Carrot cake with chocolate is the best!"],["lettuce","alface","Wash the lettuce well."],["sugar","açúcar","Coffee without sugar, please."],
+  ["salt","sal","Just a pinch of salt."],["cake","bolo","Happy birthday! Cut the cake!"],["chocolate","chocolate","Dark chocolate is my weakness."],["ice cream","sorvete","Let's get ice cream after lunch."],
+  ["menu","cardápio","Can we see the menu, please?"],["bill / check","conta (restaurante)","Excuse me, can I have the check?"],["delicious","delicioso","This meal is truly delicious!"],["sweet / salty / spicy","doce / salgado / apimentado","I prefer sweet snacks over spicy food."]
+ ]},
+ {id:"clothes_colors",icon:"👕",title:"Roupas, Cores & Aparência",desc:"Vestuário, acessórios, cores e descrição física básica.",words:[
+  ["clothes","roupas (sempre plural)","Pack warm clothes for winter."],["shirt / T-shirt","camisa / camiseta","I'm wearing a white T-shirt."],["sweater","suéter / blusa de frio","Grab your sweater — it's chilly!"],["jacket","jaqueta","That black jacket looks cool."],
+  ["coat","casaco","Wear a heavy coat in the snow."],["dress","vestido","She is wearing a red dress."],["skirt","saia","That blue skirt is pretty."],["pants / jeans","calça / calça jeans","Comfortable jeans are essential."],
+  ["shorts","shorts / bermuda","It's hot, so wear shorts."],["shoes","sapatos","Take off your shoes inside."],["sneakers","tênis","Wear comfortable sneakers to the festival."],["boots","botas","Rain boots keep your feet dry."],
+  ["socks","meias","Where is my other sock?"],["hat / cap","chapéu / boné","Wear a cap in the sun."],["glasses","óculos","I need my reading glasses."],["sunglasses","óculos de sol","Don't forget your sunglasses!"],
+  ["bag / backpack","bolsa / mochila","My notebook is in my backpack."],["watch","relógio de pulso","What time is it on your watch?"],["umbrella","guarda-chuva","Take an umbrella — it looks rainy."],["size","tamanho","Do you have this in medium size?"],
+  ["red","vermelho","Snoopy wears a red Santa hat."],["blue","azul","The sky is bright blue today."],["green","verde","Pine trees are dark green."],["yellow","amarelo","Yellow flowers look cheerful."],
+  ["black","preto","Black goes with everything."],["white","branco","Snow is soft and white."],["gray","cinza","It's a gray, cloudy afternoon."],["brown","marrom","He has warm brown eyes."],
+  ["orange","laranja","Look at the orange sunset."],["pink","rosa","She bought a pink notebook."],["purple","roxo","Purple is my favorite color."],["hair","cabelo (incontável)","She has long curly hair."],
+  ["eyes","olhos","He has bright green eyes."],["tall / short","alto(a) / baixo(a)","My brother is very tall."],["young / old","jovem / velho(a)","You're never too old to learn!"],["pretty / handsome","bonita / bonito","What a pretty cozy café!"]
+ ]},
+ {id:"body_health",icon:"🩺",title:"Corpo Humano & Saúde Básica",desc:"Partes do corpo, sintomas comuns e cuidados de saúde.",words:[
+  ["body","corpo","Take good care of your body."],["head","cabeça","My head hurts a little."],["face","rosto","Wash your face with cold water."],["eye / eyes","olho / olhos","Rest your eyes from the screen."],
+  ["ear / ears","orelha / ouvido","Listening trains your ears!"],["nose","nariz","Touch your nose!"],["mouth","boca","Open your mouth and say 'ah'."],["tooth / teeth","dente / dentes","Brush your teeth twice a day."],
+  ["tongue","língua","Put the tip of your tongue between your teeth for TH!"],["neck","pescoço","Stretch your neck after studying."],["shoulder","ombro","Relax your shoulders."],["arm","braço","He broke his left arm."],
+  ["hand","mão","Raise your hand if you have a question."],["finger","dedo da mão","Count on your fingers."],["back","costas","Sit straight to protect your back."],["stomach","estômago / barriga","My stomach is full after lunch."],
+  ["leg","perna","My legs are tired after walking."],["knee","joelho","Be careful with your knees."],["foot / feet","pé / pés","My feet hurt in new shoes."],["heart","coração","Follow your heart and keep learning."],
+  ["health / healthy","saúde / saudável","Healthy habits build energy."],["sick / ill","doente","Stay home if you feel sick."],["pain / hurt","dor / doer","Does your throat hurt?"],["headache","dor de cabeça","Drink water for a headache."],
+  ["stomachache","dor de barriga","He has a bad stomachache."],["toothache","dor de dente","Go to the dentist for a toothache."],["fever","febre","She has a high fever today."],["cold (illness)","resfriado","I caught a mild cold."],
+  ["cough","tosse / tossir","Hot tea with honey helps a cough."],["sore throat","dor de garganta","I have a sore throat, so I'm resting my voice."],["medicine","remédio","Take your medicine after meals."],["hospital","hospital","The hospital is two blocks away."],
+  ["pharmacy","farmácia","Is there a pharmacy open now?"],["dentist","dentista","I have a dentist appointment tomorrow."],["rest","descanso / descansar","You need some rest today."],["sleep","sono / dormir","Eight hours of sleep helps memory!"]
+ ]},
+ {id:"city_places",icon:"🏙️",title:"Cidade, Lugares & Direções",desc:"Se localizar na cidade, pedir e entender direções.",words:[
+  ["street","rua","I live on a quiet street."],["avenue","avenida","Paulista Avenue is very famous."],["corner","esquina","Turn left at the next corner."],["block","quarteirão","Walk straight for two blocks."],
+  ["traffic light","semáforo","Stop at the red traffic light."],["bridge","ponte","Cross the bridge to reach the park."],["downtown","centro da cidade","Many offices are downtown."],["neighborhood","bairro","My neighborhood is safe and green."],
+  ["supermarket","supermercado","I'm going to the supermarket to buy fruit."],["bakery","padaria","The bakery smells like fresh bread."],["bank","banco","There is a bank next to the café."],["post office","correios","I need to mail a box at the post office."],
+  ["school","escola","The kids walk to school."],["university / college","universidade / faculdade","She studies tech at university."],["library","biblioteca","The library is great for quiet study."],["bookstore","livraria","I could spend hours in a bookstore!"],
+  ["café / coffee shop","cafeteria","Let's meet at the coffee shop."],["restaurant","restaurante","That Italian restaurant is always busy."],["hotel","hotel","Our hotel is near the station."],["park","parque","We walk in the park on Sundays."],
+  ["museum","museu","The art museum is free on Tuesdays."],["theater / cinema","teatro / cinema","Let's go to the cinema tonight."],["mall","shopping center","She is buying sneakers at the mall."],["gym","academia","He goes to the gym before work."],
+  ["church","igreja","There is an old church in the square."],["square","praça","People sit in the sunny square."],["stadium","estádio","The concert is at the stadium!"],["market","feira / mercado","Buy fresh vegetables at the street market."],
+  ["left / right","esquerda / direita","Turn right after the bank."],["straight ahead","em frente / reto","Go straight ahead for 200 meters."],["near / far","perto / longe","Is the station near here?"],["here / there","aqui / lá","Come here and look at this!"],
+  ["in front of / behind","na frente de / atrás de","The bus stop is in front of the mall."],["next to / between","ao lado de / entre","The café is between the bank and the bakery."],["across from / opposite","em frente a (outro lado)","The park is across from my building."],["map","mapa","Check the map on your phone."]
+ ]},
+ {id:"travel_transp",icon:"✈️",title:"Transportes & Viagem Inicial",desc:"Se virar em ônibus, metrô, aeroporto e hotéis.",words:[
+  ["car","carro","We travel to the beach by car."],["bus","ônibus","I take the bus to work."],["bus stop","ponto de ônibus","Wait at the bus stop on the corner."],["subway / metro","metrô","The subway is faster than traffic."],
+  ["train","trem","The train leaves at 8:15."],["station","estação","Meet me at the central station."],["taxi / cab","táxi","Let's share a taxi to the airport."],["bike / bicycle","bicicleta","She rides her bike in the park."],
+  ["motorcycle","moto","Always wear a helmet on a motorcycle."],["plane / airplane","avião","My flight is on a big plane."],["airport","aeroporto","Arrive at the airport two hours early."],["boat / ship","barco / navio","We took a boat across the lake."],
+  ["ticket","passagem / ingresso","Show your ticket at the gate."],["flight","voo","Have a safe flight!"],["gate","portão de embarque","Our flight leaves from Gate 14."],["seat","assento","Do you prefer a window seat or aisle seat?"],
+  ["luggage / baggage","bagagem","Don't leave your luggage unattended."],["suitcase","mala","I am packing my suitcase tonight."],["boarding pass","cartão de embarque","Keep your boarding pass ready."],["check-in","check-in","Online check-in saves a lot of time."],
+  ["delay / delayed","atraso / atrasado","The train is delayed by ten minutes."],["on time","no horário","Good news — the flight is on time!"],["arrive","chegar","What time do we arrive?"],["leave / depart","partir / sair","The bus leaves at noon."],
+  ["trip / journey","viagem","How was your trip?"],["vacation / holiday","férias / feriado","I'm planning my vacation in July."],["tourist","turista","Many tourists visit Rio every year."],["guide","guia","The tour guide speaks clear English."],
+  ["hotel room","quarto de hotel","Our hotel room has a nice view."],["reservation","reserva","I have a reservation under Iris Silva."],["entrance / exit","entrada / saída","Look for the green exit sign."],["open / closed","aberto / fechado","Is the museum open on Mondays?"]
+ ]},
+ {id:"verbs_1",icon:"⚡",title:"Verbos Essenciais — Parte 1 (Ação & Rotina)",desc:"Os verbos mais frequentes de toda a língua inglesa para montar milhares de frases.",words:[
+  ["be (am/is/are)","ser / estar","I am ready to learn!"],["have","ter / comer / beber","I have a new notebook."],["do","fazer (tarefas/auxiliar)","I do my exercises every evening."],["make","fazer / criar / produzir","She makes delicious coffee."],
+  ["go","ir","We go to the park on Sundays."],["come","vir","Come in and sit down!"],["get","pegar / conseguir / ficar","I get up at seven."],["give","dar","Give me a second, please."],
+  ["take","pegar / levar / tomar","Take an umbrella with you."],["put","colocar / pôr","Put your keys on the table."],["use","usar","I use flashcards every day."],["work","trabalhar / funcionar","My laptop works fast."],
+  ["study","estudar","She studies English for 30 minutes."],["learn","aprender","We learn something new every day."],["eat","comer","What do you eat for lunch?"],["drink","beber","Drink water while you study."],
+  ["sleep","dormir","Try to sleep eight hours."],["wake up","acordar","I wake up at 6:30."],["live","morar / viver","They live in São Paulo."],["stay","ficar (em um lugar)","Let's stay home tonight."],
+  ["buy","comprar","I want to buy new sneakers."],["sell","vender","That shop sells fresh fruit."],["pay","pagar","Can I pay by card?"],["cost","custar","How much does this cost?"],
+  ["open","abrir","Open your book to page five."],["close","fechar","Please close the window."],["start / begin","começar","The show starts at nine."],["stop / finish","parar / terminar","Finish your coffee first."],
+  ["help","ajudar","Can you help me, please?"],["try","tentar / experimentar","Always try speaking out loud!"],["play","jogar / brincar / tocar","He plays the guitar well."],["cook","cozinhar","I cook dinner at seven."],
+  ["wash","lavar","Wash the apples before eating."],["clean","limpar","We clean the house on Saturday."],["wear","vestir / usar (roupa)","Wear a warm jacket today."],["carry","carregar","I'll carry that heavy bag."],
+  ["wait","esperar","Wait for me at the corner!"],["turn on / turn off","ligar / desligar","Turn off the lights before leaving."],["sit down / stand up","sentar-se / levantar-se","Sit down and relax."],["keep","manter / guardar","Keep going — you're doing great!"]
+ ]},
+ {id:"verbs_2",icon:"💬",title:"Verbos Essenciais — Parte 2 (Mente, Fala & Movimento)",desc:"Comunicar-se, expressar opiniões, sentimentos e deslocamento.",words:[
+  ["speak","falar (idiomas / em geral)","Do you speak English?"],["talk","conversar","Let's talk after class."],["say","dizer","How do you say 'saudade' in English?"],["tell","contar / dizer a alguém","Tell me about your day!"],
+  ["ask","perguntar / pedir","Ask a question whenever you're unsure."],["answer","responder","Answer in complete sentences."],["read","ler","I read for fifteen minutes before bed."],["write","escrever","Write three sentences in your journal."],
+  ["listen (to)","ouvir (com atenção)","I listen to music every morning."],["hear","ouvir / escutar (som)","Can you hear the rain outside?"],["see","ver","See you on Monday!"],["look (at)","olhar (para)","Look at those stars!"],
+  ["watch","assistir","We watch Friends with English subtitles."],["know","saber / conhecer","I know the answer!"],["understand","entender","Now I understand the rule!"],["think","pensar / achar","I think this song is amazing."],
+  ["believe","acreditar","I believe in daily consistency."],["remember","lembrar","Do you remember that word?"],["forget","esquecer","Don't forget your charger!"],["want","querer","I want to travel in 2027."],
+  ["need","precisar","We need more practice."],["like","gostar","Do you like indie rock?"],["love","amar","I love learning with songs!"],["hate","odiar","He hates waking up early."],
+  ["prefer","preferir","I prefer hot coffee over iced coffee."],["hope","ter esperança / esperar","I hope you have a great week!"],["feel","sentir / sentir-se","I feel more confident today!"],["smile / laugh","sorrir / rir","That joke made everyone laugh."],
+  ["cry","chorar","The ending of the movie made me cry."],["meet","conhecer / encontrar","Nice to meet you!"],["visit","visitar","We visit our family in December."],["call","ligar / chamar","Call me when you get home."],
+  ["send","enviar","Send me the playlist link!"],["receive","receber","Did you receive my message?"],["find","encontrar / achar","I can't find my keys!"],["lose","perder","Don't lose your ticket."],
+  ["walk","andar / caminhar","Walk straight for two blocks."],["run","correr","She runs in the park every morning."],["drive","dirigir","Can you drive a car?"],["travel","viajar","I am going to travel next year!"]
+ ]},
+ {id:"adjectives",icon:"🎨",title:"Adjetivos Essenciais & Pares de Opostos",desc:"Descrever pessoas, objetos, lugares e sensações com precisão.",words:[
+  ["good / bad","bom / ruim","That's a very good idea!"],["big / small","grande / pequeno","It's a small but cozy room."],["new / old","novo / velho","I have a new notebook."],["hot / cold","quente / frio","Hot tea on a cold night!"],
+  ["warm / cool","morno (agradável) / fresquinho","Spring mornings are cool and sunny."],["happy / sad","feliz / triste","Music makes me happy."],["easy / difficult (hard)","fácil / difícil","With practice, English gets easier!"],["fast / slow","rápido / devagar","Speak a bit slower, please."],
+  ["cheap / expensive","barato / caro","This coffee shop is good and cheap."],["clean / dirty","limpo / sujo","Keep your desk clean."],["full / empty","cheio / vazio","The stadium is completely full!"],["open / closed","aberto / fechado","The bakery is open now."],
+  ["right / wrong","certo / errado","Your answer is right!"],["true / false","verdadeiro / falso","Is this statement true or false?"],["same / different","igual / diferente","We have the same goal."],["heavy / light","pesado / leve","My backpack is really heavy."],
+  ["long / short","longo / curto","It's a long journey, so bring snacks."],["high / low","alto / baixo","The volume is too low."],["strong / weak","forte / fraco","I like strong black coffee."],["loud / quiet","barulhento / silencioso","The library is super quiet."],
+  ["nice / kind","legal / gentil","Thank you, you are so kind!"],["funny","engraçado","Friends is a really funny show."],["friendly","amigável / simpático","Brazilians are very friendly."],["polite / rude","educado / mal-educado","Say 'please' to sound polite."],
+  ["smart / clever","inteligente / esperto","What a smart study method!"],["important","importante","Consistency is more important than perfection."],["interesting / boring","interessante / entediante","This podcast is super interesting!"],["beautiful / ugly","bonito / feio","What a beautiful sunset!"],
+  ["amazing / awesome","incrível / demais","The concert was amazing!"],["great / wonderful","ótimo / maravilhoso","Have a wonderful weekend!"],["comfortable","confortável","Wear comfortable shoes."],["cozy","aconchegante","My bedroom is warm and cozy."],
+  ["safe / dangerous","seguro / perigoso","Is this neighborhood safe at night?"],["tired / sleepy","cansado / com sono","I'm tired, so I'm going to bed."],["hungry / thirsty","com fome / com sede","I'm hungry — let's eat!"],["busy / free","ocupado / livre","Are you free tomorrow afternoon?"],
+  ["ready","pronto","I am ready for the A1 exam!"],["sure","certo / seguro","Are you sure about that?"],["favorite","favorito","What is your favorite Taylor Swift song?"],["real","real / verdadeiro","Real fluency takes daily contact."]
+ ]},
+ {id:"nature_leisure",icon:"🌤️",title:"Clima, Natureza, Animais & Lazer",desc:"Conversar sobre o tempo (small talk!), natureza, pets e hobbies.",words:[
+  ["weather","clima / tempo","How is the weather today?"],["sun / sunny","sol / ensolarado","It is sunny and warm outside."],["rain / rainy","chuva / chuvoso","Take an umbrella on rainy days."],["cloud / cloudy","nuvem / nublado","The sky is cloudy this morning."],
+  ["wind / windy","vento / ventando","It is too windy at the beach."],["snow / snowy","neve / nevando","I love the snow animation in this app!"],["storm","tempestade","Stay inside during a storm."],["temperature","temperatura","The temperature is 24 degrees."],
+  ["spring","primavera","Flowers bloom in spring."],["summer","verão","Summer in Brazil is hot."],["fall / autumn","outono","Leaves turn orange in autumn."],["winter","inverno","Drink hot chocolate in winter."],
+  ["sky","céu","Look at the blue sky."],["star / moon","estrela / lua","The stars are bright tonight."],["tree / flower","árvore / flor","Sit under that big tree."],["beach / ocean / sea","praia / oceano / mar","We love swimming in the ocean."],
+  ["river / lake","rio / lago","There is a peaceful lake in the park."],["mountain / forest","montanha / floresta","They enjoy hiking in the mountains."],["dog / cat","cachorro / gato","Snoopy is the most famous dog!"],["bird / fish","pássaro / peixe","Birds are singing outside my window."],
+  ["pet","animal de estimação","Do you have any pets?"],["music / song","música / canção","That song has a catchy chorus!"],["band / singer","banda / cantor(a)","Who is your favorite singer?"],["concert / festival","show / festival","We are going to a music festival in March!"],
+  ["movie / film","filme","Let's watch a movie on Friday."],["series / episode","série / episódio","I watch one episode of Friends a day."],["book / story","livro / história","This book tells an inspiring story."],["game","jogo","Let's play a quick word game."],
+  ["sport / soccer","esporte / futebol","Soccer is huge in Brazil."],["hobby","hobby / passatempo","What are your hobbies?"],["party","festa","Are you coming to her birthday party?"],["photo / picture","foto / imagem","Let's take a photo together!"],
+  ["guitar / piano","violão-guitarra / piano","She is learning to play the guitar."],["dance","dança / dançar","I love to dance to pop music."],["draw / paint","desenhar / pintar","He likes to draw cartoons."],["fun","diversão / divertido","Learning with music is so much fun!"]
+ ]},
+ {id:"study_tech_surv",icon:"💻",title:"Estudos, Tecnologia, Dinheiro & Sobrevivência",desc:"Palavras de estudo, computador, compras e frases-chave que destravam qualquer conversa.",words:[
+  ["computer / laptop","computador / notebook","I study English on my laptop."],["phone / smartphone","celular","Put your phone on silent."],["screen","tela","Rest your eyes from the screen."],["keyboard / mouse","teclado / mouse","Type your answer on the keyboard."],
+  ["internet / Wi-Fi","internet / Wi-Fi","What is the Wi-Fi password?"],["password","senha","Never share your password."],["app / website","aplicativo / site","This website works on my phone too!"],["video / audio","vídeo / áudio","Listen to the audio twice."],
+  ["message / chat","mensagem / conversa","Send me a quick message."],["headphones","fones de ouvido","Put on your headphones to focus."],["charger / battery","carregador / bateria","My phone battery is low."],["notebook / pen / pencil","caderno / caneta / lápis","Write new words in your notebook."],
+  ["dictionary","dicionário","Check the pronunciation in a dictionary."],["lesson / class","lição / aula","This lesson is super clear."],["homework / exercise","lição de casa / exercício","Do ten exercises every day."],["test / exam","teste / prova","I am ready for the A1 exam!"],
+  ["word / sentence","palavra / frase","Learn words inside full sentences."],["question / answer","pergunta / resposta","Every question is valid!"],["mistake","erro","Don't be afraid of making mistakes."],["money / cash","dinheiro / dinheiro vivo","Do you have any cash?"],
+  ["card / credit card","cartão / cartão de crédito","Can I pay by credit card?"],["price / discount","preço / desconto","There is a 20% discount today!"],["store / shop","loja","That bookstore is open until nine."],["receipt","recibo / nota fiscal","Here is your receipt."],
+  ["please","por favor","One coffee, please."],["thank you / thanks","obrigado(a)","Thank you so much for your help!"],["you're welcome","de nada","You're very welcome!"],["excuse me","com licença / desculpe","Excuse me, where is the subway?"],
+  ["sorry","desculpe / sinto muito","Sorry, I didn't understand."],["of course","claro / com certeza","Of course I can help you!"],["maybe","talvez","Maybe we can meet on Saturday."],["really","realmente / sério?","That's really helpful!"],
+  ["very / a lot","muito","Thank you very much!"],["and / but / or","e / mas / ou","I like coffee, but I don't drink it at night."],["because / so","porque / então","I study daily because I want to be fluent!"],["also / too","também","I love Taylor Swift, and I like indie music too."]
+ ]}
+];
+
+const A1_EXAM={
+ grammar:[
+  {uid:"a1u0",q:"Em qual palavra a letra H é MUDA (não pronunciada)?",c:"hour",w:["house","happy","hello"],exp:"Em 'hour' e 'honest', o H é mudo (som de vogal → an hour)."},
+  {uid:"a1u1",q:"Hi! I'm Lucas and I'm ___ software developer from Brazil.",c:"a",w:["an","the","—"],exp:"Antes de profissões no singular com som de consoante, use 'a'."},
+  {uid:"a1u1",q:"This is my friend Camila. ___ favorite singer is Taylor Swift.",c:"Her",w:["His","She","Your"],exp:"Dono feminino ('Camila') → adjetivo possessivo 'Her'."},
+  {uid:"a1u2",q:"How old are you? — ___ 23 years old.",c:"I am",w:["I have","I do","Am"],exp:"Idade em inglês usa SEMPRE o verbo to be, nunca 'have'!"},
+  {uid:"a1u2",q:"Are you tired? — Yes, ___!",c:"I am",w:["I'm","I do","am I"],exp:"Em resposta curta afirmativa com to be, NUNCA contraia ('Yes, I am')."},
+  {uid:"a1u3",q:"My sister ___ English every evening and ___ dinner at 7.",c:"studies / has",w:["studys / haves","study / has","studies / have"],exp:"Consoante + y → studies; irregular: have → has."},
+  {uid:"a1u4",q:"___ your brother eat vegetables? — No, he ___.",c:"Does / doesn't",w:["Do / don't","Is / isn't","Does / don't"],exp:"'Your brother' = he + verbo de ação ('eat') → Does / doesn't."},
+  {uid:"a1u4",q:"She ___ like cold coffee.",c:"doesn't",w:["don't","isn't","doesn't likes"],exp:"Com 'she', negativa no Simple Present é doesn't + verbo sem -s."},
+  {uid:"a1u5",q:"I love ___ dogs, and there ___ three cute dogs in the park today!",c:"— / are",w:["the / is","the / are","— / is"],exp:"Coisas em geral no plural sem 'the'; plural (three dogs) usa 'there are'."},
+  {uid:"a1u5",q:"Look at ___ stars up in the sky! (longe, plural)",c:"those",w:["these","that","this"],exp:"Longe + plural = those."},
+  {uid:"a1u6",q:"Usually I ___ by bus, but today I ___ to work!",c:"go / am walking",w:["am going / walk","go / walk","goes / walking"],exp:"Rotina ('usually') = Simple Present; hoje/agora = Present Continuous."},
+  {uid:"a1u6",q:"___ speak Spanish? — Yes, I ___ a little!",c:"Can you / can",w:["Do you can / do","Can you / cans","Are you can / am"],exp:"'Can' inverte sozinho sem 'do' e não ganha -s."},
+  {uid:"a1u7",q:"The festival is ___ March 21st! ___ people are going with you?",c:"on / How many",w:["in / How much","on / How much","at / How many"],exp:"Datas completas usam ON; 'people' é contável plural → How many."},
+  {uid:"a1u7",q:"Oh, your bag looks heavy! Wait, I ___ help you carry it.",c:"will",w:["am going","going to","do"],exp:"Oferta/decisão espontânea na hora → will ('ll)."},
+  {uid:"a1u8",q:"That is my ___ house, and they have a ___ dog!",c:"parents' / cute small white",w:["parent's / white small cute","parents's / small cute white","of parents / cute white small"],exp:"Plural terminado em -s → parents'; adjetivos: opinião → tamanho → cor!"}
+ ],
+ reading:{
+  title:"A Busy Week in Clara's Life",
+  text:"Hi! My name is Clara, and I am 24 years old. I live in a small, cozy apartment in Curitiba with my younger sister, Sofia. I am a design student, and Sofia works as a nurse at a local hospital. Every weekday, I wake up at 6:45, take a shower, and have coffee with bread and cheese. I don't drink soda, and Sofia doesn't eat meat — she loves fresh salads and fruit! In the morning, I go to university by bus, and in the afternoon I study English for forty minutes at my white desk near the window. Right now, it is Saturday morning and it is raining softly outside. Sofia is sleeping late because she is very tired, and I am sitting on the sofa, listening to indie music and planning my weekend. Tonight, we are going to cook pasta and watch two episodes of Friends together. Tomorrow is Sunday, so we are going to visit our parents' house for lunch!",
+  qs:[
+   ["What is Sofia's profession?","She is a nurse at a local hospital.",["She is a design student.","She is an English teacher."]],
+   ["What does Clara do every weekday afternoon?","She studies English for forty minutes at her desk.",["She sleeps late on the sofa.","She visits her parents' house."]],
+   ["Why is Sofia sleeping late right now?","Because it is Saturday morning and she is very tired.",["Because she doesn't have a job.","Because she is sick with a fever."]],
+   ["What are Clara and Sofia going to do tonight?","Cook pasta and watch two episodes of Friends.",["Go to a rock concert.","Take a bus to university."]],
+   ["Whose house are they going to visit on Sunday?","Their parents' house.",["Their aunt's house.","Their neighbor's house."]]
+  ]
+ },
+ listen:[
+  "Hello! My name is Ana and I am from Brazil.",
+  "She studies English every evening at home.",
+  "There are two supermarkets next to my house.",
+  "What are you doing right now?",
+  "We are going to travel on March twenty-first."
+ ],
+ write:{
+  prompt:"Escreva um texto apresentando você e sua vida hoje (mínimo 50 palavras): nome, cidade/país, rotina (Simple Present), o que gosta/não gosta, o que está fazendo agora (Present Continuous) e um plano para o próximo fim de semana (going to).",
+  min:50,
+  keys:["I am","every","don't","going to"],
+  model:"Hi! My name is Iris and I am from Brazil. I live in a cozy home with my family. Every day, I wake up early, drink hot coffee, and study English for thirty minutes. I love indie music and series like Friends, but I don't like waking up when it is cold! Right now, I am taking my A1 English test on my computer. Next weekend, I am going to relax, listen to my favorite songs, and practice more English!"
+ }
+};
+
+const A1_CANDO=[
+ ["c1","Consigo soletrar meu nome e e-mail em inglês e reconhecer os sons básicos (como TH, R, H mudo e Magic E)."],
+ ["c2","Consigo me apresentar (nome, idade com to be, cidade, país, profissão) e fazer perguntas pessoais básicas."],
+ ["c3","Entendo e falo números (0–1.000, diferenciando 13/30, 14/40...), datas com ordinais e horas."],
+ ["c4","Consigo descrever minha rotina diária e a de outras pessoas no Simple Present (usando -s, do/does, don't/doesn't)."],
+ ["c5","Sei pedir comidas e bebidas educadamente (I'd like / Can I have...) e falar do que gosto ou não gosto."],
+ ["c6","Uso corretamente a/an/the (e sei quando NÃO colocar artigo), plurais irregulares e demonstrativos (this/that/these/those)."],
+ ["c7","Descrevo minha casa, quarto e bairro usando there is / there are e preposições de lugar (in, on, under, next to, between)."],
+ ["c8","Sei diferenciar o que faço sempre (Simple Present) do que estou fazendo agora (Present Continuous) e usar can / can't."],
+ ["c9","Faço perguntas abertas com Wh-questions (What, Where, When, Who, Why, How much/many) e uso o imperativo."],
+ ["c10","Sei expressar planos já decididos (be going to) e ofertas/decisões espontâneas na hora (will)."],
+ ["c11","Uso posse com 's (my sister's, my parents') e coloco adjetivos antes do substantivo sem pluralizá-los."],
+ ["c12","Consigo ler textos simples de 150 palavras, entender áudios claros devagar e escrever um parágrafo de 50+ palavras sobre mim."]
+];
+
+const FLUENCY_RESOURCES=[
+ {lv:"A1–A2",icon:"🇬🇧",name:"British Council · LearnEnglish (Gramática A1–A2)",url:"https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar",what:"Explicações oficiais de gramática do padrão CEFR com exercícios extras gratuitos.",how:"Use para reforçar qualquer assunto que você achar difícil aqui (ex.: a/an/the, Present Simple vs. Continuous)."},
+ {lv:"A1",icon:"🎧",name:"British Council · A1 Listening",url:"https://learnenglish.britishcouncil.org/skills/listening/a1-listening",what:"Áudios reais de conversas do dia a dia (café, trabalho, apresentações) com transcrição completa.",how:"Ouça 1x sem ler, 1x acompanhando a transcrição e faça as tarefas na página. Meta: 2 áudios por semana!"},
+ {lv:"A1",icon:"📖",name:"British Council · A1 Reading",url:"https://learnenglish.britishcouncil.org/skills/reading/a1-reading",what:"Textos curtos reais (e-mails, avisos, perfis, cardápios) calibrados exatamente para o nível A1.",how:"Leia sem tradutor tentando pescar o sentido geral, depois anote 3 palavras novas nos seus Flashcards."},
+ {lv:"A1–B2",icon:"🎙️",name:"ELLLO · Áudios Reais para Iniciantes (A1)",url:"https://elllo.org/english/levels/A1-Beginner.htm",what:"Centenas de áudios curtinhos (1–2 min) com falantes de vários sotaques, transcrição e quiz gratuito.",how:"Ouro puro para destravar o ouvido! Escolha 1 áudio por dia, ouça 3 vezes e faça shadowing de 3 frases."},
+ {lv:"A1–B1",icon:"📰",name:"News in Levels",url:"https://www.newsinlevels.com/",what:"Notícias curtas diárias escritas e narradas em 3 níveis (Level 1 = A1/A2, Level 2 = B1, Level 3 = B2).",how:"Comece pelo Level 1: leia e ouça 1 notícia de 1 minuto por dia! Você aprende vocabulário real sem se frustrar."},
+ {lv:"A1–C2",icon:"📺",name:"BBC Learning English",url:"https://www.bbc.co.uk/learningenglish",what:"Cursos estruturados 100% gratuitos, guia de pronúncia em vídeo e séries famosas como '6 Minute English'.",how:"Ótimo para vídeo-aulas curtas de pronúncia no A1/A2 e para '6 Minute English' quando chegar no B1!"},
+ {lv:"A1–C2",icon:"📕",name:"Cambridge Dictionary (Inglês ↔ Português)",url:"https://dictionary.cambridge.org/dictionary/english-portuguese",what:"Melhor dicionário gratuito do mundo: mostra o nível CEFR da palavra (A1, A2, B1...), áudio US e UK e exemplos reais.",how:"Sempre que surgir uma palavra nova em séries ou músicas, confira aqui o som US/UK antes de jogar nos Flashcards."},
+ {lv:"B1+",icon:"🚀",name:"DIO · English4Tech & Acelerações",url:"https://dio.me",what:"Na DIO (plano DIO Global), o English4Tech treina inglês aplicado à tecnologia e as Acelerações trazem prática ao vivo.",how:"Quando você concluir a base A1/A2 aqui e chegar no B1, é um passo excelente para praticar inglês real de carreira!"}
+];
+</script>
+
+<script>
 "use strict";
 /* ============================ UTILITÁRIOS ============================ */
 const $=(s,el=document)=>el.querySelector(s);
@@ -2635,8 +3500,8 @@ const GOALS={
 
 /* ============================== ESTADO ============================== */
 const STORE="fluentpath_v1";
-function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
-function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});return m;}}catch(e){}return d;}
+function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},canDo:{},a1Exam:null,log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
+function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});m.canDo=Object.assign({},s.canDo||{});return m;}}catch(e){}return d;}
 let S=load();
 function save(){if(!CLOUD.applying)S.updatedAt=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}cloudOnSave();}
 let ON_VIEW=null;
@@ -2958,7 +3823,7 @@ function renderHome(){
   <div class="card stat center fade unit" onclick="go('cards')"><div style="font-size:2.4rem">🃏</div><div class="v">${cardsToday}</div><div class="l">flashcards para hoje</div></div>
   <div class="card stat center fade unit" onclick="go('plan')"><div style="font-size:2.4rem">${ps.diff<0?"⚠️":"✅"}</div><div class="v vs">${ps.diff<0?ps.behind+" atividade(s) atrasada(s)":ps.diff>=baseTasks()?"Adiantado(a) 🚀":"Em dia"}</div><div class="l">status do plano</div></div>
  </div>
- <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm primary" onclick="go('exercises')">📝 Exercícios</button><button class="btn sm" onclick="openFreeChecker('home')">✨ Corretor</button><button class="btn sm" onclick="go('theory')">📚 Teoria</button><button class="btn sm" onclick="go('immerse')">🎤 Músicas</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
+ <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm primary" onclick="go('exercises')">📝 Exercícios</button><button class="btn sm" onclick="openRoadmap()">🗺️ Roteiro Real</button><button class="btn sm" onclick="openA1Vocab()">📖 Palavras A1</button><button class="btn sm" onclick="openA1Exam()">🎓 Prova A1</button><button class="btn sm" onclick="go('immerse')">🎤 Músicas</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
  <div class="grid g2 mt">
   <div class="card fade"><div class="row between"><h3>📋 Plano de hoje</h3><span class="chip">${tp.done.length}/${tp.study?tp.done.length+tp.items.length:0} atividades</span></div>${todayHtml}</div>
   <div class="card fade"><h3>🧭 Continue sua trilha</h3>${nxt?`<div class="row mt1" style="flex-wrap:nowrap"><div style="font-size:2.6rem">${nxt.u.icon}</div><div style="flex:1;min-width:0">${lvChip(nxt.u.level)} <b>${esc(nxt.u.title)}</b><div class="small muted">${esc(nxt.u.pt)}</div><div class="bar mt1"><div style="width:${unitProgress(nxt.u)*100}%"></div></div></div></div><div class="row mt"><button class="btn primary" onclick="startActivity('${nxt.u.id}','${nxt.k}',()=>go('home'))">▶ ${SKILLS[nxt.k].e} ${SKILLS[nxt.k].n}</button><button class="btn" onclick="openUnit('${nxt.u.id}')">Ver unidade</button></div>`:`<div class="empty"><div class="e">🏆</div>Você concluiu toda a trilha! Continue revisando com flashcards e treinos livres.</div>`}
@@ -2969,9 +3834,13 @@ function weekMini(){const now=new Date(),mon=addDays(now,-((now.getDay()+6)%7)),
 
 /* =============================== TRILHA ============================== */
 function renderTrail(){
+ const a1VocabTotal=A1_CORE_VOCAB.reduce((a,c)=>a+c.words.length,0);
+ const ex=S.a1Exam;
+ const a1Extras=`<div class="card mt fade" style="border-left:5px solid #22c55e"><div class="row between"><div><span class="ex-tag g">🌟 Módulo A1 Aprofundado</span><h3 style="margin:6px 0 2px">Construa uma base de verdade do zero!</h3><p class="small muted" style="margin:0">Todas as 9 unidades do A1 têm <b>aulas completas, diálogos reais comentados, 20 palavras + leituras longas</b> — além do banco de ${a1VocabTotal} palavras, Prova Oficial A1 e Roteiro Real de Fluência.</p></div><div class="row"><button class="btn sm" onclick="openA1Vocab()">📖 ${a1VocabTotal} Palavras A1</button><button class="btn sm" onclick="openRoadmap()">🗺️ Roteiro Real</button><button class="btn sm primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:ex?`🎓 Refazer Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div></div></div>`;
  main(`<div class="page-title"><div><h1>🧗 Trilha</h1><p class="muted">Do A1 ao C2, seguindo o CEFR (Quadro Europeu Comum de Referência), o padrão internacional de níveis. Cada unidade tem 7 atividades.</p></div></div>
  ${LEVELS.map(l=>{const un=levelUnlocked(l.id),pr=levelProgress(l.id);return `<div class="levelhead"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1;min-width:200px"><h2 style="margin:0">${l.name} ${un?"":"🔒"}</h2><div class="muted small">${esc(l.desc)}</div></div><div style="min-width:150px"><div class="small muted right">${Math.round(pr*100)}%</div><div class="bar"><div style="width:${pr*100}%;background:${l.color}"></div></div></div></div>
- <div class="grid g3">${l.units.map(u=>{const dn=unitDone(u);return `<div class="card unit fade ${un?"":"locked"} ${dn===7?"done":""}" onclick="openUnit('${u.id}')"><div class="row between"><span class="emoji">${u.icon}</span>${dn===7?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Completa</span>':`<span class="chip">${dn}/7</span>`}</div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)}</h3><div class="small muted">${esc(u.pt)}</div><div class="dots">${skillsOrder().map(k=>`<span class="${S.done[u.id+":"+k]?"on":""}" title="${SKILLS[k].n}"></span>`).join("")}</div></div>`;}).join("")}</div>
+ <div class="grid g3">${l.units.map(u=>{const dn=unitDone(u);return `<div class="card unit fade ${un?"":"locked"} ${dn===7?"done":""}" onclick="openUnit('${u.id}')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">Profunda</span>':""}${dn===7?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Completa</span>':`<span class="chip">${dn}/7</span>`}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)}</h3><div class="small muted">${esc(u.pt)}</div><div class="dots">${skillsOrder().map(k=>`<span class="${S.done[u.id+":"+k]?"on":""}" title="${SKILLS[k].n}"></span>`).join("")}</div></div>`;}).join("")}</div>
+ ${l.id==="A1"?a1Extras:""}
  ${un?"":`<p class="small muted mt1">🔒 Libera quando você completar 70% do nível ${LV[LV.indexOf(l.id)-1]}.</p>`}`;}).join("")}`);
 }
 function openUnit(id){
@@ -3009,14 +3878,26 @@ function videoBox(uid){
  const watched=!!S.videos[uid];
  return `<div class="video-box ${meta[1]}"><div class="row between"><b>🎬 ${meta[0]}</b><div class="row"><a class="btn sm" href="${yt}" target="_blank" rel="noopener">▶️ Buscar aula no YouTube</a><button class="btn sm ${watched?"primary":""}" data-vbtn="${uid}" onclick="toggleVideo('${uid}')">${watched?"✅ Já vi videoaula":"⬜ Marcar que assisti"}</button></div></div><div class="small mt1">${esc(v.why)}</div><div class="tiny muted mt1">🔎 Sugestão de busca: <i>“${esc(v.q)}”</i></div></div>`;
 }
+function toggleDlgPt(btn){const box=btn.closest(".dlg-box");if(!box)return;box.classList.toggle("hide-pt");btn.textContent=box.classList.contains("hide-pt")?"🇧🇷 Mostrar traduções":"🙈 Esconder traduções";}
+function toggleDrill(btn){const box=btn.closest(".drill-box");if(!box)return;box.classList.toggle("open");btn.textContent=box.classList.contains("open")?"🙈 Esconder":"👁️ Conferir resposta";}
 function theoryBody(u){
- const th=THEORY[u.id],g=u.grammar;
+ const th=THEORY[u.id],g=u.grammar,deep=A1_DEEP[u.id];
  const allEx=[...g.ex,...(th?.extra||[])];
- return `<div class="theory-sec"><h3>📘 ${esc(g.title)}</h3>${th?`<p class="muted" style="margin:4px 0 12px">${esc(th.summary)}</p>`:""}${videoBox(u.id)}<div class="gram">${g.html}</div></div>
+ const deepSections=deep?.sections?.length?`<div class="theory-sec"><h4>📖 Aula Completa Passo a Passo <span class="ex-tag g">Base A1 Profunda</span></h4>${deep.sections.map(s=>`<div class="deep-sec"><h5>${esc(s[0])}</h5><div class="gram">${s[1]}</div></div>`).join("")}</div>`:"";
+ let dlgHtml="";
+ if(deep?.dialogue){
+  const dg=deep.dialogue,fullAudio=dg.lines.map(l=>l[1]).join(" ");
+  dlgHtml=`<div class="theory-sec"><h4>💬 Diálogo Real Comentado — ${esc(dg.title)}</h4><p class="small muted" style="margin:2px 0 8px">${esc(dg.context)}</p><div class="dlg-box"><div class="row between"><div class="row"><button class="btn sm primary" data-say="${esc(fullAudio)}">🔊 Ouvir diálogo inteiro</button><button class="btn sm" data-say="${esc(fullAudio)}" data-rate="0.72">🐢 Devagar</button></div><button class="btn sm ghost" onclick="toggleDlgPt(this)">🙈 Esconder traduções</button></div>${dg.lines.map(l=>`<div class="dlg-line"><div class="row between" style="flex-wrap:nowrap"><div><span class="dlg-spk">${esc(l[0])}</span><b>${esc(l[1])}</b></div>${sayBtn(l[1])}</div><div class="dlg-pt small muted mt1">🇧🇷 ${esc(l[2])}</div><div class="tiny mt1" style="color:var(--pine)">💡 ${esc(l[3])}</div></div>`).join("")}</div></div>`;
+ }
+ const drillsHtml=deep?.drills?.length?`<div class="theory-sec"><h4>🔄 Treino Mental Guiado (pense antes de revelar!)</h4><p class="small muted" style="margin:2px 0 8px">Tente montar a resposta em voz alta primeiro, depois clique em <b>Conferir resposta</b>.</p>${deep.drills.map((dr,idx)=>`<div class="drill-box"><div class="row between"><div><b>${idx+1}.</b> ${esc(dr[0])}</div><button class="btn sm" onclick="toggleDrill(this)">👁️ Conferir resposta</button></div><div class="drill-ans"><div class="row between" style="flex-wrap:nowrap"><span style="color:var(--ok);font-weight:700">✅ ${esc(dr[1])}</span>${sayBtn(dr[1])}</div><div class="small muted mt1">💡 ${esc(dr[2])}</div></div></div>`).join("")}</div>`:"";
+ return `<div class="theory-sec"><h3>📘 ${esc(g.title)} ${deep?'<span class="ex-tag g" style="vertical-align:middle">🌟 Aula Completa</span>':""}</h3>${th?`<p class="muted" style="margin:4px 0 12px">${esc(th.summary)}</p>`:""}${videoBox(u.id)}${deep?"":`<div class="gram">${g.html}</div>`}</div>
+ ${deepSections}
  ${th?.table?`<div class="theory-sec"><h4>📊 Tabela de estrutura</h4><div style="overflow-x:auto"><table class="t-table"><thead><tr>${th.table.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${th.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
  ${th?.points?.length?`<div class="theory-sec"><h4>🧠 Regras essenciais passo a passo</h4><ul class="gram">${th.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>`:""}
  ${th?.mistakes?.length?`<div class="theory-sec"><h4>⚠️ Erros comuns de brasileiros (evite!)</h4>${th.mistakes.map(m=>`<div class="mistake"><div>❌ <span class="bad-t">${esc(m[0])}</span> &nbsp;→&nbsp; ✅ <span class="ok-t">${esc(m[1])}</span> ${sayBtn(m[1])}</div><div class="small muted">${esc(m[2])}</div></div>`).join("")}</div>`:""}
  ${th?.pron?`<div class="theory-sec"><h4>🗣️ Pronúncia e fala natural</h4><div class="pron-box"><div>💡 ${esc(th.pron.tip)}</div><div class="mt1">${th.pron.items.map(it=>`<div class="row between small mt1" style="flex-wrap:nowrap"><span><b>${esc(it[0])}</b> — <span class="muted">${esc(it[1])}</span></span>${sayBtn(it[0])}</div>`).join("")}</div></div></div>`:""}
+ ${dlgHtml}
+ ${drillsHtml}
  <div class="theory-sec"><h4>💬 Exemplos com áudio (clique em 🔊 e repita em voz alta)</h4>${allEx.map(e=>`<div class="example row between" style="flex-wrap:nowrap"><div><b>${esc(e[0])}</b><div class="muted small">${esc(e[1])}</div></div>${sayBtn(e[0])}</div>`).join("")}</div>
  <div class="tiny muted mt">📖 Conteúdo alinhado às referências do CEFR (British Council LearnEnglish e Cambridge Grammar).</div>`;
 }
@@ -3030,7 +3911,20 @@ function openTheory(uid,from="theory"){
  <div class="card fade">${theoryBody(u)}<div class="row mt2">${unlocked?`<button class="btn primary" onclick="startActivity('${uid}','grammar',()=>openUnit('${uid}'))">📐 Praticar gramática agora →</button><button class="btn" onclick="openUnit('${uid}')">Ver todas as atividades</button>`:`<span class="chip">🔒 Complete 70% do nível ${LV[LV.indexOf(u.level)-1]} para liberar os exercícios</span>`}</div></div>`);
  window.scrollTo(0,0);
 }
-let THEORY_FILTER="ALL",THEORY_TAB="lessons";
+let THEORY_FILTER="ALL",THEORY_TAB="lessons",A1V_CAT="ALL";
+function openA1Vocab(){THEORY_TAB="vocab_a1";A1V_CAT="ALL";go("theory");}
+function addA1CatCards(catId){
+ const cat=A1_CORE_VOCAB.find(c=>c.id===catId);if(!cat)return;
+ addPackCards(cat.words,"A1 · "+cat.title);
+}
+function trainA1Cat(catId){
+ const cat=A1_CORE_VOCAB.find(c=>c.id===catId);if(!cat)return;
+ stopAll();closeModal();
+ const qs=vocabQs(cat.words,Math.min(10,cat.words.length),cat.words);
+ const ctx=exCtx("vocab","vocab",`${cat.icon} Treino: ${cat.title}`,"📖 Banco de Vocabulário A1",()=>trainA1Cat(catId),null,qs.length);
+ ctx.back=()=>{THEORY_TAB="vocab_a1";A1V_CAT=catId;go("theory");};
+ runQuiz(ctx,qs);window.scrollTo(0,0);
+}
 function addIrregCards(n=10){
  const list=IRREGULAR_VERBS.filter(v=>!S.cards["imm_"+v[0]]).slice(0,n).map(v=>[`${v[0]} → ${v[1]} → ${v[2]}`,v[3],`Base: ${v[0]} · Past: ${v[1]} · Participle: ${v[2]}`]);
  if(!list.length)return toast("Todos os 68 verbos irregulares já estão nos seus Flashcards! 🏆","ok");
@@ -3039,17 +3933,24 @@ function addIrregCards(n=10){
 function addFalseFriendCards(){
  addPackCards(FALSE_FRIENDS.map(f=>[f[0],`${f[1]} (NÃO ${f[2]})`,f[3]]),"Falsos Cognatos");
 }
-function renderTheory(lv,tab){
+function renderTheory(lv,tab,cat){
  if(lv)THEORY_FILTER=lv;
  if(tab)THEORY_TAB=tab;
+ if(cat)A1V_CAT=cat;
+ const a1VocabTotal=A1_CORE_VOCAB.reduce((a,c)=>a+c.words.length,0);
  const tabs=`<div class="t-tabs">
   <button class="btn ${THEORY_TAB==="lessons"?"primary":""}" onclick="renderTheory(null,'lessons')">📘 ${ALL_UNITS.length} Aulas (A1–C2)</button>
+  <button class="btn ${THEORY_TAB==="vocab_a1"?"primary":""}" onclick="renderTheory(null,'vocab_a1')">📖 ${a1VocabTotal} Palavras A1</button>
   <button class="btn ${THEORY_TAB==="sounds"?"primary":""}" onclick="renderTheory(null,'sounds')">🔤 Guia dos Sons</button>
   <button class="btn ${THEORY_TAB==="irreg"?"primary":""}" onclick="renderTheory(null,'irreg')">⚡ ${IRREGULAR_VERBS.length} Verbos Irregulares</button>
   <button class="btn ${THEORY_TAB==="ff"?"primary":""}" onclick="renderTheory(null,'ff')">🚨 ${FALSE_FRIENDS.length} Falsos Cognatos</button>
  </div>`;
  let body="";
- if(THEORY_TAB==="sounds"){
+ if(THEORY_TAB==="vocab_a1"){
+  body=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Banco Essencial de Vocabulário A1 (${a1VocabTotal} palavras em ${A1_CORE_VOCAB.length} temas)</h3><p class="small muted" style="margin:4px 0 0">O núcleo real do A1 para construir base sólida do zero! Ouça em 🔊, mande categorias inteiras pros Flashcards ou treine com quiz.</p></div><input id="a1vq" placeholder="🔎 Buscar palavra (EN ou PT)..." style="max-width:250px"></div>
+  <div class="t-tabs mt">${["ALL",...A1_CORE_VOCAB.map(c=>c.id)].map(id=>{const c=A1_CORE_VOCAB.find(x=>x.id===id);return `<button class="btn sm ${A1V_CAT===id?"primary":""}" onclick="renderTheory(null,'vocab_a1','${id}')">${id==="ALL"?`✨ Todos (${a1VocabTotal})`:`${c.icon} ${c.title.split(" ")[0]} (${c.words.length})`}</button>`;}).join("")}</div>
+  <div id="a1vlist"></div></div>`;
+ } else if(THEORY_TAB==="sounds"){
   body=`<div class="card fade"><h3>🔤 Guia Prático dos Sons do Inglês (Fonética)</h3><p class="small muted">Clique em qualquer palavra para ouvir a pronúncia e repita em voz alta observando a posição da língua!</p>
   <div class="grid g2 mt">${PHONETICS_GUIDE.map(g=>`<div class="vcard"><div class="row between"><b>${esc(g.name)}</b><span class="chip" style="background:var(--primary-soft);color:var(--primary)">${esc(g.sym)}</span></div><p class="small muted mt1" style="margin-bottom:10px">${esc(g.how)}</p><div class="row">${g.ex.map(w=>{const clean=w.replace(/\s*\([^)]*\)/g,"").replace(" / ",", ");return `<button class="say" data-say="${esc(clean)}">🔊 ${esc(w)}</button>`;}).join("")}</div></div>`).join("")}</div></div>`;
  } else if(THEORY_TAB==="irreg"){
@@ -3060,10 +3961,25 @@ function renderTheory(lv,tab){
  } else {
   const list=THEORY_FILTER==="ALL"?LEVELS:LEVELS.filter(l=>l.id===THEORY_FILTER);
   body=`<div class="t-tabs">${["ALL",...LV].map(k=>`<button class="btn sm ${THEORY_FILTER===k?"primary":""}" onclick="renderTheory('${k}','lessons')">${k==="ALL"?"✨ Todos os níveis":k+" · "+LEVEL[k].name}</button>`).join("")}</div>
-  ${list.map(l=>`<div class="levelhead" style="margin-top:20px"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div><h2 style="margin:0">${l.name} (${l.units.length} assuntos)</h2><div class="muted small">${esc(l.desc)}</div></div></div>
-  <div class="grid g2">${l.units.map(u=>{const v=VIDEO_GUIDE[u.id];const vb=v?.p==="high"?'<span class="chip" style="background:var(--primary-soft);color:var(--primary)">🔴 Videoaula</span>':v?.p==="med"?'<span class="chip" style="background:var(--warn-soft);color:var(--warn)">🟡 Vídeo opcional</span>':'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">🟢 Direto aqui</span>';return `<div class="card unit fade" onclick="openTheory('${u.id}','theory')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${vb}${lvChip(u.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)} · ${esc(u.grammar.title)}</h3><p class="small muted" style="margin:6px 0 10px">${esc(THEORY[u.id]?.summary||u.pt)}</p><div class="row small"><span class="chip">📊 Tabela</span><span class="chip">⚠️ Erros comuns</span><span class="chip">🗣️ Pronúncia</span>${S.videos[u.id]?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✅ Vídeo visto</span>':""}</div></div>`;}).join("")}</div>`).join("")}`;
+  ${list.map(l=>`<div class="levelhead" style="margin-top:20px"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1"><h2 style="margin:0">${l.name} (${l.units.length} assuntos)</h2><div class="muted small">${esc(l.desc)}</div></div>${l.id==="A1"?`<div class="row"><button class="btn sm" onclick="renderTheory(null,'vocab_a1')">📖 ${a1VocabTotal} Palavras A1</button><button class="btn sm primary" onclick="openA1Exam()">🎓 Prova Oficial A1</button></div>`:""}</div>
+  <div class="grid g2">${l.units.map(u=>{const v=VIDEO_GUIDE[u.id];const vb=v?.p==="high"?'<span class="chip" style="background:var(--primary-soft);color:var(--primary)">🔴 Videoaula</span>':v?.p==="med"?'<span class="chip" style="background:var(--warn-soft);color:var(--warn)">🟡 Vídeo opcional</span>':'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">🟢 Direto aqui</span>';return `<div class="card unit fade" onclick="openTheory('${u.id}','theory')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">🌟 Profunda</span>':""}${vb}${lvChip(u.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)} · ${esc(u.grammar.title)}</h3><p class="small muted" style="margin:6px 0 10px">${esc(THEORY[u.id]?.summary||u.pt)}</p><div class="row small">${A1_DEEP[u.id]?'<span class="chip">💬 Diálogo</span><span class="chip">🔄 Drills</span>':""}<span class="chip">📊 Tabela</span><span class="chip">⚠️ Erros comuns</span>${S.videos[u.id]?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✅ Vídeo visto</span>':""}</div></div>`;}).join("")}</div>`).join("")}`;
  }
- main(`<div class="page-title"><div><h1>📚 Teoria & Guias · Projeto Fluência 2027</h1><p class="muted">Aulas completas dos ${ALL_UNITS.length} assuntos (A1 ao C2), recomendações de videoaulas, fonética, verbos irregulares e falsos cognatos.</p></div></div>${tabs}${body}`);
+ main(`<div class="page-title"><div><h1>📚 Teoria & Guias · Projeto Fluência 2027</h1><p class="muted">Aulas completas dos ${ALL_UNITS.length} assuntos (com módulo A1 aprofundado!), ${a1VocabTotal} palavras essenciais A1, fonética, verbos irregulares e falsos cognatos.</p></div></div>${tabs}${body}`);
+ if(THEORY_TAB==="vocab_a1"){
+  const drawA1v=()=>{
+   const q=($("#a1vq").value||"").trim().toLowerCase();
+   const cats=A1V_CAT==="ALL"?A1_CORE_VOCAB:A1_CORE_VOCAB.filter(c=>c.id===A1V_CAT);
+   let html="";
+   cats.forEach(c=>{
+    const ws=c.words.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)||w[2].toLowerCase().includes(q));
+    if(!ws.length)return;
+    html+=`<div class="mt2"><div class="row between"><div><h4 style="margin:0">${c.icon} ${esc(c.title)} <span class="muted small">(${ws.length})</span></h4><div class="tiny muted">${esc(c.desc)}</div></div><div class="row"><button class="btn sm" onclick="trainA1Cat('${c.id}')">🏋️ Treinar quiz</button><button class="btn sm primary" onclick="addA1CatCards('${c.id}')">🃏 + Flashcards</button></div></div>
+    <div class="grid g2 mt1">${ws.map(w=>`<div class="vcard"><div class="row between" style="flex-wrap:nowrap"><div><b>${esc(w[0])}</b> <span class="muted small">· ${esc(w[1])}</span></div>${sayBtn(w[0].split(" / ")[0])}</div><div class="tiny muted mt1">“${esc(w[2])}” ${sayBtn(w[2],"🔊 frase")}</div></div>`).join("")}</div></div>`;
+   });
+   $("#a1vlist").innerHTML=html||`<div class="empty"><div class="e">🔎</div>Nenhuma palavra encontrada para “${esc(q)}”.</div>`;
+  };
+  $("#a1vq").oninput=drawA1v;drawA1v();
+ }
  if(THEORY_TAB==="irreg"){
   const drawIr=()=>{const f=($("#irq").value||"").toLowerCase();const rows=IRREGULAR_VERBS.filter(v=>!f||v.some(x=>x.toLowerCase().includes(f)));
    $("#irlist").innerHTML=`<table class="t-table"><thead><tr><th>Base</th><th>Passado (Simple Past)</th><th>Particípio</th><th>Tradução</th><th>Ouvir</th></tr></thead><tbody>${rows.map(v=>{const sp=`${v[0]}, ${v[1].replace(" / ",", ")}, ${v[2].replace(" / ",", ")}`.replace(/\s*\([^)]*\)/g,"");return `<tr><td><b>${esc(v[0])}</b></td><td><b>${esc(v[1])}</b></td><td><b>${esc(v[2])}</b></td><td class="muted">${esc(v[3])}</td><td>${sayBtn(sp,"🔊 3 formas")}</td></tr>`;}).join("")}</tbody></table>`;};
@@ -4405,8 +5321,55 @@ function mixedVocab(){stopAll();const pool=Object.values(S.cards).map(c=>[c.en,c
 function mixedGrammar(){stopAll();let src=ALL_UNITS.filter(u=>levelUnlocked(u.level)&&S.done[u.id+":grammar"]);if(!src.length)src=LEVEL[currentLevel()].units.slice(0,1);const items=sample(src.flatMap(u=>u.quiz),10);runQuiz(freeCtx("grammar",mixedGrammar),items.map(q=>mkQ(esc(q[0]).replace("___","<span class='blank'>___</span>"),q[1],q[2],{explain:q[3]})));}
 
 /* =============================== PLANO =============================== */
-function renderPlan(){
+let PLAN_TAB="week";
+function openRoadmap(){PLAN_TAB="roadmap";go("plan");}
+function toggleCanDo(id){
+ S.canDo=S.canDo||{};S.canDo[id]=!S.canDo[id];save();
+ const done=A1_CANDO.filter(c=>S.canDo[c[0]]).length;
+ if(S.canDo[id]&&done===A1_CANDO.length)celebrate("🏆 Você marcou todas as 12 competências A1! Que tal fazer a Prova Oficial A1?");
+ renderPlan("roadmap");
+}
+function renderPlan(tab){
+ if(tab)PLAN_TAB=tab;
  const p=S.profile,st=planStatus(),wk=weekPlan(),cl=currentLevel(),total=LEVEL[cl].units.length*7,rem=total-LEVEL[cl].units.reduce((a,u)=>a+unitDone(u),0),est=estimateDate(rem),extra=Math.min(2,Math.ceil(st.behind/5)||0);
+ const tabs=`<div class="t-tabs">
+  <button class="btn ${PLAN_TAB==="week"?"primary":""}" onclick="renderPlan('week')">🗓️ Meu Plano Semanal</button>
+  <button class="btn ${PLAN_TAB==="roadmap"?"primary":""}" onclick="renderPlan('roadmap')">🗺️ Roteiro Real de Fluência (0 → B2/C1)</button>
+ </div>`;
+ if(PLAN_TAB==="roadmap"){
+  const hrsWeek=Math.max(0.5,(p.minutes*Math.max(1,p.days.length))/60);
+  const hrsMonth=hrsWeek*4.33;
+  const mA1=Math.ceil(100/hrsMonth),mA2=Math.ceil(200/hrsMonth),mB1=Math.ceil(400/hrsMonth),mB2=Math.ceil(650/hrsMonth);
+  const cdDone=A1_CANDO.filter(c=>S.canDo?.[c[0]]).length,ex=S.a1Exam;
+  main(`<div class="page-title"><div><h1>🗺️ Roteiro Real de Fluência</h1><p class="muted">Sem promessas mágicas: o caminho real de ~600–800 horas combinando base profunda aqui no app + materiais gratuitos de referência + prática ativa.</p></div><button class="btn primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div>${tabs}
+  <div class="card hero fade"><div class="row between"><div style="flex:1;min-width:240px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">⏱️ Conta Honesta do CEFR</span><h2 style="margin:6px 0 4px">No seu ritmo atual: ${hrsWeek.toFixed(1)}h por semana</h2><p style="opacity:.92;margin:0">Com <b>${p.minutes} min/dia</b> em <b>${p.days.length} dia(s)/semana</b> (~${Math.round(hrsMonth)}h/mês), sua estimativa real saindo do zero (somando estudo + imersão ativa) é:</p></div><div class="row" style="gap:8px">
+   <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>A1 (100h)</b><div class="small">~${mA1} mês(es)</div></div>
+   <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>A2 (200h)</b><div class="small">~${mA2} meses</div></div>
+   <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>B1 (400h)</b><div class="small">~${mB1} meses</div></div>
+   <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>B2 (650h)</b><div class="small">~${mB2} meses</div></div>
+  </div></div><div class="tiny mt1" style="opacity:.88">💡 Dica de ouro: se você acrescentar 20–30 min extras de áudio/música/série no dia (no ônibus, caminhando, arrumando casa), você corta esse tempo quase pela metade!</div></div>
+
+  <h2 class="mt2">🧱 Os 4 Pilares de quem realmente fica fluente</h2>
+  <div class="grid g4">
+   <div class="card fade"><div style="font-size:2rem">📘</div><h3 class="mt1" style="margin-bottom:4px">1. Base (35%)</h3><p class="small muted" style="margin:0">Aulas profundas + diálogos comentados aqui no app e reforço na gramática do British Council / BBC.</p></div>
+   <div class="card fade"><div style="font-size:2rem">🎧</div><h3 class="mt1" style="margin-bottom:4px">2. Input Real (35%)</h3><p class="small muted" style="margin:0">Ouvir e ler inglês de verdade no seu nível todos os dias: ELLLO, News in Levels, músicas e 1 cena de Friends.</p></div>
+   <div class="card fade"><div style="font-size:2rem">🃏</div><h3 class="mt1" style="margin-bottom:4px">3. Revisão (15%)</h3><p class="small muted" style="margin:0">5 a 10 min diários nos Flashcards (SM-2) + 530+ Palavras A1 para o vocabulário não evaporar.</p></div>
+   <div class="card fade"><div style="font-size:2rem">🗣️</div><h3 class="mt1" style="margin-bottom:4px">4. Output (15%)</h3><p class="small muted" style="margin:0">Falar em voz alta (Conversação + Pronúncia aqui no app), escrever com o Corretor Real e praticar inglês vivo.</p></div>
+  </div>
+
+  <div class="card mt fade"><h3>⏱️ Modelo pronto de rotina diária (escolha a sua)</h3><div class="grid g2 mt1">
+   <div class="vcard"><span class="ex-tag g">Dia corrido · 30 min</span><ul class="small mt1"><li><b>5 min:</b> Revisar Flashcards de hoje (aba 🃏 Cards).</li><li><b>15 min:</b> 1 aula profunda + exercícios aqui no app (ou 1 rodada em 📝 Exercícios).</li><li><b>10 min:</b> 1 áudio curto no <b>ELLLO A1</b> ou 1 música no <b>Estúdio</b> (lendo + repetindo em voz alta).</li></ul></div>
+   <div class="vcard"><span class="ex-tag">Ritmo acelerado · 60 min</span><ul class="small mt1"><li><b>10 min:</b> Flashcards + 10 novas palavras do Banco A1.</li><li><b>20 min:</b> 1 aula profunda + Caça-Erros / Traduza / Escrita com corretor.</li><li><b>20 min:</b> 1 áudio do <b>British Council A1</b> + 1 notícia Level 1 no <b>News in Levels</b>.</li><li><b>10 min:</b> <b>Conversação Falada</b> no microfone ou shadowing de 1 cena de <i>Friends</i>!</li></ul></div>
+  </div></div>
+
+  <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">✅ Checklist CEFR: "Eu já domino a base A1?" (${cdDone}/${A1_CANDO.length})</h3><p class="small muted" style="margin:4px 0 0">Marque cada habilidade apenas quando conseguir fazer com naturalidade. Quando chegar em 10/12, faça a <b>Prova Oficial A1</b>!</p></div><button class="btn sm primary" onclick="openA1Exam()">🎓 Fazer Prova A1</button></div>
+   <div class="bar mt1"><div style="width:${Math.round(cdDone/A1_CANDO.length*100)}%;background:#22c55e"></div></div>
+   <div class="mt1">${A1_CANDO.map(c=>{const on=!!S.canDo?.[c[0]];return `<label class="cando-item ${on?"on":""}" onclick="toggleCanDo('${c[0]}')"><input type="checkbox" ${on?"checked":""} onclick="event.stopPropagation();toggleCanDo('${c[0]}')"><span>${esc(c[1])}</span></label>`;}).join("")}</div></div>
+
+  <h2 class="mt2">🌐 Melhores Materiais Gratuitos do Mundo (para combinar com o app)</h2>
+  <div class="grid g2">${FLUENCY_RESOURCES.map(r=>`<div class="card fade"><div class="row between"><span class="emoji" style="font-size:1.7rem">${r.icon}</span><span class="ex-tag">${esc(r.lv)}</span></div><h3 class="mt1" style="margin-bottom:4px">${esc(r.name)}</h3><p class="small muted" style="margin:0 0 8px">${esc(r.what)}</p><div class="example small" style="margin:0 0 10px">💡 <b>Como usar:</b> ${esc(r.how)}</div><a class="btn sm" href="${r.url}" target="_blank" rel="noopener">🔗 Acessar site oficial ↗</a></div>`).join("")}</div>`);
+  return;
+ }
  let status;
  if(st.diff<0)status=`<div class="fb warn" style="margin:0"><h3 style="margin:0 0 4px">⚠️ Você está ${st.behind} atividade(s) atrás do plano</h3>Sem culpa! A vida acontece. ${p.recovery?`<b>Modo recuperação ativo:</b> +${extra} atividade(s) por dia até você ficar em dia.`:`Que tal ativar o <b>modo recuperação</b>? Ele acrescenta +${extra} atividade(s) por dia até você colocar tudo em dia.`}<div class="mt1"><button class="btn sm ${p.recovery?"":"primary"}" onclick="toggleRecovery()">${p.recovery?"Desativar modo recuperação":"⚡ Ativar modo recuperação"}</button> <button class="btn sm" onclick="restartPlan()">↻ Recomeçar a contagem a partir de hoje</button></div></div>`;
  else if(st.diff>=baseTasks())status=`<div class="fb ok" style="margin:0"><h3 style="margin:0 0 4px">🚀 Você está adiantado(a) em ${st.diff} atividade(s)!</h3>Que orgulho! Continue nesse ritmo, mas lembre: constância vale mais que intensidade.</div>`;
@@ -4414,7 +5377,7 @@ function renderPlan(){
  const dayCard=(day,i)=>{const lbl=i===0?"Hoje":i===1?"Amanhã":`${WD[day.d.getDay()]} ${fmtDate(day.k)}`;
   if(!day.study)return `<div class="card day rest"><b>${lbl}</b><div class="muted small mt1">😴 Descanso</div><div class="dtask">🃏 Flashcards (opcional)</div></div>`;
   return `<div class="card day ${i===0?"today":""}"><b>${lbl}</b><div class="dtask">🃏 Flashcards · ~5 min</div>${day.done.map(it=>`<div class="dtask ok">${SKILLS[it.k].e} ${SKILLS[it.k].n} · ${it.u.icon} ${it.u.level}</div>`).join("")}${day.items.map(it=>`<div class="dtask ${i===0?"go":""}" ${i===0?`onclick="startActivity('${it.u.id}','${it.k}',()=>go('plan'))"`:""}>${SKILLS[it.k].e} ${SKILLS[it.k].n}<div class="tiny muted">${it.u.icon} ${it.u.level} · ${esc(it.u.title)}</div></div>`).join("")}${!day.items.length&&!day.done.length?'<div class="tiny muted mt1">Trilha concluída 🏆</div>':""}</div>`;};
- main(`<div class="page-title"><div><h1>🗓️ Meu plano</h1><p class="muted">Personalizado para o seu nível, objetivo e tempo disponível. Começou em ${parseKey(p.planStart).toLocaleDateString("pt-BR")}.</p></div><button class="btn" onclick="go('settings')">⚙️ Ajustar plano</button></div>
+ main(`<div class="page-title"><div><h1>🗓️ Meu plano</h1><p class="muted">Personalizado para o seu nível, objetivo e tempo disponível. Começou em ${parseKey(p.planStart).toLocaleDateString("pt-BR")}.</p></div><button class="btn" onclick="go('settings')">⚙️ Ajustar plano</button></div>${tabs}
  <div class="grid g4">${statCard(GOALS[p.goal].e,GOALS[p.goal].n,"seu objetivo",true)}${statCard("📍",`${cl} · ${LEVEL[cl].name}`,"nível atual",true)}${statCard("⏱️",`${p.minutes} min/dia`,`${p.days.length} dia(s) por semana · ${tasksPerDay()} atividade(s)/dia`,true)}${statCard("🏁",rem<=0?"Concluído!":est?est.toLocaleDateString("pt-BR"):"—",`previsão para concluir o ${cl}`,true)}</div>
  <div class="mt">${status}</div>
  <div class="row small muted mt1">📊 Atividades da trilha concluídas desde o início do plano: <b>${st.done}</b> · esperado até ontem: <b>${st.expected}</b></div>
@@ -4431,6 +5394,104 @@ function renderPlan(){
 }
 function toggleRecovery(){S.profile.recovery=!S.profile.recovery;save();toast(S.profile.recovery?"⚡ Modo recuperação ativado!":"Modo recuperação desativado.","ok");renderPlan();}
 function restartPlan(){if(!confirm("Recomeçar a contagem do plano a partir de hoje? Seu progresso na trilha continua salvo."))return;S.profile.planStart=today();S.profile.recovery=false;save();toast("Plano reiniciado a partir de hoje! 🌱","ok");go("plan");}
+
+/* ====================== PROVA OFICIAL DE FECHAMENTO A1 ====================== */
+function openA1Exam(){
+ stopAll();closeModal();
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="trail"));
+ const res={gOk:0,gTot:A1_EXAM.grammar.length,missed:{},rSc:0,lSc:0,wSc:0,wCorr:null,wTxt:""};
+ const gQs=A1_EXAM.grammar.map(item=>{const opts=shuffle([item.c,...item.w]);return{...item,options:opts,ans:opts.indexOf(item.c)};});
+ const hdr=(step,title)=>`<div class="act-head fade"><button class="btn ghost" onclick="if(confirm('Sair da Prova A1 agora?'))go('trail')">← Sair da prova</button><div style="flex:1"><div class="muted small">🎓 Simulado Oficial CEFR · Nível A1 · Parte ${step} de 4</div><h2 style="margin:4px 0 0">${title}</h2></div></div>`;
+ // Intro
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('trail')">← Voltar</button><div><div class="muted small">🎓 Avaliação Completa de Base A1</div><h2 style="margin:4px 0 0">Prova Oficial de Fechamento do Nível A1</h2></div></div>
+ <div class="card fade" style="max-width:760px"><div class="center">${SNOOPY_MODAL()}<h2 style="margin:6px 0">Pronto(a) para testar sua base A1?</h2><p class="muted">Esta prova avalia se você realmente dominou os 9 módulos do A1 antes de seguir firme para o A2. Sem cola — o diagnóstico final mostra exatamente quais aulas revisar!</p></div>
+ <div class="grid g2 mt">
+  <div class="vcard"><b>1. 📐 Gramática & Estruturas</b><div class="small muted">15 questões cobrindo de a1u0 até a1u8</div></div>
+  <div class="vcard"><b>2. 📖 Leitura Real A1</b><div class="small muted">Texto completo (~180 palavras) + 5 perguntas</div></div>
+  <div class="vcard"><b>3. 🎧 Escuta / Ditado A1</b><div class="small muted">5 frases faladas (normal ou devagar)</div></div>
+  <div class="vcard"><b>4. ✍️ Produção Escrita A1</b><div class="small muted">Parágrafo de 50+ palavras com corretor real</div></div>
+ </div>
+ ${S.a1Exam?`<div class="fb ${S.a1Exam.passed?"ok":"warn"} mt">Seu melhor resultado anterior: <b>${S.a1Exam.score}%</b> (Gramática ${S.a1Exam.grammar}% · Leitura ${S.a1Exam.reading}% · Escuta ${S.a1Exam.listening}% · Escrita ${S.a1Exam.writing}%)</div>`:""}
+ <div class="row centerrow mt2"><button class="btn primary" id="ex_start" style="font-size:1.05rem;padding:12px 24px">🚀 Começar Prova A1 →</button></div></div>`);
+ $("#ex_start").onclick=()=>part1(0);
+
+ function part1(i){
+  if(i>=gQs.length)return part2();
+  const q=gQs[i];
+  main(`${hdr(1,"📐 Parte 1: Gramática & Estruturas A1")}<div class="card fade" style="max-width:760px"><div class="qbar"><div style="width:${i/gQs.length*100}%"></div></div><div class="row between"><span class="muted small">Questão ${i+1} de ${gQs.length}</span><span class="muted small">✅ ${res.gOk} acerto(s)</span></div><div class="qtext">${esc(q.q).replace(/___/g,"<span class='blank'>___</span>")}</div><div>${q.options.map((o,j)=>`<button class="opt" data-j="${j}"><span class="kbd">${j+1}</span> ${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`);
+  const pickOpt=j=>{KEYH=null;const good=j===q.ans;if(good)res.gOk++;else res.missed[q.uid]=(res.missed[q.uid]||0)+1;
+   $$(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.ans)b.classList.add("correct");else if(k===j)b.classList.add("wrong");});sfx(good?"ok":"bad");
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?"Correto! ✅":`Resposta certa: “${esc(q.c)}”`}</b><div class="small mt1">💡 ${esc(q.exp)}</div></div><button class="btn primary" id="nx">${i+1<gQs.length?"Próxima questão →":"Ir para Parte 2 (Leitura) →"}</button>`;
+   $("#nx").focus({preventScroll:true});$("#nx").onclick=()=>part1(i+1);};
+  $$(".opt").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.j));
+  KEYH=e=>{const n=+e.key;if(n>=1&&n<=q.options.length)pickOpt(n-1);};
+  window.scrollTo(0,0);
+ }
+
+ function part2(){
+  const r=A1_EXAM.reading;
+  const words=r.text.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="w" data-say="${esc(t.replace(/[^A-Za-z'’-]/g,""))}">${esc(t)}</span>`:t).join("");
+  main(`${hdr(2,"📖 Parte 2: Leitura Real A1")}<div class="card fade"><div class="row between"><h3 style="margin:0">${esc(r.title)}</h3><div class="row"><button class="btn sm" data-say="${esc(r.text)}">🔊 Ouvir texto</button><button class="btn sm" data-say="${esc(r.text)}" data-rate="0.72">🐢 Devagar</button></div></div><div class="reading">${words}</div></div>
+  <div class="card mt fade"><h3>❓ 5 Perguntas de Compreensão</h3>${r.qs.map((q,i)=>{const o=shuffle([q[1],...q[2]]);return `<div class="rq mt" data-ans="${esc(q[1])}"><b>${i+1}. ${esc(q[0])}</b>${o.map(x=>`<label class="radio"><input type="radio" name="erq${i}" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>`;}).join("")}<div class="row mt"><button class="btn primary" id="rchk">Corrigir Leitura e ir para Parte 3 →</button></div><div id="rfb"></div></div>`);
+  $("#rchk").onclick=()=>{
+   const blocks=$$(".rq");if(blocks.some(b=>!$("input:checked",b)))return toast("Responda todas as 5 perguntas primeiro 😉","warn");
+   let ok=0;blocks.forEach(b=>{const sel=$("input:checked",b),ans=b.dataset.ans;$$("label",b).forEach(l=>{const inp=$("input",l);inp.disabled=true;if(inp.value===ans)l.classList.add("ok");else if(inp===sel)l.classList.add("bad");});if(sel.value===ans)ok++;});
+   res.rSc=ok/blocks.length;$("#rchk").remove();sfx(res.rSc>=.6?"ok":"bad");
+   $("#rfb").innerHTML=`<div class="fb ${res.rSc>=.6?"ok":"warn"}">Você acertou <b>${ok} de ${blocks.length}</b> na leitura!</div><button class="btn primary" id="nx">Ir para Parte 3 (Escuta) →</button>`;
+   $("#nx").onclick=()=>part3(0,[]);
+  };
+  window.scrollTo(0,0);
+ }
+
+ function part3(i,scores){
+  const items=A1_EXAM.listen;
+  if(i>=items.length){res.lSc=scores.reduce((a,b)=>a+b,0)/items.length;return part4();}
+  const s=items[i];
+  main(`${hdr(3,"🎧 Parte 3: Escuta / Ditado A1")}<div class="card fade" style="max-width:760px"><div class="qbar"><div style="width:${i/items.length*100}%"></div></div><div class="muted small">Frase ${i+1} de ${items.length}</div><h3 class="mt">Ouça a frase e digite o que entendeu</h3><div class="row mt"><button class="btn primary" data-say="${esc(s)}">🔊 Ouvir</button><button class="btn" data-say="${esc(s)}" data-rate="0.65">🐢 Devagar</button></div><input id="ans" class="mt" placeholder="Digite em inglês..." autocomplete="off" spellcheck="false"><div class="row mt"><button class="btn primary" id="chk">Verificar</button><button class="btn ghost" id="skip">Não consegui 😅</button></div><div id="fb"></div></div>`);
+  setTimeout(()=>speak(s),350);
+  const inp=$("#ans");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter"&&$("#chk"))$("#chk").click();};
+  const evalL=val=>{const tgt=norm(s),m=lcs(tgt,norm(val));scores.push(m.score);inp.disabled=true;$("#chk")?.remove();$("#skip")?.remove();sfx(m.score>=.8?"ok":"bad");
+   $("#fb").innerHTML=`<div class="fb ${m.score>=.8?"ok":m.score>=.5?"warn":"bad"}"><b>${Math.round(m.score*100)}%</b><div class="mt1">${colorWords(tgt,m.flags)}</div><div class="small mt1">Frase certa: <b>${esc(s)}</b> ${sayBtn(s)}</div></div><button class="btn primary" id="nx">${i+1<items.length?"Próxima frase →":"Ir para Parte 4 (Escrita) →"}</button>`;
+   $("#nx").focus({preventScroll:true});$("#nx").onclick=()=>part3(i+1,scores);};
+  $("#chk").onclick=()=>{if(!inp.value.trim())return toast("Digite o que você ouviu 🙂","warn");evalL(inp.value);};
+  $("#skip").onclick=()=>evalL("");
+  window.scrollTo(0,0);
+ }
+
+ function part4(){
+  const w=A1_EXAM.write;
+  main(`${hdr(4,"✍️ Parte 4: Produção Escrita A1")}<div class="card fade" style="max-width:780px"><h3>✍️ Redação Final A1</h3><p style="font-size:1.05rem">${esc(w.prompt)}</p><div class="row small"><span class="muted">Estruturas avaliadas:</span>${w.keys.map(k=>`<span class="chip key" data-k="${esc(k)}">${esc(k)}</span>`).join("")}</div><textarea id="txt" class="mt" placeholder="Write your paragraph in English here..."></textarea><div class="row between small mt1"><span id="wc" class="muted">0 / ${w.min} palavras</span><span class="muted">Corrigido automaticamente com LanguageTool + regras BR</span></div><div class="row mt"><button class="btn primary" id="send">✨ Finalizar Prova e Ver Diagnóstico</button></div><div id="fb"></div></div>`);
+  const ta=$("#txt");ta.oninput=()=>{const n=wcount(ta.value);$("#wc").textContent=`${n} / ${w.min} palavras`;$("#wc").style.color=n>=w.min?"var(--ok)":"";$$(".key").forEach(c=>c.classList.toggle("on",hasKey(ta.value,c.dataset.k)));};
+  $("#send").onclick=async()=>{
+   const t=ta.value.trim(),n=wcount(t);if(n<10)return toast("Escreva pelo menos 10 palavras para concluirmos sua avaliação 🙂","warn");
+   const btn=$("#send");btn.disabled=true;btn.textContent="🔎 Corrigindo sua redação...";
+   const corr=await checkEnglish(t);
+   const found=w.keys.filter(k=>hasKey(t,k));
+   const errPen=Math.min(0.3,corr.issues.length*0.06);
+   res.wSc=Math.max(0.25,Math.min(1,0.45*Math.min(1,n/w.min)+0.3*(found.length/w.keys.length)+0.25*Math.max(0,1-errPen)));
+   res.wCorr=corr;res.wTxt=t;
+   S.journal.unshift({d:today(),unit:"a1_exam",prompt:"Prova Oficial A1",text:t});
+   showReport();
+  };
+  window.scrollTo(0,0);
+ }
+
+ function showReport(){
+  const gP=Math.round((res.gOk/res.gTot)*100),rP=Math.round(res.rSc*100),lP=Math.round(res.lSc*100),wP=Math.round(res.wSc*100);
+  const total=Math.round(gP*0.35+rP*0.25+lP*0.2+wP*0.2),passed=total>=75;
+  if(!S.a1Exam||total>=S.a1Exam.score)S.a1Exam={score:total,grammar:gP,reading:rP,listening:lP,writing:wP,passed,date:today()};
+  addXP(passed?50:25,"grammar",15,true);save();
+  const weakUnits=Object.keys(res.missed).map(id=>UNIT[id]).filter(Boolean);
+  main(`<div class="card fade" style="max-width:780px;margin:10px auto"><div class="center"><div style="font-size:3.5rem">${passed?"🏅":"🌱"}</div><h2>${passed?"Parabéns! Base A1 Dominada! 🎉":"Bom treino! Veja exatamente onde reforçar 💪"}</h2><div class="mt">${ring(total,144,14)}</div><p class="muted small mt">${passed?"Você atingiu 75%+ nas 4 habilidades do A1 — sua base está firme para avançar ao A2 com segurança!":"A meta para dominar o A1 de verdade é 75%+. Revise as unidades indicadas abaixo e refaça quando quiser!"}</p></div>
+  <div class="grid g4 mt">${statCard("📐",gP+"%","Gramática")}${statCard("📖",rP+"%","Leitura")}${statCard("🎧",lP+"%","Escuta")}${statCard("✍️",wP+"%","Escrita")}</div>
+  ${weakUnits.length?`<div class="fb warn mt"><b>🎯 Diagnóstico — Aulas recomendadas para revisar:</b><div class="row mt1">${weakUnits.map(u=>`<button class="btn sm" onclick="openTheory('${u.id}','theory')">${u.icon} ${esc(u.title)}</button>`).join("")}</div></div>`:`<div class="fb ok mt">🌟 Incrível: você gabaritou todas as questões de gramática dos 9 módulos do A1!</div>`}
+  <h3 class="mt2">✍️ Correção da sua redação A1</h3>${renderCorrectionHTML(res.wCorr,res.wTxt)}
+  <div class="example mt"><b>🌟 Exemplo de redação A1 nota 10:</b> ${esc(A1_EXAM.write.model)} ${sayBtn(A1_EXAM.write.model)}</div>
+  <div class="row centerrow mt2"><button class="btn" onclick="openA1Exam()">↻ Refazer Prova A1</button><button class="btn" onclick="openRoadmap()">🗺️ Ver Roteiro Real</button><button class="btn primary" onclick="go('trail')">Voltar para a Trilha</button></div></div>`);
+  if(passed){confetti();sfx("win");}
+  window.scrollTo(0,0);
+ }
+}
 
 /* ============================= PROGRESSO ============================ */
 function renderProgress(){
