@@ -35,7 +35,7 @@ h1,h2,h3,h4{margin:0 0 .4em;line-height:1.25}
 a{color:var(--primary)}
 ul{padding-left:20px;margin:8px 0}
 /* neve e luzinhas de natal */
-.lights-bar{position:sticky;top:0;z-index:40;height:28px;overflow:hidden;margin:-28px calc(-1 * clamp(16px,4vw,44px)) 16px;pointer-events:none;background:linear-gradient(180deg,var(--bg) 55%,transparent)}
+.lights-bar{position:relative;z-index:2;height:28px;overflow:hidden;margin:-22px calc(-1 * clamp(16px,4vw,44px)) 14px;pointer-events:none}
 .lights-svg{width:100%;height:28px;display:block}
 .bulb{animation:twinkle 2.4s ease-in-out infinite}
 .bulb.b2{animation-delay:.6s}.bulb.b3{animation-delay:1.2s}.bulb.b4{animation-delay:1.8s}
@@ -48,21 +48,30 @@ body.no-snow #snow{display:none}
 /* faixa ziguezague estilo Charlie Brown */
 .zigzag{height:10px;width:100%;margin:10px 0 0;opacity:.22;background:repeating-linear-gradient(135deg,#231f20 0 8px,transparent 8px 16px),repeating-linear-gradient(45deg,#231f20 0 8px,transparent 8px 16px);background-size:16px 10px;border-radius:4px}
 /* layout */
-.app{display:flex;min-height:100vh;position:relative;z-index:1}
-.side{width:258px;flex-shrink:0;background:var(--card);border-right:2px solid var(--border);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px;z-index:50}
-.side::-webkit-scrollbar{width:6px}
-.side::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.18rem;padding:2px 6px 14px;border-bottom:2px dashed var(--border);margin-bottom:6px;flex-shrink:0}
-.logo .mark{width:46px;height:46px;border-radius:15px;background:var(--primary-soft);overflow:hidden;display:grid;place-items:center;box-shadow:0 3px 0 rgba(35,31,32,.1);flex-shrink:0;border:1.5px solid var(--border)}
-.logo .mark img{width:42px;height:42px;object-fit:contain;display:block}
-.logo small{display:block;font-weight:600;font-size:.73rem;color:var(--pine)}
-.nav{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
-.nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:.15s;cursor:pointer;user-select:none;border:1.5px solid transparent}
+.app{display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:1;overflow-x:clip}
+/* menu superior */
+.side{position:sticky;top:0;z-index:50;width:100%;box-sizing:border-box;background:var(--card);border-bottom:2px solid var(--border);box-shadow:0 4px 16px rgba(35,31,32,.06);padding:8px clamp(12px,3vw,32px) 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;flex-shrink:0;cursor:pointer;order:1}
+.logo .mark{width:40px;height:40px;border-radius:13px;background:var(--primary-soft);overflow:hidden;display:grid;place-items:center;box-shadow:0 3px 0 rgba(35,31,32,.1);flex-shrink:0;border:1.5px solid var(--border)}
+.logo .mark img{width:36px;height:36px;object-fit:contain;display:block}
+.logo small{display:block;font-weight:600;font-size:.7rem;color:var(--pine)}
+.side-foot{order:2;margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.nav{order:3;flex:1 0 100%;display:flex;flex-direction:row;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:4px 0 6px;margin-top:2px;border-top:2px dashed var(--border)}
+.nav::-webkit-scrollbar{height:5px}
+.nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.nav a:first-child{margin-left:auto}.nav a:last-child{margin-right:auto}
+.nav a{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;transition:.15s;cursor:pointer;user-select:none;border:1.5px solid transparent;white-space:nowrap;flex:0 0 auto}
 .nav a:hover{background:var(--card2);color:var(--text)}
 .nav a.active{background:var(--primary-soft);color:var(--primary);border-color:rgba(214,40,40,.25)}
-.nav .ico{font-size:1.12rem;width:22px;text-align:center}
-.side-foot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-.main{flex:1;min-width:0;padding:28px clamp(16px,4vw,44px) 110px;max-width:1200px}
+.nav .ico{font-size:1.08rem;text-align:center}
+.top-stats{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:var(--card2);border:1.5px solid var(--border);font-size:.85rem;white-space:nowrap}
+.top-stats .bar{width:70px;height:7px;margin:0}
+.icon-btn{padding:7px 10px!important;min-width:0}
+.acct-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.acct-btn img{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block}
+.acct-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.acct-dot.ok{background:#16a34a}.acct-dot.busy{background:#f59e0b}.acct-dot.err{background:var(--bad)}
+.main{flex:1;min-width:0;width:100%;box-sizing:border-box;margin:0 auto;padding:28px clamp(16px,4vw,44px) 80px;max-width:1240px}
 /* components */
 .card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:16px}
@@ -250,15 +259,27 @@ th{color:var(--muted);font-weight:600}
 .empty .e{font-size:2.6rem}
 @media (max-width:1100px){.week{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media (max-width:860px){
-  .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:auto;padding:6px 4px;border-right:0;border-top:2px solid var(--border)}
-  .logo,.side-foot,.lights-bar{display:none}
-  .nav{flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:2px}
-  .nav a{flex-direction:column;gap:0;padding:6px 8px;font-size:.7rem;flex:0 0 auto;min-width:56px;text-align:center}
-  .main{padding-bottom:110px}
+  .side{padding:6px 10px 0;gap:4px 8px}
+  .logo{font-size:.95rem;gap:8px}
+  .logo small{display:none}
+  .logo .mark{width:34px;height:34px;border-radius:11px}
+  .logo .mark img{width:30px;height:30px}
+  .side-foot{gap:5px}
+  .top-stats{padding:5px 8px;gap:6px;font-size:.78rem}
+  .top-stats .bar,.top-stats .ts-today{display:none}
+  .btn-lbl{display:none}
+  .acct-btn .btn-lbl{display:inline}
+  .nav{padding:3px 0 4px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex-direction:column;gap:0;padding:5px 8px;font-size:.7rem;min-width:58px;text-align:center}
+  .nav .ico{font-size:1.15rem}
+  .main{padding-top:22px;padding-bottom:70px}
   .page-title h1{font-size:1.5rem}
   .face .word{font-size:1.8rem}
   .snoopy-png{width:104px;height:104px}
 }
+@media (max-width:540px){.logo-txt{display:none}}
+@media (max-width:350px){.acct-btn .btn-lbl{display:none}}
 /* exercicios */
 .ex-card{cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;display:flex;flex-direction:column;justify-content:space-between}
 .ex-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 26px rgba(185,28,28,.12)}
@@ -281,10 +302,10 @@ th{color:var(--muted);font-weight:600}
 <body>
 <div id="snow" aria-hidden="true"></div>
 <div class="app">
-  <aside class="side">
-    <div class="logo">
+  <header class="side">
+    <div class="logo" onclick="go('home')" title="Ir para o início">
       <div class="mark" aria-hidden="true"><img id="logoSnoopy" alt="Snoopy"></div>
-      <div>Fluência 2027<small>🎄 Projeto Natal do Snoopy</small></div>
+      <div class="logo-txt">Fluência 2027<small>🎄 Projeto Natal do Snoopy</small></div>
     </div>
     <nav class="nav">
       <a data-v="home" onclick="go('home')"><span class="ico">🏠</span><span>Início</span></a>
@@ -299,13 +320,12 @@ th{color:var(--muted);font-weight:600}
       <a data-v="settings" onclick="go('settings')"><span class="ico">⚙️</span><span>Ajustes</span></a>
     </nav>
     <div class="side-foot">
-      <div class="card" style="padding:14px" id="sideStats"></div>
-      <div class="row" style="gap:6px">
-        <button class="btn sm" style="flex:1" onclick="toggleTheme()">🌙 Noite</button>
-        <button class="btn sm" style="flex:1" id="snowBtn" onclick="toggleSnow()">❄️ Neve</button>
-      </div>
+      <div class="top-stats" id="sideStats"></div>
+      <button class="btn sm icon-btn" onclick="toggleTheme()" title="Modo noite">🌙<span class="btn-lbl"> Noite</span></button>
+      <button class="btn sm icon-btn" id="snowBtn" onclick="toggleSnow()" title="Ligar/desligar neve">❄️<span class="btn-lbl"> Neve</span></button>
+      <button class="btn sm acct-btn" id="acctBtn" onclick="openAccount()" title="Entrar e sincronizar">☁️<span class="btn-lbl"> Entrar</span></button>
     </div>
-  </aside>
+  </header>
   <main class="main" id="main"></main>
 </div>
 <div id="toasts"></div>
@@ -2618,7 +2638,198 @@ const STORE="fluentpath_v1";
 function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
 function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});return m;}}catch(e){}return d;}
 let S=load();
-function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}}
+function save(){if(!CLOUD.applying)S.updatedAt=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}cloudOnSave();}
+let ON_VIEW=null;
+
+/* ============ LOGIN COM GOOGLE + SINCRONIZAÇÃO NA NUVEM (Firebase) ============
+   Para ativar: crie um projeto gratuito em https://console.firebase.google.com,
+   ative Authentication → Google e o Firestore, e cole a configuração abaixo.
+   (A configuração web do Firebase é pública por natureza; quem protege os dados
+   são as regras do Firestore, que deixam cada pessoa ler/gravar só o próprio documento.) */
+const FIREBASE_CONFIG={apiKey:"AIzaSyB1oVdSjd_2KaqHYxXdecUvTOKgzgmiGh0",authDomain:"projeto-fluencia-2027.firebaseapp.com",projectId:"projeto-fluencia-2027",storageBucket:"projeto-fluencia-2027.firebasestorage.app",messagingSenderId:"293667184328",appId:"1:293667184328:web:6759c1723598d1eca78ffd"};
+const FB_VER="10.12.2",SYNC_KEY="fluentpath_sync",SITE_URL="https://irispsilva.github.io/projeto-fluencia-2027/";
+const CLOUD={fb:null,loading:null,user:null,status:"off",err:"",lastSync:0,timer:null,busy:false,applying:false,seq:0,meta:readSyncMeta()};
+function readSyncMeta(){try{return JSON.parse(localStorage.getItem(SYNC_KEY))||{};}catch(e){return{};}}
+function writeSyncMeta(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(CLOUD.meta));}catch(e){}}
+function cloudConfigured(){return !!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey);}
+function cloudAvailable(){return cloudConfigured()&&/^https?:$/.test(location.protocol);}
+function cloudOnSave(){
+ if(CLOUD.applying)return;
+ CLOUD.seq++;
+ if(!CLOUD.meta.uid)return;
+ if(!CLOUD.meta.dirty){CLOUD.meta.dirty=true;writeSyncMeta();}
+ if(CLOUD.user&&CLOUD.meta.linked){clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(()=>cloudPush(false),2500);}
+}
+function deviceName(){const u=navigator.userAgent;const os=/Android/i.test(u)?"Android":/iPhone|iPad|iPod/i.test(u)?"iPhone/iPad":/Windows/i.test(u)?"Windows":/Mac/i.test(u)?"Mac":/Linux/i.test(u)?"Linux":"Navegador";const br=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Firefox\//.test(u)?"Firefox":/Chrome\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":"";return br?`${br} · ${os}`:os;}
+function cloudErr(e){const c=String(e?.code||e?.message||e||"");
+ if(/unauthorized-domain/.test(c))return "Este site ainda não está autorizado no Firebase (Authentication → Settings → Authorized domains → adicionar irispsilva.github.io).";
+ if(/permission-denied|insufficient permissions/i.test(c))return "Permissão negada no banco de dados. Confira as regras do Firestore.";
+ if(/network|unavailable|offline|Failed to fetch/i.test(c))return "Sem conexão no momento. Seu progresso continua salvo aqui e eu sincronizo quando a internet voltar.";
+ if(/operation-not-allowed/.test(c))return "O login com Google ainda não foi ativado no Firebase (Authentication → Sign-in method → Google).";
+ if(/popup-blocked/.test(c))return "O navegador bloqueou a janela de login. Permita pop-ups para este site e tente de novo.";
+ return String(e?.message||c).replace(/^Firebase:\s*/,"");}
+async function cloudLoad(){
+ if(CLOUD.fb)return CLOUD.fb;
+ if(!cloudAvailable())throw new Error("cloud-unavailable");
+ if(!CLOUD.loading)CLOUD.loading=(async()=>{
+  const base=`https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  const[appM,authM,fsM]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+  const app=appM.initializeApp(FIREBASE_CONFIG),auth=authM.getAuth(app),db=fsM.getFirestore(app);
+  CLOUD.fb={app,auth,db,authM,fsM};
+  authM.onAuthStateChanged(auth,u=>cloudAuthChanged(u));
+  authM.getRedirectResult(auth).catch(e=>setCloudStatus("err",cloudErr(e)));
+  return CLOUD.fb;
+ })();
+ try{return await CLOUD.loading;}catch(e){CLOUD.loading=null;throw e;}
+}
+function cloudRef(){return CLOUD.fb.fsM.doc(CLOUD.fb.db,"users",CLOUD.user.uid);}
+function cloudPayload(){const c=JSON.parse(JSON.stringify(S));if(c.immersion)c.immersion.lyrics={};return JSON.stringify(c);}
+function setCloudStatus(s,msg=""){CLOUD.status=s;CLOUD.err=msg;if(s==="ok")CLOUD.lastSync=Date.now();updateAcctBtn();refreshAcctModal();}
+function cloudAuthChanged(u){
+ CLOUD.user=u||null;
+ if(!u){if(CLOUD.status!=="err")CLOUD.status="off";updateAcctBtn();refreshAcctModal();return;}
+ if(CLOUD.meta.uid!==u.uid)CLOUD.meta={uid:u.uid};
+ writeSyncMeta();
+ cloudSync("login");
+}
+async function cloudSignIn(){
+ if(!CLOUD.fb)return;
+ const{authM,auth}=CLOUD.fb,prov=new authM.GoogleAuthProvider();
+ prov.setCustomParameters({prompt:"select_account"});
+ try{setCloudStatus("busy");await authM.signInWithPopup(auth,prov);}
+ catch(e){const c=String(e?.code||"");
+  if(/popup-closed|cancelled-popup/.test(c)){setCloudStatus("off");return;}
+  if(/popup-blocked|operation-not-supported/.test(c)){try{await authM.signInWithRedirect(auth,prov);return;}catch(e2){e=e2;}}
+  setCloudStatus("err",cloudErr(e));toast("☁️ "+esc(cloudErr(e)),"bad",8000);}
+}
+async function cloudSignOut(){
+ if(!CLOUD.fb)return;
+ if(CLOUD.meta.dirty&&CLOUD.user){clearTimeout(CLOUD.timer);await cloudPush(false);}
+ await CLOUD.fb.authM.signOut(CLOUD.fb.auth);
+ CLOUD.meta={};writeSyncMeta();CLOUD.status="off";updateAcctBtn();refreshAcctModal();
+ toast("Você saiu da conta. Seu progresso continua salvo neste aparelho 💾","ok");
+}
+async function cloudSync(reason){
+ if(!CLOUD.user||!CLOUD.fb||CLOUD.busy)return;
+ CLOUD.busy=true;setCloudStatus("busy");
+ let conflict=null;
+ try{
+  const snap=await CLOUD.fb.fsM.getDoc(cloudRef());
+  const remote=snap.exists()?snap.data():null,m=CLOUD.meta,localHas=!!S.profile;
+  if(!remote){
+   if(localHas){m.dirty=true;await cloudPush(true);}else{m.linked=true;m.rev=0;writeSyncMeta();setCloudStatus("ok");}
+  }else if(!m.linked){
+   if(!localHas)cloudAdopt(remote);
+   else if(remote.data===cloudPayload()){m.linked=true;m.rev=remote.rev;m.dirty=false;writeSyncMeta();setCloudStatus("ok");}
+   else conflict=remote;
+  }else if(remote.rev===m.rev){
+   if(m.dirty)await cloudPush(true);else setCloudStatus("ok");
+  }else{
+   if(!m.dirty||!localHas)cloudAdopt(remote);else conflict=remote;
+  }
+ }catch(e){console.warn("sync",e);setCloudStatus("err",cloudErr(e));}
+ CLOUD.busy=false;
+ if(conflict)cloudConflict(conflict);
+}
+async function cloudPush(internal){
+ if(!CLOUD.user||!CLOUD.fb||!S.profile)return;
+ if(!internal){if(CLOUD.busy){clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(()=>cloudPush(false),2000);return;}CLOUD.busy=true;setCloudStatus("busy");}
+ let conflict=null;
+ try{
+  const{fsM,db}=CLOUD.fb,ref=cloudRef(),m=CLOUD.meta,seq=CLOUD.seq,data=cloudPayload();
+  if(data.length>950000)throw new Error("Seu progresso ficou grande demais para sincronizar (mais de 950 KB).");
+  const res=await fsM.runTransaction(db,async tx=>{
+   const snap=await tx.get(ref),cur=snap.exists()?snap.data():null;
+   if(cur&&m.linked&&cur.rev!==m.rev)return{conflict:cur};
+   const rev=(cur?.rev||0)+1;
+   tx.set(ref,{data,rev,updatedAt:Date.now(),xp:S.xp||0,name:S.profile?.name||"",device:deviceName()});
+   return{rev};
+  });
+  if(res.conflict)conflict=res.conflict;
+  else{m.rev=res.rev;m.linked=true;if(CLOUD.seq===seq)m.dirty=false;else{clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(()=>cloudPush(false),2000);}writeSyncMeta();setCloudStatus("ok");}
+ }catch(e){console.warn("push",e);setCloudStatus("err",cloudErr(e));}
+ if(!internal)CLOUD.busy=false;
+ if(conflict){if(!CLOUD.meta.dirty)cloudAdopt(conflict);else setTimeout(()=>cloudConflict(conflict),0);}
+}
+function cloudAdopt(remote){
+ let d;try{d=JSON.parse(remote.data);}catch(e){setCloudStatus("err","Os dados da nuvem estão corrompidos.");return;}
+ if(!d||typeof d!=="object")return;
+ const keepLyrics=Object.assign({},S.immersion?.lyrics||{}),hadProfile=!!S.profile;
+ CLOUD.applying=true;
+ try{localStorage.setItem(STORE,JSON.stringify(d));S=load();S.immersion.lyrics=Object.assign(keepLyrics,S.immersion.lyrics||{});save();}finally{CLOUD.applying=false;}
+ CLOUD.meta.rev=remote.rev;CLOUD.meta.linked=true;CLOUD.meta.dirty=false;writeSyncMeta();
+ document.documentElement.dataset.theme=S.settings.theme;applySnow();setCloudStatus("ok");
+ if(!S.profile)return onboarding();
+ if(!hadProfile||$("#acctModal")){closeModal();go("home");}
+ else if(ON_VIEW&&!$("#modal"))go(ON_VIEW);
+ updateSide();
+ toast(`☁️ Progresso sincronizado! Bem-vindo(a) de volta, ${esc(S.profile.name)} ✨`,"ok",4500);
+}
+function cloudSummary(d){const acts=Object.keys(d?.done||{}).length,cards=Object.keys(d?.cards||{}).length;return `<div class="small mt1">⭐ <b>${d?.xp||0} XP</b> · ✅ ${acts} atividade(s) · 🃏 ${cards} card(s)</div>`;}
+function cloudConflict(remote){
+ let rd=null;try{rd=JSON.parse(remote.data);}catch(e){}
+ const recRemote=(rd?.xp||0)>=(S.xp||0);
+ const when=remote.updatedAt?new Date(remote.updatedAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+ openModal(`<div class="center">${SNOOPY_MODAL()}<h2 style="margin-bottom:4px">☁️ Qual progresso você quer manter?</h2><p class="muted small">Encontrei um progresso salvo na sua conta e outro diferente neste aparelho. Escolha qual deve valer daqui pra frente — o outro será substituído.</p></div>
+ <div class="grid g2 mt">
+  <div class="card" style="box-shadow:none;${recRemote?"border-color:var(--primary)":""}"><b>☁️ Na sua conta</b>${cloudSummary(rd)}<div class="tiny muted mt1">Última atualização: ${when}${remote.device?" · "+esc(remote.device):""}</div>${recRemote?'<div class="tiny mt1" style="color:var(--primary);font-weight:700">⭐ Recomendado (mais XP)</div>':""}</div>
+  <div class="card" style="box-shadow:none;${!recRemote?"border-color:var(--primary)":""}"><b>💻 Neste aparelho</b>${cloudSummary(S)}<div class="tiny muted mt1">${esc(deviceName())}</div>${!recRemote?'<div class="tiny mt1" style="color:var(--primary);font-weight:700">⭐ Recomendado (mais XP)</div>':""}</div>
+ </div>
+ <div class="row centerrow mt2"><button class="btn ${recRemote?"primary":""}" id="cf_remote">☁️ Usar o da conta</button><button class="btn ${!recRemote?"primary":""}" id="cf_local">💻 Usar o deste aparelho</button></div>
+ <p class="tiny muted center mt1">Quer garantia extra? Antes de escolher, exporte um backup em ⚙️ Ajustes.</p>`,false);
+ $("#cf_remote").onclick=()=>{cloudAdopt(remote);};
+ $("#cf_local").onclick=async()=>{closeModal();const m=CLOUD.meta;m.linked=true;m.rev=remote.rev;m.dirty=true;writeSyncMeta();if(!S.profile)return onboarding();await cloudPush(false);toast("☁️ Progresso deste aparelho salvo na sua conta!","ok");};
+}
+function acctStatusText(){
+ if(CLOUD.status==="busy")return "🔄 Sincronizando...";
+ if(CLOUD.status==="err")return "⚠️ "+esc(CLOUD.err||"Erro ao sincronizar");
+ if(CLOUD.status==="ok"&&CLOUD.lastSync)return `✅ Sincronizado às ${new Date(CLOUD.lastSync).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
+ return "☁️ Conectado";
+}
+function updateAcctBtn(){
+ const b=$("#acctBtn");if(!b)return;
+ const u=CLOUD.user;
+ if(u){
+  const dot=CLOUD.status==="busy"?"busy":CLOUD.status==="err"?"err":"ok";
+  const first=esc((u.displayName||u.email||"Conta").split(" ")[0]);
+  b.innerHTML=`${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:"👤"}<span class="btn-lbl">${first}</span><span class="acct-dot ${dot}"></span>`;
+  b.title=acctStatusText().replace(/<[^>]+>/g,"");
+ }else{b.innerHTML=`☁️<span class="btn-lbl"> Entrar</span>`;b.title="Entrar com Google e sincronizar seu progresso";}
+}
+function acctClose(){closeModal();if(!S.profile)onboarding();}
+function openAccount(){
+ stopAll();
+ openModal(`<div id="acctModal"></div>`,false);
+ refreshAcctModal();
+ if(cloudAvailable()&&!CLOUD.fb)cloudLoad().then(()=>refreshAcctModal()).catch(e=>{setCloudStatus("err",cloudErr(e));});
+}
+function refreshAcctModal(){
+ const box=$("#acctModal");if(!box)return;
+ const x=`<button class="btn ghost sm" style="float:right" onclick="acctClose()">✕</button>`;
+ const G=`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+ let body="";
+ if(!cloudConfigured()){
+  body=`<div class="center">${SNOOPY_MODAL()}<h2>☁️ Login quase pronto!</h2><p class="muted">O botão de login com Google já está no app — falta só conectar o projeto gratuito do Firebase (feito uma única vez pela dona do app).</p></div><div class="fb warn small">Enquanto isso, seu progresso fica salvo neste navegador. Para levar para outro aparelho, use <b>⚙️ Ajustes → Exportar backup</b> e importe no outro.</div><div class="row centerrow mt"><button class="btn primary" onclick="closeModal();go('settings')">⚙️ Ir para Ajustes</button></div>`;
+ }else if(!/^https?:$/.test(location.protocol)){
+  body=`<div class="center">${SNOOPY_MODAL()}<h2>☁️ Login funciona no site online</h2><p class="muted">Você abriu o app direto do arquivo no computador. O login com Google só funciona pelo endereço do site:</p><a class="btn primary" href="${SITE_URL}" target="_blank" rel="noopener">🌐 Abrir o site online</a><p class="small muted mt">Dica: para levar o progresso deste arquivo para o site, exporte um backup em ⚙️ Ajustes e importe no site.</p></div>`;
+ }else if(!CLOUD.user){
+  const loading=!CLOUD.fb;
+  body=`<div class="center">${SNOOPY_MODAL()}<h2>☁️ Entre e leve seu progresso para todo lugar</h2><p class="muted">Com sua conta Google, seu XP, trilha, flashcards e exercícios ficam salvos na nuvem e aparecem em <b>qualquer navegador, celular ou tablet</b>.</p>
+  <button class="btn primary" id="acct_in" ${loading||CLOUD.status==="busy"?"disabled":""} style="display:inline-flex;align-items:center;gap:10px;font-size:1.02rem;padding:12px 20px">${loading?"⏳ Carregando...":`${G} Entrar com Google`}</button>
+  ${CLOUD.status==="err"?`<div class="fb bad small mt">${esc(CLOUD.err)}</div>`:""}
+  <p class="tiny muted mt">🔒 Seus dados ficam guardados só para você: ninguém mais consegue ver ou alterar seu progresso.</p></div>`;
+ }else{
+  const u=CLOUD.user;
+  body=`<div class="center"><div style="margin:4px auto 10px;width:74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid var(--primary-soft);display:grid;place-items:center;background:var(--card2);font-size:2rem">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:"👤"}</div><h2 style="margin:0">${esc(u.displayName||"Minha conta")}</h2><div class="muted small">${esc(u.email||"")}</div>
+  <div class="chip mt" style="${CLOUD.status==="err"?"background:var(--bad-soft);color:var(--bad)":CLOUD.status==="ok"?"background:var(--ok-soft);color:var(--ok)":""}">${acctStatusText()}</div></div>
+  <div class="example mt small">✨ Pronto! Tudo o que você fizer aqui é salvo na sua conta automaticamente. Em outro aparelho, abra <b>${esc(SITE_URL.replace(/^https:\/\//,""))}</b> e toque em <b>☁️ Entrar</b> com o mesmo Google.</div>
+  <div class="row centerrow mt"><button class="btn primary" id="acct_sync" ${CLOUD.status==="busy"?"disabled":""}>🔄 Sincronizar agora</button><button class="btn" id="acct_out">🚪 Sair da conta</button></div>`;
+ }
+ box.innerHTML=x+body;
+ if($("#acct_in"))$("#acct_in").onclick=()=>cloudSignIn();
+ if($("#acct_sync"))$("#acct_sync").onclick=()=>cloudSync("manual");
+ if($("#acct_out"))$("#acct_out").onclick=()=>{if(confirm("Sair da sua conta neste aparelho? Seu progresso continua salvo aqui e na nuvem."))cloudSignOut();};
+}
 
 /* ========================= REGRAS DO PLANO ========================== */
 const goal=()=>S.profile?.minutes||30;                 // meta diária em XP (1 XP ≈ 1 min)
@@ -2705,7 +2916,7 @@ const SNOOPY_IMG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0
 const LIGHTS_BAR=`<div class="lights-bar" aria-hidden="true"><svg class="lights-svg" viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0 6 Q75 20 150 6 T300 6 T450 6 T600 6 T750 6 T900 6 T1050 6 T1200 6" fill="none" stroke="var(--text)" stroke-opacity=".35" stroke-width="2"/>${[60,135,210,285,360,435,510,585,660,735,810,885,960,1035,1110,1175].map((x,i)=>{const cols=["#ef4444","#facc15","#22c55e","#38bdf8"];return `<g class="bulb b${(i%4)+1}" style="color:${cols[i%4]}"><rect x="${x-2}" y="${i%2?8:11}" width="4" height="4" rx="1" fill="#231f20"/><ellipse cx="${x}" cy="${i%2?17:20}" rx="4.5" ry="6" fill="currentColor"/></g>`;}).join("")}</svg></div>`;
 const SNOOPY_HERO=()=>`<img class="snoopy-png" src="${SNOOPY_IMG}" alt="Snoopy de Natal com luzinhas">`;
 const SNOOPY_MODAL=()=>`<img class="snoopy-modal-png" src="${SNOOPY_IMG}" alt="Snoopy de Natal com luzinhas">`;
-function main(html){KEYH=null;$("#main").innerHTML=LIGHTS_BAR+html;}
+function main(html){KEYH=null;ON_VIEW=null;$("#main").innerHTML=LIGHTS_BAR+html;}
 function toast(msg,type="",ms=3400){const t=document.createElement("div");t.className="toast "+type;t.innerHTML=msg;$("#toasts").appendChild(t);setTimeout(()=>{t.style.transition=".3s";t.style.opacity=0;setTimeout(()=>t.remove(),320);},ms);}
 function openModal(html,closable=true){closeModal();const bg=document.createElement("div");bg.className="modal-bg";bg.id="modal";bg.innerHTML=`<div class="modal">${closable?'<button class="btn ghost sm" style="float:right" onclick="closeModal()">✕</button>':""}${html}</div>`;if(closable)bg.onclick=e=>{if(e.target===bg)closeModal();};document.body.appendChild(bg);}
 function closeModal(){$("#modal")?.remove();}
@@ -2714,17 +2925,17 @@ function celebrate(msg){toast(msg,"ok",5000);confetti();sfx("win");}
 function ring(pct,size=120,stroke=12,label,sub){const r=(size-stroke)/2,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,pct))/100),h=size/2;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block;margin:auto"><defs><linearGradient id="rg${size}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d62828"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#1b7a43"/></linearGradient></defs><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--card2)" stroke-width="${stroke}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="url(#rg${size})" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${h} ${h})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="${sub?"46%":"52%"}" text-anchor="middle" dominant-baseline="middle" font-size="${size/5.2}" font-weight="800" fill="var(--text)">${label??Math.round(pct)+"%"}</text>${sub?`<text x="50%" y="67%" text-anchor="middle" font-size="${Math.max(12,size/10)}" fill="var(--muted)">${sub}</text>`:""}</svg>`;}
 function statCard(e,v,l,small){return `<div class="card stat"><div class="row" style="flex-wrap:nowrap"><span class="sic">${e}</span><div style="min-width:0"><div class="v ${small?"vs":""}">${v}</div><div class="l">${l}</div></div></div></div>`;}
 function lvChip(id){return LEVEL[id]?`<span class="chip" style="background:${LEVEL[id].color};color:#fff">${id}</span>`:`<span class="chip" style="background:var(--primary);color:#fff">${esc(id)}</span>`;}
-function updateSide(){const el=$("#sideStats");if(!el||!S.profile)return;el.innerHTML=`<div class="row between small"><b>⭐ ${S.xp} XP</b><b>🔥 ${streak()}</b></div><div class="tiny muted mt1">Hoje: ${todayXP()} / ${goal()} XP</div><div class="bar mt1"><div style="width:${Math.min(100,todayXP()/goal()*100)}%"></div></div>`;}
+function updateSide(){const el=$("#sideStats");if(!el)return;if(!S.profile){el.style.display="none";return;}el.style.display="";el.innerHTML=`<b title="XP total">⭐ ${S.xp}</b><b title="Dias seguidos">🔥 ${streak()}</b><span class="ts-today muted" title="Meta de hoje">${todayXP()}/${goal()}</span><div class="bar" title="Meta de hoje: ${todayXP()} de ${goal()} XP"><div style="width:${Math.min(100,todayXP()/goal()*100)}%"></div></div>`;}
 function toggleTheme(){S.settings.theme=S.settings.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.settings.theme;save();}
 function initSnow(){const box=$("#snow");if(!box||box.childElementCount)return;const glyphs=["❄","❅","❆","✦"];box.innerHTML=[...Array(38)].map((_,i)=>{const left=(i*2.65+Math.random()*2.5)%99,dur=8+Math.random()*10,del=-Math.random()*18,sz=13+Math.random()*11,dr=((Math.random()-.5)*70).toFixed(0);return `<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;--drift:${dr}px">${glyphs[i%glyphs.length]}</span>`;}).join("");}
-function applySnow(){const on=S.settings.snow!==false;document.body.classList.toggle("no-snow",!on);const b=$("#snowBtn");if(b)b.textContent=on?"❄️ Neve":"❄️ Sem neve";}
+function applySnow(){const on=S.settings.snow!==false;document.body.classList.toggle("no-snow",!on);const b=$("#snowBtn");if(b)b.innerHTML=on?`❄️<span class="btn-lbl"> Neve</span>`:`🚫<span class="btn-lbl"> Sem neve</span>`;}
 function toggleSnow(){S.settings.snow=S.settings.snow===false;applySnow();save();}
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
 
 /* ============================= NAVEGAÇÃO ============================ */
 let CTX=null;
 const VIEWS={home:renderHome,trail:renderTrail,theory:renderTheory,exercises:renderExercises,immerse:renderImmerse,plan:renderPlan,cards:renderCards,practice:renderPractice,progress:renderProgress,settings:renderSettings};
-function go(v){stopAll();closeModal();if(!S.profile)return onboarding();CTX=null;$$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));VIEWS[v]();updateSide();window.scrollTo(0,0);}
+function go(v){stopAll();closeModal();if(!S.profile)return onboarding();CTX=null;$$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));VIEWS[v]();ON_VIEW=v;updateSide();window.scrollTo(0,0);const na=$(`.nav a[data-v="${v}"]`);if(na)na.scrollIntoView({block:"nearest",inline:"nearest"});}
 function backFrom(){stopAll();if(CTX&&CTX.back)CTX.back();else go("home");}
 
 /* =============================== INÍCIO ============================== */
@@ -4267,7 +4478,9 @@ function renderSettings(){
    <label class="row" style="font-weight:500;margin-top:16px"><input type="checkbox" id="s_sound" ${S.settings.sound?"checked":""}> Efeitos sonoros de acerto e erro</label>
    <label class="row" style="font-weight:500"><input type="checkbox" id="s_dark" ${S.settings.theme==="dark"?"checked":""}> Noite de Natal (tema escuro) 🌙</label>
    <label class="row" style="font-weight:500"><input type="checkbox" id="s_snow" ${S.settings.snow!==false?"checked":""}> Neve caindo suavemente ❄️</label></div>
-  <div class="card fade"><h3>💾 Seus dados</h3><p class="small muted">Seu progresso fica salvo <b>neste navegador, neste computador</b>. Faça backup de vez em quando, principalmente antes de limpar o histórico do navegador ou trocar de computador.</p>
+  <div class="card fade"><h3>💾 Seus dados</h3>
+   <div class="example small" style="margin-top:0">${CLOUD.user?`☁️ Conectado como <b>${esc(CLOUD.user.email||CLOUD.user.displayName||"")}</b> — seu progresso é salvo na nuvem automaticamente.`:`☁️ <b>Entre com Google</b> para salvar seu progresso na nuvem e continuar em qualquer navegador, celular ou tablet.`}<div class="mt1"><button class="btn sm primary" onclick="openAccount()">${CLOUD.user?"☁️ Ver minha conta":"☁️ Entrar e sincronizar"}</button></div></div>
+   <p class="small muted">Além da nuvem, você pode guardar uma cópia em arquivo (backup) — útil antes de limpar o histórico do navegador.</p>
    <div class="row"><button class="btn" id="s_exp">⬇️ Exportar backup</button><label class="btn" style="margin:0">⬆️ Importar backup<input type="file" id="s_imp" accept=".json,application/json" hidden></label></div>
    <button class="btn mt" id="s_reset" style="color:var(--bad)">🗑️ Apagar tudo e recomeçar</button></div>
  </div>`);
@@ -4288,8 +4501,8 @@ function renderSettings(){
  $("#s_dark").onchange=e=>{S.settings.theme=e.target.checked?"dark":"light";document.documentElement.dataset.theme=S.settings.theme;save();};
  $("#s_snow").onchange=e=>{S.settings.snow=e.target.checked;applySnow();save();};
  $("#s_exp").onclick=()=>{download(`projeto-fluencia-2027-backup-${today()}.json`,JSON.stringify(S,null,1),"application/json");toast("Backup baixado! Guarde em um lugar seguro 💾","ok");};
- $("#s_imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.profile)throw 0;localStorage.setItem(STORE,JSON.stringify(d));S=load();document.documentElement.dataset.theme=S.settings.theme;toast("Backup restaurado com sucesso! ✅","ok");go("home");}catch(err){toast("Arquivo inválido. Escolha um backup exportado pelo Projeto Fluência 2027.","bad");}};r.readAsText(f);};
- $("#s_reset").onclick=()=>{if(!confirm("Tem certeza? Isso apaga TODO o seu progresso (dica: exporte um backup antes)."))return;if(!confirm("Última confirmação: apagar tudo mesmo?"))return;localStorage.removeItem(STORE);location.reload();};
+ $("#s_imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.profile)throw 0;localStorage.setItem(STORE,JSON.stringify(d));S=load();save();document.documentElement.dataset.theme=S.settings.theme;applySnow();toast("Backup restaurado com sucesso! ✅","ok");go("home");}catch(err){toast("Arquivo inválido. Escolha um backup exportado pelo Projeto Fluência 2027.","bad");}};r.readAsText(f);};
+ $("#s_reset").onclick=()=>{if(!confirm("Tem certeza? Isso apaga TODO o seu progresso deste aparelho (dica: exporte um backup antes)."))return;if(!confirm("Última confirmação: apagar tudo mesmo?"))return;localStorage.removeItem(STORE);localStorage.removeItem(SYNC_KEY);location.reload();};
 }
 function downloadICS(){
  const p=S.profile;if(!p.days.length)return toast("Escolha seus dias de estudo primeiro","warn");
@@ -4316,7 +4529,7 @@ function onboarding(){
  main(`<div class="empty" style="padding-top:60px">${SNOOPY_MODAL()}<h2>Projeto Fluência 2027 🎄</h2></div>`);
  const d={name:"",level:"A1",goal:"tudo",minutes:30,days:[1,2,3,4,5,6],reminder:"19:00"};let step=0;
  const steps=[
-  ()=>`<div class="center">${SNOOPY_MODAL()}<h2>Bem-vindo(a) ao Projeto Fluência 2027! 🎄</h2><p class="muted">Sua jornada completa de inglês do zero ao avançado com o Snoopy — com trilha, teoria, flashcards, séries e música. Vamos montar seu plano em 1 minuto.</p></div><label>Como você quer ser chamado(a)?</label><input id="nm" placeholder="Seu nome" value="${esc(d.name)}" maxlength="30">`,
+  ()=>`<div class="center">${SNOOPY_MODAL()}<h2>Bem-vindo(a) ao Projeto Fluência 2027! 🎄</h2><p class="muted">Sua jornada completa de inglês do zero ao avançado com o Snoopy — com trilha, teoria, flashcards, séries e música. Vamos montar seu plano em 1 minuto.</p></div>${cloudConfigured()?`<div class="example small center" style="margin-top:4px">☁️ Já usa o app em outro aparelho?<div class="mt1"><button class="btn sm primary" id="obLogin">Entrar com Google e recuperar meu progresso</button></div></div>`:""}<label>Como você quer ser chamado(a)?</label><input id="nm" placeholder="Seu nome" value="${esc(d.name)}" maxlength="30">`,
   ()=>`<h2>📍 Qual é o seu nível de inglês?</h2><p class="muted small">Se está começando agora, escolha <b>A1</b>. Não sabe? Faça o teste rápido.</p>${LEVELS.map(l=>`<button class="choice mt1 ${d.level===l.id?"sel":""}" data-lv="${l.id}"><span class="lvbadge sm" style="background:${l.color}">${l.id}</span><div><b>${l.name}</b><div class="small muted">${esc(l.desc)}</div></div></button>`).join("")}<button class="btn block mt" id="ptest">🤔 Não sei meu nível: fazer teste rápido (12 perguntas)</button>`,
   ()=>`<h2>🎯 Qual é o seu principal objetivo?</h2><p class="muted small">Isso muda a ordem das atividades do seu plano.</p>${Object.entries(GOALS).map(([k,g])=>`<button class="choice mt1 ${d.goal===k?"sel":""}" data-goal="${k}"><span style="font-size:1.7rem">${g.e}</span><div><b>${g.n}</b><div class="small muted">${g.d}</div></div></button>`).join("")}`,
   ()=>`<h2>⏱️ Quanto tempo por dia?</h2><div class="grid g3 mt">${[10,15,20,30,45,60].map(m=>`<button class="choice ${d.minutes===m?"sel":""}" data-min="${m}" style="justify-content:center"><b>${m} min</b></button>`).join("")}</div><h3 class="mt2">📆 Em quais dias?</h3><div class="row">${WD.map((w,i)=>`<button class="daybtn ${d.days.includes(i)?"sel":""}" data-day="${i}">${w}</button>`).join("")}</div><p class="small muted mt">💡 Pouco todo dia vale mais do que muito de vez em quando.</p>`,
@@ -4329,6 +4542,7 @@ function onboarding(){
   $$("[data-min]").forEach(b=>b.onclick=()=>{d.minutes=+b.dataset.min;render();});
   $$("[data-day]").forEach(b=>b.onclick=()=>{const i=+b.dataset.day;d.days=d.days.includes(i)?d.days.filter(x=>x!==i):[...d.days,i].sort();render();});
   if($("#ptest"))$("#ptest").onclick=()=>placement(lv=>{d.level=lv;render();});
+  if($("#obLogin"))$("#obLogin").onclick=()=>openAccount();
   if($("#nm")){$("#nm").focus();$("#nm").onkeydown=e=>{if(e.key==="Enter")$("#nx").click();};}
   if($("#pv"))$("#pv").onclick=()=>{if($("#rt"))d.reminder=$("#rt").value||"19:00";step--;render();};
   $("#nx").onclick=()=>{
@@ -4347,6 +4561,14 @@ const fav=document.querySelector('link[rel="icon"]');if(fav)fav.href=SNOOPY_IMG;
 document.documentElement.dataset.theme=S.settings.theme;
 initSnow();applySnow();
 if(S.profile)go("home");else onboarding();
+updateAcctBtn();updateSide();
+if(cloudAvailable()&&CLOUD.meta.uid)cloudLoad().catch(e=>setCloudStatus("err",cloudErr(e)));
+document.addEventListener("visibilitychange",()=>{
+ if(!CLOUD.user)return;
+ if(document.visibilityState==="hidden"){if(CLOUD.meta.dirty){clearTimeout(CLOUD.timer);cloudPush(false);}}
+ else if(!CTX&&!$("#modal"))cloudSync("focus");
+});
+window.addEventListener("online",()=>{if(CLOUD.user)cloudSync("online");});
 setTimeout(checkReminder,2500);setInterval(checkReminder,30000);
 </script>
 </body>

@@ -23,7 +23,8 @@ Aplicativo web completo e 100% offline (em um único arquivo HTML) para aprender
   - Método para estudar com séries (com guia especial de *Friends*).
   - **🎧 Estúdio da Música:** player do YouTube (`0.75x`) / Spotify / MP3 + letra inteira com tradução automática lado a lado.
   - Jogo **🎤 Complete a Música** (Malcolm Todd, The Neighbourhood e Taylor Swift) com áudio verso por verso (`🔊` / `🐢`), **🇧🇷 Tradução**, **🔍 Raio-X de cada estrutura** e gerador para colar qualquer refrão.
-- **🗓️ Plano personalizado, metas diárias, lembretes (`.ics` para Google Agenda), tema claro/escuro e acompanhamento visual do progresso.**
+- **☁️ Login com Google & sincronização automática na nuvem:** entre com sua conta Google no site online para continuar com o mesmo XP, trilha, flashcards e exercícios em qualquer navegador, celular ou tablet.
+- **🗓️ Plano personalizado, metas diárias, lembretes (`.ics` para Google Agenda), menu superior responsivo, tema claro/escuro e acompanhamento visual do progresso.**
 
 ## 🚀 Como usar
 
