@@ -269,17 +269,18 @@ th{color:var(--muted);font-weight:600}
   .top-stats .bar,.top-stats .ts-today{display:none}
   .btn-lbl{display:none}
   .acct-btn .btn-lbl{display:inline}
-  .nav{padding:3px 0 4px;scrollbar-width:none}
+  .nav{padding:3px 0 4px;scrollbar-width:none;justify-content:space-between}
   .nav::-webkit-scrollbar{display:none}
-  .nav a{flex-direction:column;gap:0;padding:5px 8px;font-size:.7rem;min-width:58px;text-align:center}
+  .nav a:first-child,.nav a:last-child{margin:0}
+  .nav a{flex:1 1 0;flex-direction:column;gap:0;padding:5px 4px;font-size:.72rem;min-width:54px;text-align:center}
   .nav .ico{font-size:1.15rem}
   .main{padding-top:22px;padding-bottom:70px}
   .page-title h1{font-size:1.5rem}
   .face .word{font-size:1.8rem}
   .snoopy-png{width:104px;height:104px}
 }
-@media (max-width:540px){.logo-txt{display:none}}
-@media (max-width:350px){.acct-btn .btn-lbl{display:none}}
+@media (max-width:540px){.logo-txt{display:none}.side-foot{gap:4px}.icon-btn{padding:5px 7px!important;font-size:.82rem}.acct-btn{padding:5px 9px!important;font-size:.8rem}.top-stats{padding:4px 7px;gap:5px;font-size:.75rem}}
+@media (max-width:380px){.acct-btn .btn-lbl{display:none}}
 /* exercicios */
 .ex-card{cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;display:flex;flex-direction:column;justify-content:space-between}
 .ex-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 26px rgba(185,28,28,.12)}
@@ -312,6 +313,20 @@ th{color:var(--muted);font-weight:600}
 .cando-item:hover{border-color:var(--primary)}
 .cando-item.on{background:var(--ok-soft);border-color:var(--ok)}
 .cando-item input{width:18px;height:18px;margin-top:2px;accent-color:var(--ok);flex-shrink:0}
+/* sub-abas limpas e blocos recolhiveis nas aulas */
+.seg-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:16px;background:var(--card2);border:1.5px solid var(--border);margin-bottom:18px;max-width:100%}
+.seg-tabs button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:11px;font-weight:700;font-size:.92rem;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.seg-tabs button:hover{color:var(--text);background:rgba(255,255,255,.45)}
+.seg-tabs button.on{background:var(--card);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme=dark] .seg-tabs button:hover{background:rgba(255,255,255,.06)}
+.nav-badge{font-size:.72rem;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--primary);color:#fff}
+.icon-btn.active{background:var(--primary-soft)!important;color:var(--primary)!important;border-color:rgba(214,40,40,.3)!important}
+details.acc{border:1.5px solid var(--border);border-radius:16px;background:var(--card);margin-top:12px;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"▾";font-size:1.05rem;color:var(--muted);transition:transform .2s}
+details.acc[open]>summary::after{transform:rotate(180deg)}
+details.acc>.acc-body{padding:14px 16px}
 </style>
 </head>
 <body>
@@ -323,21 +338,17 @@ th{color:var(--muted);font-weight:600}
       <div class="logo-txt">Fluência 2027<small>🎄 Projeto Natal do Snoopy</small></div>
     </div>
     <nav class="nav">
-      <a data-v="home" onclick="go('home')"><span class="ico">🏠</span><span>Início</span></a>
-      <a data-v="trail" onclick="go('trail')"><span class="ico">🧗</span><span>Trilha</span></a>
-      <a data-v="theory" onclick="go('theory')"><span class="ico">📚</span><span>Teoria</span></a>
-      <a data-v="exercises" onclick="go('exercises')"><span class="ico">📝</span><span>Exercícios</span></a>
+      <a data-v="home" onclick="go('home')"><span class="ico">🏠</span><span>Hoje</span></a>
+      <a data-v="learn" onclick="go('learn')"><span class="ico">📚</span><span>Aprender</span></a>
+      <a data-v="practice" onclick="go('practice')"><span class="ico">✍️</span><span>Praticar</span></a>
       <a data-v="immerse" onclick="go('immerse')"><span class="ico">🎬</span><span>Imersão</span></a>
-      <a data-v="plan" onclick="go('plan')"><span class="ico">🗓️</span><span>Plano</span></a>
-      <a data-v="cards" onclick="go('cards')"><span class="ico">🃏</span><span>Cards</span></a>
-      <a data-v="practice" onclick="go('practice')"><span class="ico">🏋️</span><span>Praticar</span></a>
-      <a data-v="progress" onclick="go('progress')"><span class="ico">📈</span><span>Progresso</span></a>
-      <a data-v="settings" onclick="go('settings')"><span class="ico">⚙️</span><span>Ajustes</span></a>
+      <a data-v="journey" onclick="go('journey')"><span class="ico">🗺️</span><span>Jornada</span></a>
     </nav>
     <div class="side-foot">
       <div class="top-stats" id="sideStats"></div>
-      <button class="btn sm icon-btn" onclick="toggleTheme()" title="Modo noite">🌙<span class="btn-lbl"> Noite</span></button>
-      <button class="btn sm icon-btn" id="snowBtn" onclick="toggleSnow()" title="Ligar/desligar neve">❄️<span class="btn-lbl"> Neve</span></button>
+      <button class="btn sm icon-btn" onclick="toggleTheme()" title="Modo noite">🌙</button>
+      <button class="btn sm icon-btn" id="snowBtn" onclick="toggleSnow()" title="Ligar/desligar neve">❄️</button>
+      <button class="btn sm icon-btn" id="gearBtn" onclick="go('settings')" title="Ajustes e plano">⚙️</button>
       <button class="btn sm acct-btn" id="acctBtn" onclick="openAccount()" title="Entrar e sincronizar">☁️<span class="btn-lbl"> Entrar</span></button>
     </div>
   </header>
@@ -3793,17 +3804,32 @@ function lvChip(id){return LEVEL[id]?`<span class="chip" style="background:${LEV
 function updateSide(){const el=$("#sideStats");if(!el)return;if(!S.profile){el.style.display="none";return;}el.style.display="";el.innerHTML=`<b title="XP total">⭐ ${S.xp}</b><b title="Dias seguidos">🔥 ${streak()}</b><span class="ts-today muted" title="Meta de hoje">${todayXP()}/${goal()}</span><div class="bar" title="Meta de hoje: ${todayXP()} de ${goal()} XP"><div style="width:${Math.min(100,todayXP()/goal()*100)}%"></div></div>`;}
 function toggleTheme(){S.settings.theme=S.settings.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.settings.theme;save();}
 function initSnow(){const box=$("#snow");if(!box||box.childElementCount)return;const glyphs=["❄","❅","❆","✦"];box.innerHTML=[...Array(38)].map((_,i)=>{const left=(i*2.65+Math.random()*2.5)%99,dur=8+Math.random()*10,del=-Math.random()*18,sz=13+Math.random()*11,dr=((Math.random()-.5)*70).toFixed(0);return `<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;--drift:${dr}px">${glyphs[i%glyphs.length]}</span>`;}).join("");}
-function applySnow(){const on=S.settings.snow!==false;document.body.classList.toggle("no-snow",!on);const b=$("#snowBtn");if(b)b.innerHTML=on?`❄️<span class="btn-lbl"> Neve</span>`:`🚫<span class="btn-lbl"> Sem neve</span>`;}
+function applySnow(){const on=S.settings.snow!==false;document.body.classList.toggle("no-snow",!on);const b=$("#snowBtn");if(b){b.textContent=on?"❄️":"🚫";b.title=on?"Desligar neve":"Ligar neve";}}
 function toggleSnow(){S.settings.snow=S.settings.snow===false;applySnow();save();}
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
 
 /* ============================= NAVEGAÇÃO ============================ */
-let CTX=null;
-const VIEWS={home:renderHome,trail:renderTrail,theory:renderTheory,exercises:renderExercises,immerse:renderImmerse,plan:renderPlan,cards:renderCards,practice:renderPractice,progress:renderProgress,settings:renderSettings};
-function go(v){stopAll();closeModal();if(!S.profile)return onboarding();CTX=null;$$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));VIEWS[v]();ON_VIEW=v;updateSide();window.scrollTo(0,0);const na=$(`.nav a[data-v="${v}"]`);if(na)na.scrollIntoView({block:"nearest",inline:"nearest"});}
+let CTX=null,LEARN_TAB="trail",LEARN_LV=null,PRAC_TAB="exercises",JOURNEY_TAB="progress";
+const VIEWS={home:renderHome,learn:renderLearn,practice:renderPracticeHub,immerse:renderImmerse,journey:renderJourney,settings:renderSettings};
+function setNav(v){
+ $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));
+ const g=$("#gearBtn");if(g)g.classList.toggle("active",v==="settings");
+}
+function go(v){
+ stopAll();closeModal();if(!S.profile)return onboarding();CTX=null;
+ if(v==="trail"){LEARN_TAB="trail";v="learn";}
+ else if(v==="theory"){LEARN_TAB=(THEORY_TAB==="lessons"?"lessons":"guides");v="learn";}
+ else if(v==="exercises"){PRAC_TAB="exercises";v="practice";}
+ else if(v==="cards"){PRAC_TAB="cards";v="practice";}
+ else if(v==="plan"){JOURNEY_TAB=(PLAN_TAB==="roadmap"?"roadmap":"plan");v="journey";}
+ else if(v==="progress"){JOURNEY_TAB="progress";v="journey";}
+ setNav(v);
+ (VIEWS[v]||renderHome)();
+ ON_VIEW=v;updateSide();window.scrollTo(0,0);
+}
 function backFrom(){stopAll();if(CTX&&CTX.back)CTX.back();else go("home");}
 
-/* =============================== INÍCIO ============================== */
+/* =============================== HOJE (INÍCIO) ============================== */
 function renderHome(){
  const p=S.profile,st=cardStats(),ps=planStatus(),tp=weekPlan()[0],xp=todayXP(),g=goal();
  const ph=PHRASES[dayOfYear()%PHRASES.length],cl=currentLevel(),nxt=queue()[0],hr=new Date().getHours();
@@ -3812,45 +3838,62 @@ function renderHome(){
  const taskRow=(it,done)=>`<div class="task ${done?"done":""}"><div class="ic">${done?"✅":SKILLS[it.k].e}</div><div class="grow"><b>${SKILLS[it.k].n}</b><div class="small muted">${it.u.icon} ${it.u.level} · ${esc(it.u.title)} · ~${SKILLS[it.k].min} min</div></div>${done?"":`<button class="btn sm primary" onclick="startActivity('${it.u.id}','${it.k}',()=>go('home'))">Começar</button>`}</div>`;
  let todayHtml=`<div class="task ${cardsDone?"done":""}"><div class="ic">${cardsDone?"✅":"🃏"}</div><div class="grow"><b>Revisar flashcards</b><div class="small muted">${cardsToday?cardsToday+" card(s) esperando você · ~5 min":"Tudo revisado por hoje 🎉"}</div></div>${cardsToday?`<button class="btn sm" onclick="go('cards')">Revisar</button>`:""}</div>`;
  todayHtml+=tp.done.map(it=>taskRow(it,true)).join("");
- if(tp.study)todayHtml+=tp.items.map(it=>taskRow(it,false)).join("")||(tp.done.length?`<div class="fb ok">🎉 Plano de hoje concluído! Quer ir além? Faça mais uma atividade ou pratique livremente.</div>`:"");
- else todayHtml+=`<div class="fb warn">😴 Hoje é dia de descanso no seu plano. Se quiser, revise alguns flashcards. Descansar também faz parte!</div>`;
+ if(tp.study)todayHtml+=tp.items.map(it=>taskRow(it,false)).join("")||(tp.done.length?`<div class="fb ok">🎉 Plano de hoje concluído! Quer ir além? Explore Exercícios ou Imersão.</div>`:"");
+ else todayHtml+=`<div class="fb warn">😴 Hoje é dia de descanso no seu plano. Se quiser, revise alguns flashcards!</div>`;
  const lp=levelProgress(cl);
  main(`<div class="card hero fade"><div class="row between"><div class="snoopy-hero" style="flex:1;min-width:260px">${SNOOPY_HERO()}<div style="flex:1;min-width:210px"><div style="opacity:.9">🎄 ${hi},</div><h1 style="font-size:2.05rem;margin:0">${esc(p.name)}! ✨</h1><div class="mt1" style="opacity:.96">💬 Frase do dia: <b>“${esc(ph[0])}”</b> ${sayBtn(ph[0],"🔊","white")}<div class="small" style="opacity:.85">${esc(ph[1])}</div></div></div></div><div class="center"><div class="lvbadge" style="background:rgba(255,255,255,.22);width:74px;height:74px;font-size:1.5rem;margin:auto">${cl}</div><div class="small mt1">${LEVEL[cl].name}</div><div class="bar mt1" style="background:rgba(255,255,255,.25);width:120px"><div style="width:${lp*100}%;background:#fff"></div></div><div class="tiny" style="opacity:.88">${Math.round(lp*100)}% do nível</div></div></div></div>
  ${reminderDue()?`<div class="fb warn mt">⏰ Já passou do seu horário de estudo (${p.reminder}) e faltam <b>${g-xp} XP</b> para a meta de hoje. Que tal 10 minutinhos agora?</div>`:""}
- <div class="grid g4 mt">
-  <div class="card center fade">${ring(xp/g*100,116,12,`${xp}/${g}`,"XP hoje")}<div class="small muted mt1">${xp>=g?"Meta batida! 🎉":"Meta diária"}</div></div>
-  <div class="card stat center fade"><div style="font-size:2.4rem">🔥</div><div class="v">${streak()}</div><div class="l">dia(s) seguidos · recorde ${S.bestStreak}</div></div>
-  <div class="card stat center fade unit" onclick="go('cards')"><div style="font-size:2.4rem">🃏</div><div class="v">${cardsToday}</div><div class="l">flashcards para hoje</div></div>
-  <div class="card stat center fade unit" onclick="go('plan')"><div style="font-size:2.4rem">${ps.diff<0?"⚠️":"✅"}</div><div class="v vs">${ps.diff<0?ps.behind+" atividade(s) atrasada(s)":ps.diff>=baseTasks()?"Adiantado(a) 🚀":"Em dia"}</div><div class="l">status do plano</div></div>
+ <div class="card mt fade" style="border-left:5px solid var(--primary)">
+  ${nxt?`<div class="row between"><div class="row" style="flex:1;min-width:240px;flex-wrap:nowrap"><div style="font-size:2.8rem">${nxt.u.icon}</div><div style="flex:1;min-width:0"><div class="tiny muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">🎯 Seu próximo passo agora</div><div class="mt1">${lvChip(nxt.u.level)} <b>${esc(nxt.u.title)}</b> <span class="muted small">· ${esc(nxt.u.pt)}</span></div><div class="bar mt1" style="max-width:340px"><div style="width:${unitProgress(nxt.u)*100}%"></div></div></div></div><div class="row"><button class="btn primary" onclick="startActivity('${nxt.u.id}','${nxt.k}',()=>go('home'))">▶ ${SKILLS[nxt.k].e} ${SKILLS[nxt.k].n}</button><button class="btn" onclick="openUnit('${nxt.u.id}')">Ver aula</button>${cardsToday?`<button class="btn" onclick="go('cards')">🃏 ${cardsToday} card(s)</button>`:""}</div></div>`:`<div class="row between"><div><h3 style="margin:0">🏆 Trilha concluída!</h3><div class="small muted mt1">Continue mantendo a fluência com flashcards, exercícios e imersão.</div></div><button class="btn primary" onclick="go('practice')">✍️ Praticar agora</button></div>`}
  </div>
- <div class="card mt fade"><div class="row between"><div><h3 style="margin:0">🎯 Projeto Fluência 2027 · Visão Geral</h3><div class="small muted mt1">${ALL_UNITS.filter(u=>unitDone(u)===7).length} de ${ALL_UNITS.length} unidades completas · ${st.total} palavras nos flashcards · 🎸 ${daysToLolla()} dias para o Lolla (21/03)</div></div><div class="row"><button class="btn sm primary" onclick="go('exercises')">📝 Exercícios</button><button class="btn sm" onclick="openRoadmap()">🗺️ Roteiro Real</button><button class="btn sm" onclick="openA1Vocab()">📖 Palavras A1</button><button class="btn sm" onclick="openA1Exam()">🎓 Prova A1</button><button class="btn sm" onclick="go('immerse')">🎤 Músicas</button></div></div><div class="bar mt1"><div style="width:${Math.round(ALL_UNITS.reduce((a,u)=>a+unitDone(u),0)/(ALL_UNITS.length*7)*100)}%"></div></div></div>
+ <div class="grid g3 mt">
+  <div class="card center fade">${ring(xp/g*100,108,11,`${xp}/${g}`,"XP hoje")}<div class="small muted mt1">${xp>=g?"Meta batida! 🎉":"Meta diária"}</div></div>
+  <div class="card stat center fade"><div style="font-size:2.2rem">🔥</div><div class="v">${streak()}</div><div class="l">dia(s) seguidos · recorde ${S.bestStreak}</div></div>
+  <div class="card stat center fade unit" onclick="JOURNEY_TAB='plan';go('journey')"><div style="font-size:2.2rem">${ps.diff<0?"⚠️":"✅"}</div><div class="v vs">${ps.diff<0?ps.behind+" atividade(s) atrasada(s)":ps.diff>=baseTasks()?"Adiantado(a) 🚀":"Em dia"}</div><div class="l">status do plano</div></div>
+ </div>
  <div class="grid g2 mt">
-  <div class="card fade"><div class="row between"><h3>📋 Plano de hoje</h3><span class="chip">${tp.done.length}/${tp.study?tp.done.length+tp.items.length:0} atividades</span></div>${todayHtml}</div>
-  <div class="card fade"><h3>🧭 Continue sua trilha</h3>${nxt?`<div class="row mt1" style="flex-wrap:nowrap"><div style="font-size:2.6rem">${nxt.u.icon}</div><div style="flex:1;min-width:0">${lvChip(nxt.u.level)} <b>${esc(nxt.u.title)}</b><div class="small muted">${esc(nxt.u.pt)}</div><div class="bar mt1"><div style="width:${unitProgress(nxt.u)*100}%"></div></div></div></div><div class="row mt"><button class="btn primary" onclick="startActivity('${nxt.u.id}','${nxt.k}',()=>go('home'))">▶ ${SKILLS[nxt.k].e} ${SKILLS[nxt.k].n}</button><button class="btn" onclick="openUnit('${nxt.u.id}')">Ver unidade</button></div>`:`<div class="empty"><div class="e">🏆</div>Você concluiu toda a trilha! Continue revisando com flashcards e treinos livres.</div>`}
-   <h3 class="mt2">📆 Esta semana</h3>${weekMini()}</div>
+  <div class="card fade"><div class="row between"><h3>📋 Checklist de hoje</h3><span class="chip">${tp.done.length}/${tp.study?tp.done.length+tp.items.length:0} atividades</span></div>${todayHtml}</div>
+  <div class="card fade"><div class="row between"><h3>📆 Sua semana</h3><button class="btn sm ghost" onclick="JOURNEY_TAB='progress';go('journey')">Ver progresso →</button></div>${weekMini()}<div class="row mt2"><button class="btn sm" style="flex:1" onclick="go('exercises')">📝 Exercícios livres</button><button class="btn sm" style="flex:1" onclick="go('immerse')">🎸 Músicas · Lolla em ${daysToLolla()}d</button></div></div>
  </div>`);
 }
 function weekMini(){const now=new Date(),mon=addDays(now,-((now.getDay()+6)%7)),g=goal();return `<div class="mini">${[...Array(7)].map((_,i)=>{const d=addDays(mon,i),x=S.days[dkey(d)]?.xp||0,isT=dkey(d)===today();return `<div class="mcol" title="${x} XP"><div class="mbar"><div style="height:${Math.min(100,x/g*100)}%;${x>=g?"":"opacity:.55"}"></div></div><div class="tiny" style="${isT?"font-weight:800;color:var(--primary)":"color:var(--muted)"}">${WD[d.getDay()]}</div></div>`;}).join("")}</div>`;}
 
-/* =============================== TRILHA ============================== */
-function renderTrail(){
+/* ============================= APRENDER ============================= */
+function learnBar(){
+ return `<div class="seg-tabs">
+  <button class="${LEARN_TAB==="trail"?"on":""}" onclick="LEARN_TAB='trail';renderLearn()">🧗 Trilha do Curso</button>
+  <button class="${LEARN_TAB==="guides"?"on":""}" onclick="LEARN_TAB='guides';if(THEORY_TAB==='lessons')THEORY_TAB='vocab_a1';renderLearn()">📖 Vocabulário & Guias</button>
+  <button class="${LEARN_TAB==="lessons"?"on":""}" onclick="LEARN_TAB='lessons';THEORY_TAB='lessons';renderLearn()">📘 Índice de Aulas (${ALL_UNITS.length})</button>
+ </div>`;
+}
+function renderLearn(){
+ setNav("learn");
+ if(LEARN_TAB==="trail")return renderTrail();
+ if(LEARN_TAB==="lessons"){THEORY_TAB="lessons";return renderTheory();}
+ if(THEORY_TAB==="lessons")THEORY_TAB="vocab_a1";
+ return renderTheory();
+}
+function renderTrail(lv){
+ if(lv)LEARN_LV=lv;else if(!LEARN_LV)LEARN_LV=currentLevel();
  const a1VocabTotal=A1_CORE_VOCAB.reduce((a,c)=>a+c.words.length,0);
  const ex=S.a1Exam;
- const a1Extras=`<div class="card mt fade" style="border-left:5px solid #22c55e"><div class="row between"><div><span class="ex-tag g">🌟 Módulo A1 Aprofundado</span><h3 style="margin:6px 0 2px">Construa uma base de verdade do zero!</h3><p class="small muted" style="margin:0">Todas as 9 unidades do A1 têm <b>aulas completas, diálogos reais comentados, 20 palavras + leituras longas</b> — além do banco de ${a1VocabTotal} palavras, Prova Oficial A1 e Roteiro Real de Fluência.</p></div><div class="row"><button class="btn sm" onclick="openA1Vocab()">📖 ${a1VocabTotal} Palavras A1</button><button class="btn sm" onclick="openRoadmap()">🗺️ Roteiro Real</button><button class="btn sm primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:ex?`🎓 Refazer Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div></div></div>`;
- main(`<div class="page-title"><div><h1>🧗 Trilha</h1><p class="muted">Do A1 ao C2, seguindo o CEFR (Quadro Europeu Comum de Referência), o padrão internacional de níveis. Cada unidade tem 7 atividades.</p></div></div>
- ${LEVELS.map(l=>{const un=levelUnlocked(l.id),pr=levelProgress(l.id);return `<div class="levelhead"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1;min-width:200px"><h2 style="margin:0">${l.name} ${un?"":"🔒"}</h2><div class="muted small">${esc(l.desc)}</div></div><div style="min-width:150px"><div class="small muted right">${Math.round(pr*100)}%</div><div class="bar"><div style="width:${pr*100}%;background:${l.color}"></div></div></div></div>
- <div class="grid g3">${l.units.map(u=>{const dn=unitDone(u);return `<div class="card unit fade ${un?"":"locked"} ${dn===7?"done":""}" onclick="openUnit('${u.id}')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">Profunda</span>':""}${dn===7?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Completa</span>':`<span class="chip">${dn}/7</span>`}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)}</h3><div class="small muted">${esc(u.pt)}</div><div class="dots">${skillsOrder().map(k=>`<span class="${S.done[u.id+":"+k]?"on":""}" title="${SKILLS[k].n}"></span>`).join("")}</div></div>`;}).join("")}</div>
+ const shown=LEARN_LV==="ALL"?LEVELS:LEVELS.filter(l=>l.id===LEARN_LV);
+ const a1Extras=`<div class="card mt fade" style="border-left:5px solid #22c55e"><div class="row between"><div><span class="ex-tag g">🌟 Base A1 Completa</span><h3 style="margin:6px 0 2px">Pronto(a) para validar seu nível A1?</h3><p class="small muted" style="margin:0">Todas as 9 unidades têm aula passo a passo, diálogos comentados e drills. Complete com as ${a1VocabTotal} palavras essenciais e a Prova Oficial!</p></div><div class="row"><button class="btn sm" onclick="openA1Vocab()">📖 ${a1VocabTotal} Palavras A1</button><button class="btn sm primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:ex?`🎓 Refazer Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div></div></div>`;
+ main(`<div class="page-title"><div><h1>📚 Aprender</h1><p class="muted">Sua trilha passo a passo do A1 ao C2, aulas aprofundadas e guias de vocabulário e pronúncia.</p></div></div>${learnBar()}
+ <div class="t-tabs">${[...LV,"ALL"].map(id=>{const un=id==="ALL"||levelUnlocked(id);return `<button class="btn sm ${LEARN_LV===id?"primary":""}" onclick="renderTrail('${id}')">${id==="ALL"?"✨ Ver todos":`${id} · ${LEVEL[id].name}${un?"":" 🔒"}`}</button>`;}).join("")}</div>
+ ${shown.map(l=>{const un=levelUnlocked(l.id),pr=levelProgress(l.id);return `<div class="levelhead" style="margin-top:14px"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1;min-width:200px"><h2 style="margin:0">${l.name} ${un?"":"🔒"}</h2><div class="muted small">${esc(l.desc)}</div></div><div style="min-width:150px"><div class="small muted right">${Math.round(pr*100)}% concluído</div><div class="bar"><div style="width:${pr*100}%;background:${l.color}"></div></div></div></div>
+ <div class="grid ex-g3">${l.units.map(u=>{const dn=unitDone(u);return `<div class="card unit fade ${un?"":"locked"} ${dn===7?"done":""}" onclick="openUnit('${u.id}')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">Profunda</span>':""}${dn===7?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Completa</span>':`<span class="chip">${dn}/7</span>`}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)}</h3><div class="small muted">${esc(u.pt)}</div><div class="dots">${skillsOrder().map(k=>`<span class="${S.done[u.id+":"+k]?"on":""}" title="${SKILLS[k].n}"></span>`).join("")}</div></div>`;}).join("")}</div>
  ${l.id==="A1"?a1Extras:""}
- ${un?"":`<p class="small muted mt1">🔒 Libera quando você completar 70% do nível ${LV[LV.indexOf(l.id)-1]}.</p>`}`;}).join("")}`);
+ ${un?"":`<p class="small muted mt1">🔒 Libera na Trilha quando você completar 70% do nível ${LV[LV.indexOf(l.id)-1]}. (Você já pode ler a teoria livremente em <b>📘 Índice de Aulas</b>!)</p>`}`;}).join("")}`);
 }
 function openUnit(id){
  stopAll();closeModal();const u=UNIT[id];if(!levelUnlocked(u.level))return toast(`🔒 Complete 70% do nível ${LV[LV.indexOf(u.level)-1]} para liberar este nível.`,"warn");
- CTX=null;$$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="trail"));
+ CTX=null;setNav("learn");
  const order=skillsOrder(),nxt=order.find(k=>!S.done[id+":"+k]);
- main(`<div class="act-head fade"><button class="btn ghost" onclick="go('trail')">← Trilha</button></div>
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('trail')">← Voltar à Trilha</button></div>
  <div class="card fade" style="border-top:6px solid ${u.color}"><div class="row" style="align-items:center"><div style="font-size:3.2rem">${u.icon}</div><div style="flex:1;min-width:200px"><span class="chip" style="background:${u.color};color:#fff">${u.level} · ${LEVEL[u.level].name}</span><h1 style="margin:6px 0 0">${esc(u.title)}</h1><div class="muted">${esc(u.pt)}</div></div><div>${ring(unitProgress(u)*100,96,10)}</div></div>
- <div class="example mt"><b>📐 Gramática:</b> ${esc(u.grammar.title)}<br><b>🧩 Palavras:</b> ${u.vocab.map(w=>esc(w[0])).join(", ")}</div>${videoBox(id)}
- ${nxt?`<div class="row mt"><button class="btn primary" onclick="startActivity('${id}','${nxt}')">▶ Continuar: ${SKILLS[nxt].e} ${SKILLS[nxt].n}</button><button class="btn" onclick="openTheory('${id}','unit')">📚 Estudar teoria completa</button></div>`:`<div class="fb ok mt">🏆 Unidade completa! Você pode refazer qualquer atividade ou revisar a teoria.</div><button class="btn mt1" onclick="openTheory('${id}','unit')">📚 Revisar teoria completa</button>`}</div>
+ <div class="example mt"><b>📐 Gramática:</b> ${esc(u.grammar.title)}<br><b>🧩 Palavras (${u.vocab.length}):</b> ${u.vocab.slice(0,12).map(w=>esc(w[0])).join(", ")}${u.vocab.length>12?` <span class="muted">e mais ${u.vocab.length-12}...</span>`:""}</div>${videoBox(id)}
+ ${nxt?`<div class="row mt"><button class="btn primary" onclick="startActivity('${id}','${nxt}')">▶ Continuar: ${SKILLS[nxt].e} ${SKILLS[nxt].n}</button><button class="btn" onclick="openTheory('${id}','unit')">📚 Estudar aula completa</button></div>`:`<div class="fb ok mt">🏆 Unidade completa! Você pode refazer qualquer atividade ou revisar a aula.</div><button class="btn mt1" onclick="openTheory('${id}','unit')">📚 Revisar aula completa</button>`}</div>
  <div class="grid g3 mt">${order.map((k,i)=>{const d=S.done[id+":"+k];return `<div class="card unit fade ${d?"done":""}" onclick="startActivity('${id}','${k}')"><div class="row between"><span style="font-size:1.9rem">${SKILLS[k].e}</span>${d?`<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ ${Math.round(d.score*100)}%</span>`:`<span class="chip">${i+1}</span>`}</div><h3 class="mt1" style="margin-bottom:2px">${SKILLS[k].n}</h3><div class="small muted">${SKILL_DESC[k]}</div><div class="tiny muted mt1">⏱️ ~${SKILLS[k].min} min · até 20 XP</div></div>`;}).join("")}</div>`);
  window.scrollTo(0,0);
 }
@@ -3883,36 +3926,32 @@ function toggleDrill(btn){const box=btn.closest(".drill-box");if(!box)return;box
 function theoryBody(u){
  const th=THEORY[u.id],g=u.grammar,deep=A1_DEEP[u.id];
  const allEx=[...g.ex,...(th?.extra||[])];
- const deepSections=deep?.sections?.length?`<div class="theory-sec"><h4>📖 Aula Completa Passo a Passo <span class="ex-tag g">Base A1 Profunda</span></h4>${deep.sections.map(s=>`<div class="deep-sec"><h5>${esc(s[0])}</h5><div class="gram">${s[1]}</div></div>`).join("")}</div>`:"";
+ const deepSections=deep?.sections?.length?`<details class="acc" open><summary>📖 Aula Completa Passo a Passo <span class="ex-tag g">Base A1</span></summary><div class="acc-body">${deep.sections.map(s=>`<div class="deep-sec"><h5>${esc(s[0])}</h5><div class="gram">${s[1]}</div></div>`).join("")}</div></details>`:"";
  let dlgHtml="";
  if(deep?.dialogue){
   const dg=deep.dialogue,fullAudio=dg.lines.map(l=>l[1]).join(" ");
-  dlgHtml=`<div class="theory-sec"><h4>💬 Diálogo Real Comentado — ${esc(dg.title)}</h4><p class="small muted" style="margin:2px 0 8px">${esc(dg.context)}</p><div class="dlg-box"><div class="row between"><div class="row"><button class="btn sm primary" data-say="${esc(fullAudio)}">🔊 Ouvir diálogo inteiro</button><button class="btn sm" data-say="${esc(fullAudio)}" data-rate="0.72">🐢 Devagar</button></div><button class="btn sm ghost" onclick="toggleDlgPt(this)">🙈 Esconder traduções</button></div>${dg.lines.map(l=>`<div class="dlg-line"><div class="row between" style="flex-wrap:nowrap"><div><span class="dlg-spk">${esc(l[0])}</span><b>${esc(l[1])}</b></div>${sayBtn(l[1])}</div><div class="dlg-pt small muted mt1">🇧🇷 ${esc(l[2])}</div><div class="tiny mt1" style="color:var(--pine)">💡 ${esc(l[3])}</div></div>`).join("")}</div></div>`;
+  dlgHtml=`<details class="acc" open><summary>💬 Diálogo Real Comentado — ${esc(dg.title)}</summary><div class="acc-body"><p class="small muted" style="margin:0 0 8px">${esc(dg.context)}</p><div class="dlg-box" style="margin:0"><div class="row between"><div class="row"><button class="btn sm primary" data-say="${esc(fullAudio)}">🔊 Ouvir diálogo inteiro</button><button class="btn sm" data-say="${esc(fullAudio)}" data-rate="0.72">🐢 Devagar</button></div><button class="btn sm ghost" onclick="toggleDlgPt(this)">🙈 Esconder traduções</button></div>${dg.lines.map(l=>`<div class="dlg-line"><div class="row between" style="flex-wrap:nowrap"><div><span class="dlg-spk">${esc(l[0])}</span><b>${esc(l[1])}</b></div>${sayBtn(l[1])}</div><div class="dlg-pt small muted mt1">🇧🇷 ${esc(l[2])}</div><div class="tiny mt1" style="color:var(--pine)">💡 ${esc(l[3])}</div></div>`).join("")}</div></div></details>`;
  }
- const drillsHtml=deep?.drills?.length?`<div class="theory-sec"><h4>🔄 Treino Mental Guiado (pense antes de revelar!)</h4><p class="small muted" style="margin:2px 0 8px">Tente montar a resposta em voz alta primeiro, depois clique em <b>Conferir resposta</b>.</p>${deep.drills.map((dr,idx)=>`<div class="drill-box"><div class="row between"><div><b>${idx+1}.</b> ${esc(dr[0])}</div><button class="btn sm" onclick="toggleDrill(this)">👁️ Conferir resposta</button></div><div class="drill-ans"><div class="row between" style="flex-wrap:nowrap"><span style="color:var(--ok);font-weight:700">✅ ${esc(dr[1])}</span>${sayBtn(dr[1])}</div><div class="small muted mt1">💡 ${esc(dr[2])}</div></div></div>`).join("")}</div>`:"";
+ const drillsHtml=deep?.drills?.length?`<details class="acc"><summary>🔄 Treino Mental Guiado (${deep.drills.length} drills)</summary><div class="acc-body"><p class="small muted" style="margin:0 0 8px">Tente montar a resposta em voz alta primeiro, depois clique em <b>Conferir resposta</b>.</p>${deep.drills.map((dr,idx)=>`<div class="drill-box"><div class="row between"><div><b>${idx+1}.</b> ${esc(dr[0])}</div><button class="btn sm" onclick="toggleDrill(this)">👁️ Conferir resposta</button></div><div class="drill-ans"><div class="row between" style="flex-wrap:nowrap"><span style="color:var(--ok);font-weight:700">✅ ${esc(dr[1])}</span>${sayBtn(dr[1])}</div><div class="small muted mt1">💡 ${esc(dr[2])}</div></div></div>`).join("")}</div></details>`:"";
+ const tableAndPts=(th?.table||th?.points?.length)?`<details class="acc" ${deep?"":"open"}><summary>📊 Tabela de Estrutura & Regras Essenciais</summary><div class="acc-body">${th?.table?`<div style="overflow-x:auto"><table class="t-table"><thead><tr>${th.table.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${th.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${th?.points?.length?`<ul class="gram mt">${th.points.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}</div></details>`:"";
+ const mistAndPron=(th?.mistakes?.length||th?.pron)?`<details class="acc"><summary>⚠️ Erros Comuns de Brasileiros & 🗣️ Pronúncia</summary><div class="acc-body">${th?.mistakes?.length?th.mistakes.map(m=>`<div class="mistake"><div>❌ <span class="bad-t">${esc(m[0])}</span> &nbsp;→&nbsp; ✅ <span class="ok-t">${esc(m[1])}</span> ${sayBtn(m[1])}</div><div class="small muted">${esc(m[2])}</div></div>`).join(""):""}${th?.pron?`<div class="pron-box mt"><div>💡 ${esc(th.pron.tip)}</div><div class="mt1">${th.pron.items.map(it=>`<div class="row between small mt1" style="flex-wrap:nowrap"><span><b>${esc(it[0])}</b> — <span class="muted">${esc(it[1])}</span></span>${sayBtn(it[0])}</div>`).join("")}</div></div>`:""}</div></details>`:"";
  return `<div class="theory-sec"><h3>📘 ${esc(g.title)} ${deep?'<span class="ex-tag g" style="vertical-align:middle">🌟 Aula Completa</span>':""}</h3>${th?`<p class="muted" style="margin:4px 0 12px">${esc(th.summary)}</p>`:""}${videoBox(u.id)}${deep?"":`<div class="gram">${g.html}</div>`}</div>
- ${deepSections}
- ${th?.table?`<div class="theory-sec"><h4>📊 Tabela de estrutura</h4><div style="overflow-x:auto"><table class="t-table"><thead><tr>${th.table.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${th.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
- ${th?.points?.length?`<div class="theory-sec"><h4>🧠 Regras essenciais passo a passo</h4><ul class="gram">${th.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>`:""}
- ${th?.mistakes?.length?`<div class="theory-sec"><h4>⚠️ Erros comuns de brasileiros (evite!)</h4>${th.mistakes.map(m=>`<div class="mistake"><div>❌ <span class="bad-t">${esc(m[0])}</span> &nbsp;→&nbsp; ✅ <span class="ok-t">${esc(m[1])}</span> ${sayBtn(m[1])}</div><div class="small muted">${esc(m[2])}</div></div>`).join("")}</div>`:""}
- ${th?.pron?`<div class="theory-sec"><h4>🗣️ Pronúncia e fala natural</h4><div class="pron-box"><div>💡 ${esc(th.pron.tip)}</div><div class="mt1">${th.pron.items.map(it=>`<div class="row between small mt1" style="flex-wrap:nowrap"><span><b>${esc(it[0])}</b> — <span class="muted">${esc(it[1])}</span></span>${sayBtn(it[0])}</div>`).join("")}</div></div></div>`:""}
- ${dlgHtml}
- ${drillsHtml}
- <div class="theory-sec"><h4>💬 Exemplos com áudio (clique em 🔊 e repita em voz alta)</h4>${allEx.map(e=>`<div class="example row between" style="flex-wrap:nowrap"><div><b>${esc(e[0])}</b><div class="muted small">${esc(e[1])}</div></div>${sayBtn(e[0])}</div>`).join("")}</div>
- <div class="tiny muted mt">📖 Conteúdo alinhado às referências do CEFR (British Council LearnEnglish e Cambridge Grammar).</div>`;
+ ${deepSections}${dlgHtml}${tableAndPts}${mistAndPron}${drillsHtml}
+ <details class="acc" ${deep?"":"open"}><summary>🔊 Exemplos com Áudio (${allEx.length} frases)</summary><div class="acc-body">${allEx.map(e=>`<div class="example row between" style="flex-wrap:nowrap"><div><b>${esc(e[0])}</b><div class="muted small">${esc(e[1])}</div></div>${sayBtn(e[0])}</div>`).join("")}</div></details>
+ <div class="tiny muted mt">📖 Conteúdo alinhado ao CEFR (British Council LearnEnglish e Cambridge Grammar). Clique em qualquer bloco acima para abrir ou recolher!</div>`;
 }
 function peekTheory(uid){const u=UNIT[uid];if(!u)return;openModal(`<div><div class="row" style="margin-bottom:8px">${lvChip(u.level)} <b>${u.icon} ${esc(u.title)}</b> <span class="muted small">· ${esc(u.pt)}</span></div>${theoryBody(u)}</div>`);}
 function openTheory(uid,from="theory"){
  stopAll();closeModal();const u=UNIT[uid];if(!u)return;
- $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===(from==="unit"?"trail":"theory")));
+ setNav("learn");
  updateSide();
  const unlocked=levelUnlocked(u.level);
- main(`<div class="act-head fade"><button class="btn ghost" onclick="${from==="unit"?`openUnit('${uid}')`:"go('theory')"}">← ${from==="unit"?"Voltar à unidade":"Biblioteca de Teoria"}</button><div><div class="muted small">${lvChip(u.level)} ${LEVEL[u.level].name}</div><h2 style="margin:4px 0 0">${u.icon} ${esc(u.title)} — ${esc(u.pt)}</h2></div></div>
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="${from==="unit"?`openUnit('${uid}')`:"LEARN_TAB='lessons';go('learn')"}">← ${from==="unit"?"Voltar à unidade":"Voltar às Aulas"}</button><div><div class="muted small">${lvChip(u.level)} ${LEVEL[u.level].name}</div><h2 style="margin:4px 0 0">${u.icon} ${esc(u.title)} — ${esc(u.pt)}</h2></div></div>
  <div class="card fade">${theoryBody(u)}<div class="row mt2">${unlocked?`<button class="btn primary" onclick="startActivity('${uid}','grammar',()=>openUnit('${uid}'))">📐 Praticar gramática agora →</button><button class="btn" onclick="openUnit('${uid}')">Ver todas as atividades</button>`:`<span class="chip">🔒 Complete 70% do nível ${LV[LV.indexOf(u.level)-1]} para liberar os exercícios</span>`}</div></div>`);
  window.scrollTo(0,0);
 }
-let THEORY_FILTER="ALL",THEORY_TAB="lessons",A1V_CAT="ALL";
-function openA1Vocab(){THEORY_TAB="vocab_a1";A1V_CAT="ALL";go("theory");}
+let THEORY_FILTER="ALL",THEORY_TAB="vocab_a1",A1V_CAT="ALL";
+function openA1Vocab(){LEARN_TAB="guides";THEORY_TAB="vocab_a1";A1V_CAT="ALL";go("learn");}
 function addA1CatCards(catId){
  const cat=A1_CORE_VOCAB.find(c=>c.id===catId);if(!cat)return;
  addPackCards(cat.words,"A1 · "+cat.title);
@@ -3922,7 +3961,7 @@ function trainA1Cat(catId){
  stopAll();closeModal();
  const qs=vocabQs(cat.words,Math.min(10,cat.words.length),cat.words);
  const ctx=exCtx("vocab","vocab",`${cat.icon} Treino: ${cat.title}`,"📖 Banco de Vocabulário A1",()=>trainA1Cat(catId),null,qs.length);
- ctx.back=()=>{THEORY_TAB="vocab_a1";A1V_CAT=catId;go("theory");};
+ ctx.back=()=>{LEARN_TAB="guides";THEORY_TAB="vocab_a1";A1V_CAT=catId;go("learn");};
  runQuiz(ctx,qs);window.scrollTo(0,0);
 }
 function addIrregCards(n=10){
@@ -3935,19 +3974,19 @@ function addFalseFriendCards(){
 }
 function renderTheory(lv,tab,cat){
  if(lv)THEORY_FILTER=lv;
- if(tab)THEORY_TAB=tab;
+ if(tab){THEORY_TAB=tab;LEARN_TAB=(tab==="lessons"?"lessons":"guides");}
  if(cat)A1V_CAT=cat;
+ setNav("learn");
  const a1VocabTotal=A1_CORE_VOCAB.reduce((a,c)=>a+c.words.length,0);
- const tabs=`<div class="t-tabs">
-  <button class="btn ${THEORY_TAB==="lessons"?"primary":""}" onclick="renderTheory(null,'lessons')">📘 ${ALL_UNITS.length} Aulas (A1–C2)</button>
-  <button class="btn ${THEORY_TAB==="vocab_a1"?"primary":""}" onclick="renderTheory(null,'vocab_a1')">📖 ${a1VocabTotal} Palavras A1</button>
-  <button class="btn ${THEORY_TAB==="sounds"?"primary":""}" onclick="renderTheory(null,'sounds')">🔤 Guia dos Sons</button>
-  <button class="btn ${THEORY_TAB==="irreg"?"primary":""}" onclick="renderTheory(null,'irreg')">⚡ ${IRREGULAR_VERBS.length} Verbos Irregulares</button>
-  <button class="btn ${THEORY_TAB==="ff"?"primary":""}" onclick="renderTheory(null,'ff')">🚨 ${FALSE_FRIENDS.length} Falsos Cognatos</button>
- </div>`;
+ const guidePills=LEARN_TAB==="guides"?`<div class="t-tabs">
+  <button class="btn sm ${THEORY_TAB==="vocab_a1"?"primary":""}" onclick="renderTheory(null,'vocab_a1')">📖 ${a1VocabTotal} Palavras A1</button>
+  <button class="btn sm ${THEORY_TAB==="sounds"?"primary":""}" onclick="renderTheory(null,'sounds')">🔤 Guia dos Sons</button>
+  <button class="btn sm ${THEORY_TAB==="irreg"?"primary":""}" onclick="renderTheory(null,'irreg')">⚡ ${IRREGULAR_VERBS.length} Verbos Irregulares</button>
+  <button class="btn sm ${THEORY_TAB==="ff"?"primary":""}" onclick="renderTheory(null,'ff')">🚨 ${FALSE_FRIENDS.length} Falsos Cognatos</button>
+ </div>`:"";
  let body="";
  if(THEORY_TAB==="vocab_a1"){
-  body=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Banco Essencial de Vocabulário A1 (${a1VocabTotal} palavras em ${A1_CORE_VOCAB.length} temas)</h3><p class="small muted" style="margin:4px 0 0">O núcleo real do A1 para construir base sólida do zero! Ouça em 🔊, mande categorias inteiras pros Flashcards ou treine com quiz.</p></div><input id="a1vq" placeholder="🔎 Buscar palavra (EN ou PT)..." style="max-width:250px"></div>
+  body=`<div class="card fade"><div class="row between"><div><h3 style="margin:0">📖 Banco Essencial de Vocabulário A1 (${a1VocabTotal} palavras em ${A1_CORE_VOCAB.length} temas)</h3><p class="small muted" style="margin:4px 0 0">Ouça em 🔊, mande categorias inteiras pros Flashcards ou treine com quiz.</p></div><input id="a1vq" placeholder="🔎 Buscar palavra (EN ou PT)..." style="max-width:250px"></div>
   <div class="t-tabs mt">${["ALL",...A1_CORE_VOCAB.map(c=>c.id)].map(id=>{const c=A1_CORE_VOCAB.find(x=>x.id===id);return `<button class="btn sm ${A1V_CAT===id?"primary":""}" onclick="renderTheory(null,'vocab_a1','${id}')">${id==="ALL"?`✨ Todos (${a1VocabTotal})`:`${c.icon} ${c.title.split(" ")[0]} (${c.words.length})`}</button>`;}).join("")}</div>
   <div id="a1vlist"></div></div>`;
  } else if(THEORY_TAB==="sounds"){
@@ -3961,10 +4000,10 @@ function renderTheory(lv,tab,cat){
  } else {
   const list=THEORY_FILTER==="ALL"?LEVELS:LEVELS.filter(l=>l.id===THEORY_FILTER);
   body=`<div class="t-tabs">${["ALL",...LV].map(k=>`<button class="btn sm ${THEORY_FILTER===k?"primary":""}" onclick="renderTheory('${k}','lessons')">${k==="ALL"?"✨ Todos os níveis":k+" · "+LEVEL[k].name}</button>`).join("")}</div>
-  ${list.map(l=>`<div class="levelhead" style="margin-top:20px"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1"><h2 style="margin:0">${l.name} (${l.units.length} assuntos)</h2><div class="muted small">${esc(l.desc)}</div></div>${l.id==="A1"?`<div class="row"><button class="btn sm" onclick="renderTheory(null,'vocab_a1')">📖 ${a1VocabTotal} Palavras A1</button><button class="btn sm primary" onclick="openA1Exam()">🎓 Prova Oficial A1</button></div>`:""}</div>
-  <div class="grid g2">${l.units.map(u=>{const v=VIDEO_GUIDE[u.id];const vb=v?.p==="high"?'<span class="chip" style="background:var(--primary-soft);color:var(--primary)">🔴 Videoaula</span>':v?.p==="med"?'<span class="chip" style="background:var(--warn-soft);color:var(--warn)">🟡 Vídeo opcional</span>':'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">🟢 Direto aqui</span>';return `<div class="card unit fade" onclick="openTheory('${u.id}','theory')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">🌟 Profunda</span>':""}${vb}${lvChip(u.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)} · ${esc(u.grammar.title)}</h3><p class="small muted" style="margin:6px 0 10px">${esc(THEORY[u.id]?.summary||u.pt)}</p><div class="row small">${A1_DEEP[u.id]?'<span class="chip">💬 Diálogo</span><span class="chip">🔄 Drills</span>':""}<span class="chip">📊 Tabela</span><span class="chip">⚠️ Erros comuns</span>${S.videos[u.id]?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✅ Vídeo visto</span>':""}</div></div>`;}).join("")}</div>`).join("")}`;
+  ${list.map(l=>`<div class="levelhead" style="margin-top:16px"><div class="lvbadge" style="background:${l.color}">${l.id}</div><div style="flex:1"><h2 style="margin:0">${l.name} (${l.units.length} aulas)</h2><div class="muted small">${esc(l.desc)}</div></div></div>
+  <div class="grid g2">${l.units.map(u=>{const v=VIDEO_GUIDE[u.id];const vb=v?.p==="high"?'<span class="chip" style="background:var(--primary-soft);color:var(--primary)">🔴 Videoaula</span>':v?.p==="med"?'<span class="chip" style="background:var(--warn-soft);color:var(--warn)">🟡 Vídeo opcional</span>':'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">🟢 Direto aqui</span>';return `<div class="card unit fade" onclick="openTheory('${u.id}','theory')"><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${A1_DEEP[u.id]?'<span class="ex-tag g">🌟 Profunda</span>':""}${vb}${lvChip(u.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.title)} · ${esc(u.grammar.title)}</h3><p class="small muted" style="margin:6px 0 10px">${esc(THEORY[u.id]?.summary||u.pt)}</p><div class="row small">${A1_DEEP[u.id]?'<span class="chip">💬 Diálogo</span><span class="chip">🔄 Drills</span>':""}<span class="chip">📊 Tabela</span>${S.videos[u.id]?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✅ Vídeo visto</span>':""}</div></div>`;}).join("")}</div>`).join("")}`;
  }
- main(`<div class="page-title"><div><h1>📚 Teoria & Guias · Projeto Fluência 2027</h1><p class="muted">Aulas completas dos ${ALL_UNITS.length} assuntos (com módulo A1 aprofundado!), ${a1VocabTotal} palavras essenciais A1, fonética, verbos irregulares e falsos cognatos.</p></div></div>${tabs}${body}`);
+ main(`<div class="page-title"><div><h1>📚 Aprender</h1><p class="muted">Trilha do A1 ao C2, aulas completas, ${a1VocabTotal} palavras essenciais A1, fonética, verbos irregulares e falsos cognatos.</p></div></div>${learnBar()}${guidePills}${body}`);
  if(THEORY_TAB==="vocab_a1"){
   const drawA1v=()=>{
    const q=($("#a1vq").value||"").trim().toLowerCase();
@@ -4093,29 +4132,7 @@ function renderCorrectionHTML(res,orig){
  <div class="corr-box"><div class="row between"><b>✨ Versão corrigida da sua frase:</b><div class="row">${sayBtn(res.corrected,"🔊 Ouvir")}<button class="say" data-say="${esc(res.corrected)}" data-rate="0.7">🐢 Devagar</button></div></div><div class="mt1" style="font-size:1.06rem;font-weight:600">“${esc(res.corrected)}”</div></div>
  <div class="tiny muted mt1">${res.usedApi?`Correção automática com <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> + detector de erros comuns de brasileiros.`:"Verificação offline ativa (online a correção fica ainda mais completa via LanguageTool!)."}</div></div>`;
 }
-function openFreeChecker(backView="practice"){
- stopAll();closeModal();
- const backLbl={exercises:"Exercícios",home:"Início",practice:"Praticar"}[backView]||"Praticar";
- $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===backView));
- updateSide();
- main(`<div class="act-head fade"><button class="btn ghost" onclick="go('${backView}')">← Voltar para ${backLbl}</button><div><div class="muted small">✨ Correção automática online + dicas para brasileiros</div><h2 style="margin:4px 0 0">✍️ Corretor Livre de Frases em Inglês</h2></div></div>
- <div class="card fade"><p class="small muted" style="margin-top:0">Escreva qualquer frase, legenda, e-mail ou diário em inglês! O app destaca cada erro de gramática ou ortografia, explica como melhorar e mostra a versão corrigida com áudio 🔊.</p>
- <textarea id="fc_txt" placeholder="Ex.: Yesterday I goed to the park and I have 20 years old. She don't like rain!"></textarea>
- <div class="row mt"><button class="btn primary" id="fc_go">✨ Corrigir meu inglês</button><button class="btn" id="fc_ex">🧪 Testar com frase de exemplo</button><button class="btn ghost" id="fc_clr">Limpar</button></div>
- <div id="fc_out"></div></div>`);
- $("#fc_ex").onclick=()=>{$("#fc_txt").value="Yesterday I goed to the park with my friends. I have 20 years old and she don't like rain, despite of the music was great.";};
- $("#fc_clr").onclick=()=>{$("#fc_txt").value="";$("#fc_out").innerHTML="";};
- $("#fc_go").onclick=async()=>{
-  const t=$("#fc_txt").value.trim();if(t.length<3)return toast("Escreva uma frase em inglês primeiro 🙂","warn");
-  const btn=$("#fc_go");btn.disabled=true;btn.textContent="🔎 Analisando seu inglês...";
-  const res=await checkEnglish(t);
-  btn.disabled=false;btn.textContent="✨ Corrigir meu inglês";
-  const gtUrl=`https://translate.google.com/?sl=en&tl=pt&text=${encodeURIComponent(res.corrected)}&op=translate`;
-  $("#fc_out").innerHTML=renderCorrectionHTML(res,t)+`<div class="row mt1"><a class="btn sm" href="${gtUrl}" target="_blank" rel="noopener">🇧🇷 Conferir tradução no Google Tradutor ↗</a></div>`;
-  addXP(3,"writing",2,false);save();
- };
- window.scrollTo(0,0);
-}
+function openFreeChecker(){PRAC_TAB="checker";go("practice");}
 
 const ACT={
  grammar(ctx){const u=ctx.unit;
@@ -4211,13 +4228,14 @@ function studyCards(){
  show();
 }
 function renderCards(){
+ setNav("practice");
  const st=cardStats();
- main(`<div class="page-title"><div><h1>🃏 Flashcards</h1><p class="muted">Repetição espaçada: você revê cada palavra no momento certo, logo antes de esquecer.</p></div></div>
+ main(`<div class="page-title"><div><h1>✍️ Praticar</h1><p class="muted">Exercícios, flashcards com repetição espaçada, corretor automático e seu diário de escrita num só lugar.</p></div></div>${pracBar()}
  <div class="grid g4">${statCard("📅",st.due,"para revisar hoje")}${statCard("✨",st.newAvail,"novas para hoje")}${statCard("🌱",st.learning,"aprendendo")}${statCard("💎",st.mastered,"dominadas (21+ dias)")}</div>
  <div class="card hero mt center fade"><h2 style="margin:0">${st.due+st.newAvail?`${st.due+st.newAvail} card(s) esperando você`:"Tudo em dia por hoje! 🎉"}</h2><p style="opacity:.9">${st.total?"Uma sessão curta por dia é o segredo da memória de longo prazo.":"Faça uma atividade de 🧩 Vocabulário na Trilha para ganhar seus primeiros cards."}</p><button class="btn" style="background:#fff;color:var(--primary);border:0" onclick="studyCards()" ${st.due+st.newAvail?"":"disabled"}>▶ Estudar agora</button></div>
  <div class="grid g2 mt">
   <div class="card fade"><h3>➕ Criar meu card</h3><p class="small muted">Viu uma palavra nova numa série ou música? Guarde aqui!</p><label>Em inglês</label><input id="c_en" placeholder="ex.: awesome"><label>Em português</label><input id="c_pt" placeholder="ex.: incrível"><label>Frase de exemplo (opcional)</label><input id="c_ex" placeholder="ex.: This song is awesome!"><button class="btn primary mt" onclick="addCustomCard()">Adicionar card</button></div>
-  <div class="card fade"><h3>🧠 Como funciona</h3><ul class="small"><li>Veja a palavra em inglês e <b>tente lembrar</b> o significado antes de virar.</li><li>Avalie com sinceridade: <b>Errei</b> (volta na mesma sessão), <b>Difícil</b>, <b>Bom</b> ou <b>Fácil</b>.</li><li>Quanto mais você acerta, mais o intervalo cresce: 2 dias → 5 → 12 → 1 mês...</li><li>Palavras com intervalo de 21+ dias contam como <b>dominadas</b> 💎.</li><li>Novos cards por dia: <b>${S.profile.newPerDay}</b> (dá para mudar em Ajustes).</li></ul></div>
+  <div class="card fade"><h3>🧠 Como funciona</h3><ul class="small"><li>Veja a palavra em inglês e <b>tente lembrar</b> o significado antes de virar.</li><li>Avalie com sinceridade: <b>Errei</b> (volta na mesma sessão), <b>Difícil</b>, <b>Bom</b> ou <b>Fácil</b>.</li><li>Quanto mais você acerta, mais o intervalo cresce: 2 dias → 5 → 12 → 1 mês...</li><li>Palavras com intervalo de 21+ dias contam como <b>dominadas</b> 💎.</li><li>Novos cards por dia: <b>${S.profile.newPerDay}</b> (dá para mudar em ⚙️ Ajustes).</li></ul></div>
  </div>
  <div class="card mt fade"><div class="row between"><h3 style="margin:0">📚 Seus cards (${st.total})</h3><input id="cq" placeholder="🔎 Buscar palavra..." style="max-width:260px"></div><div id="clist" class="mt"></div></div>`);
  const draw=()=>{const f=($("#cq").value||"").toLowerCase(),t=today();const list=Object.values(S.cards).filter(c=>!f||c.en.toLowerCase().includes(f)||c.pt.toLowerCase().includes(f));
@@ -4948,7 +4966,7 @@ function renderImmerse(tab){
   </div></div>`;
  }
  main(`<div class="page-title"><div><h1>🎬 Imersão · Séries & Música</h1><p class="muted">Traga o inglês para as coisas que você já ama — aprender cantando e assistindo fixa muito mais!</p></div></div>
- <div class="t-tabs"><button class="btn ${IMM_TAB==="music"?"primary":""}" onclick="renderImmerse('music')">🎵 Música & Missão Lolla</button><button class="btn ${IMM_TAB==="series"?"primary":""}" onclick="renderImmerse('series')">📺 Estudar com Séries (Friends)</button></div>${body}`);
+ <div class="seg-tabs"><button class="${IMM_TAB==="music"?"on":""}" onclick="renderImmerse('music')">🎵 Música & Missão Lolla (21/03)</button><button class="${IMM_TAB==="series"?"on":""}" onclick="renderImmerse('series')">📺 Estudar com Séries (Friends)</button></div>${body}`);
 }
 
 /* ============================ EXERCÍCIOS ============================ */
@@ -4977,13 +4995,50 @@ function exCounts(lv){
  const vocab=us.reduce((a,u)=>a+u.vocab.length,0);
  return{theory,fill,fix,trans,order,talk,speak,write,listen,vocab,total:theory+fill+fix+trans+order+talk+speak+write+listen+vocab};
 }
+function pracBar(){
+ const st=cardStats(),due=st.due+st.newAvail;
+ return `<div class="seg-tabs">
+  <button class="${PRAC_TAB==="exercises"?"on":""}" onclick="PRAC_TAB='exercises';renderPracticeHub()">📝 Exercícios</button>
+  <button class="${PRAC_TAB==="cards"?"on":""}" onclick="PRAC_TAB='cards';renderPracticeHub()">🃏 Flashcards${due?` <span class="nav-badge">${due}</span>`:""}</button>
+  <button class="${PRAC_TAB==="checker"?"on":""}" onclick="PRAC_TAB='checker';renderPracticeHub()">✨ Corretor & Diário</button>
+ </div>`;
+}
+function renderPracticeHub(){
+ setNav("practice");
+ if(PRAC_TAB==="cards")return renderCards();
+ if(PRAC_TAB==="checker")return renderCheckerDiary();
+ return renderExercises();
+}
+function renderCheckerDiary(){
+ setNav("practice");
+ main(`<div class="page-title"><div><h1>✍️ Praticar</h1><p class="muted">Exercícios, flashcards com repetição espaçada, corretor automático e seu diário de escrita num só lugar.</p></div></div>${pracBar()}
+ <div class="card fade"><h3 style="margin-top:0">✨ Corretor Livre de Frases em Inglês</h3><p class="small muted" style="margin-top:0">Escreva qualquer frase, legenda, e-mail ou diário em inglês! O corretor destaca erros de gramática e ortografia, explica o porquê e mostra a versão corrigida com áudio 🔊.</p>
+  <textarea id="fc_txt" placeholder="Ex.: Yesterday I goed to the park and I have 20 years old. She don't like rain!"></textarea>
+  <div class="row mt"><button class="btn primary" id="fc_go">✨ Corrigir meu inglês</button><button class="btn" id="fc_ex">🧪 Testar exemplo</button><button class="btn ghost" id="fc_clr">Limpar</button></div>
+  <div id="fc_out"></div></div>
+ <h2 class="mt2">📓 Meu diário de escrita (${S.journal.length})</h2>
+ <div class="card fade">${S.journal.length?S.journal.slice(0,30).map(j=>`<div class="example"><div class="tiny muted">${fmtDate(j.d)} · ${esc(j.prompt)}</div><div class="mt1" style="white-space:pre-wrap">${esc(j.text)}</div></div>`).join(""):`<div class="empty"><div class="e">📓</div>Seus textos das redações e missões aparecem aqui. Reler textos antigos mostra o quanto você evoluiu!</div>`}</div>`);
+ $("#fc_ex").onclick=()=>{$("#fc_txt").value="Yesterday I goed to the park with my friends. I have 20 years old and she don't like rain, despite of the music was great.";};
+ $("#fc_clr").onclick=()=>{$("#fc_txt").value="";$("#fc_out").innerHTML="";};
+ $("#fc_go").onclick=async()=>{
+  const t=$("#fc_txt").value.trim();if(t.length<3)return toast("Escreva uma frase em inglês primeiro 🙂","warn");
+  const btn=$("#fc_go");btn.disabled=true;btn.textContent="🔎 Analisando seu inglês...";
+  const res=await checkEnglish(t);
+  btn.disabled=false;btn.textContent="✨ Corrigir meu inglês";
+  const gtUrl=`https://translate.google.com/?sl=en&tl=pt&text=${encodeURIComponent(res.corrected)}&op=translate`;
+  $("#fc_out").innerHTML=renderCorrectionHTML(res,t)+`<div class="row mt1"><a class="btn sm" href="${gtUrl}" target="_blank" rel="noopener">🇧🇷 Conferir tradução no Google Tradutor ↗</a></div>`;
+  addXP(3,"writing",2,false);save();
+ };
+}
 function renderExercises(lv,cnt){
  if(lv)EX_LV=lv;else if(!EX_LV)EX_LV=S.profile?.level||"A1";
  if(cnt)EX_CNT=cnt;
+ setNav("practice");
  const c=exCounts(EX_LV),allC=exCounts("ALL"),doneTotal=S.exDone?.total||0;
  const lvColor=EX_LV==="ALL"?"var(--primary)":LEVEL[EX_LV].color;
- main(`<div class="card hero fade"><div class="row between"><div style="flex:1;min-width:250px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">📝 Banco Gigante A1 → C2</span><h1 style="margin:6px 0 4px">Central de Exercícios</h1><p style="opacity:.93;margin:0;max-width:650px"><b>${allC.total.toLocaleString("pt-BR")} exercícios</b> de teoria, estrutura, fala, escuta e escrita para <b>todos os níveis</b> — tudo liberado e com <b>correção real automática</b>!</p></div><div class="center" style="min-width:130px"><div style="font-size:2.3rem;font-weight:800">${doneTotal}</div><div class="small" style="opacity:.9">exercícios resolvidos</div><div class="tiny mt1" style="opacity:.85">🎯 ${c.total.toLocaleString("pt-BR")} neste filtro</div></div></div></div>
- <div class="card mt fade"><div class="row between"><div><b class="small">🎯 Escolha o nível:</b><div class="row mt1">${["ALL",...LV].map(k=>`<button class="btn sm ${EX_LV===k?"primary":""}" onclick="renderExercises('${k}')">${k==="ALL"?"✨ Todos (A1–C2)":k+" · "+LEVEL[k].name}</button>`).join("")}</div></div><div><b class="small">🔢 Questões por rodada:</b><div class="row mt1">${[5,10,15,20].map(n=>`<button class="btn sm ${EX_CNT===n?"primary":""}" onclick="renderExercises(null,${n})">${n}</button>`).join("")}</div></div></div><div class="tiny muted mt1">Filtro ativo: <b style="color:${lvColor}">${exLvLabel(EX_LV)}</b> · ${c.total.toLocaleString("pt-BR")} exercícios prontos para treinar agora!</div></div>
+ main(`<div class="page-title"><div><h1>✍️ Praticar</h1><p class="muted">Exercícios, flashcards com repetição espaçada, corretor automático e seu diário de escrita num só lugar.</p></div></div>${pracBar()}
+ <div class="card hero fade"><div class="row between"><div style="flex:1;min-width:250px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">📝 Banco Gigante A1 → C2</span><h2 style="margin:6px 0 4px">Central de Exercícios (${allC.total.toLocaleString("pt-BR")})</h2><p style="opacity:.93;margin:0;max-width:650px">Teoria, estrutura, fala, escuta e escrita para <b>todos os níveis</b> — tudo liberado e com <b>correção real automática</b>!</p></div><div class="center" style="min-width:130px"><div style="font-size:2.2rem;font-weight:800">${doneTotal}</div><div class="small" style="opacity:.9">resolvidos</div><div class="tiny mt1" style="opacity:.85">🎯 ${c.total.toLocaleString("pt-BR")} neste filtro</div></div></div></div>
+ <div class="card mt fade"><div class="row between"><div><b class="small">🎯 Escolha o nível:</b><div class="row mt1">${["ALL",...LV].map(k=>`<button class="btn sm ${EX_LV===k?"primary":""}" onclick="renderExercises('${k}')">${k==="ALL"?"✨ Todos (A1–C2)":k+" · "+LEVEL[k].name}</button>`).join("")}</div></div><div><b class="small">🔢 Questões por rodada:</b><div class="row mt1">${[5,10,15,20].map(n=>`<button class="btn sm ${EX_CNT===n?"primary":""}" onclick="renderExercises(null,${n})">${n}</button>`).join("")}</div></div></div><div class="tiny muted mt1">Filtro ativo: <b style="color:${lvColor}">${exLvLabel(EX_LV)}</b> · ${c.total.toLocaleString("pt-BR")} exercícios prontos!</div></div>
 
  <h2 class="mt2">📐 Teóricos & Estrutura <span class="small muted">(com explicação comentada)</span></h2>
  <div class="grid ex-g3">
@@ -5001,9 +5056,7 @@ function renderExercises(lv,cnt){
   <div class="card ex-card fade" onclick="startExSpeak()"><div><div class="row between"><span class="emoji">🎤</span><span class="ex-tag">${c.speak} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Treino Intensivo de Pronúncia</h3><p class="small muted" style="margin:0">Ouça a frase modelo (normal ou devagar), repita no microfone e veja cada palavra em <b>verde ou vermelho</b> com nota de pronúncia!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.speak||0} treinadas</span><span class="ex-tag g">Nota palavra a palavra</span></div></div>
   <div class="card ex-card fade" onclick="startExWrite()" style="border-color:var(--pine)"><div><div class="row between"><span class="emoji">✍️</span><span class="ex-tag">${c.write} propostas</span></div><h3 class="mt1" style="margin-bottom:4px">Escrita Guiada com Correção Real</h3><p class="small muted" style="margin:0">Escolha entre ${c.write} temas de redação (do cartão de apresentação A1 ao editorial C2) e receba correção via LanguageTool + dicas para brasileiros!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.write||0} textos</span><span class="ex-tag w">LanguageTool + BR</span></div></div>
   <div class="card ex-card fade" onclick="startExListen()"><div><div class="row between"><span class="emoji">🎧</span><span class="ex-tag">${c.listen} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Ditado Intensivo (Listening)</h3><p class="small muted" style="margin:0">Treine o ouvido com frases sorteadas do nível: escreva o que ouvir e confira palavra por palavra o que acertou!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.listen||0} frases</span><span class="ex-tag g">Normal e 🐢 devagar</span></div></div>
- </div>
-
- <div class="card mt2 fade" style="border-left:5px solid var(--primary)"><div class="row between"><div><h3 style="margin:0">✨ Quer testar uma frase SUA (legenda, e-mail ou diário)?</h3><p class="small muted" style="margin:4px 0 0">Use o Corretor Livre para corrigir qualquer texto em inglês em tempo real, com explicação e áudio.</p></div><button class="btn primary" onclick="openFreeChecker('exercises')">✨ Abrir Corretor Livre</button></div></div>`);
+ </div>`);
 }
 
 function startExTheory(){
@@ -5291,8 +5344,8 @@ function startExWrite(lv){
   (EX_WRITE[l]||[]).forEach((w,k)=>EX_WRITE_LIST.push({id:`exw_${l}_${k}`,lv:l,icon:"✨",tag:"Extra",title:w[0],write:{prompt:w[1],min:w[2],keys:w[3],model:w[4]}}));
   LEVEL[l].units.forEach(u=>EX_WRITE_LIST.push({id:u.id,lv:l,icon:u.icon,tag:u.title,title:u.pt,write:u.write}));
  });
- $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="exercises"));
- main(`<div class="act-head fade"><button class="btn ghost" onclick="go('exercises')">← Voltar aos Exercícios</button><div style="flex:1;min-width:200px"><div class="muted small">✍️ Correção automática real (LanguageTool + dicas BR)</div><h2 style="margin:4px 0 0">Escrita Guiada · ${EX_WRITE_LIST.length} propostas</h2></div><div class="row"><button class="btn sm primary" onclick="launchExWrite(Math.floor(Math.random()*EX_WRITE_LIST.length))">🎲 Sortear tema</button><button class="btn sm" onclick="openFreeChecker('exercises')">✨ Corretor Livre</button></div></div>
+ setNav("practice");
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="go('exercises')">← Voltar aos Exercícios</button><div style="flex:1;min-width:200px"><div class="muted small">✍️ Correção automática real (LanguageTool + dicas BR)</div><h2 style="margin:4px 0 0">Escrita Guiada · ${EX_WRITE_LIST.length} propostas</h2></div><div class="row"><button class="btn sm primary" onclick="launchExWrite(Math.floor(Math.random()*EX_WRITE_LIST.length))">🎲 Sortear tema</button><button class="btn sm" onclick="openFreeChecker()">✨ Corretor Livre</button></div></div>
  <div class="t-tabs">${["ALL",...LV].map(k=>`<button class="btn sm ${EX_LV===k?"primary":""}" onclick="startExWrite('${k}')">${k==="ALL"?"✨ Todos":k}</button>`).join("")}</div>
  <div class="grid g2">${EX_WRITE_LIST.map((item,idx)=>`<div class="card ex-card fade" onclick="launchExWrite(${idx})"><div><div class="row between"><div class="row">${lvChip(item.lv)}<span class="chip">${item.icon} ${esc(item.tag)}</span></div><span class="tiny muted">~${item.write.min} palavras</span></div><h3 class="mt1" style="margin-bottom:4px">${esc(item.title)}</h3><p class="small muted" style="margin:0">${esc(item.write.prompt)}</p></div><div class="row mt1">${item.write.keys.map(k=>`<span class="chip" style="font-size:.76rem">${esc(k)}</span>`).join("")}</div></div>`).join("")}</div>`);
  window.scrollTo(0,0);
@@ -5320,28 +5373,40 @@ function freeCtx(skill,restart){const ctx={unit:null,skill,start:Date.now(),back
 function mixedVocab(){stopAll();const pool=Object.values(S.cards).map(c=>[c.en,c.pt,c.ex||""]);if(pool.length<4)return toast("Você precisa de pelo menos 4 palavras nos flashcards. Faça uma atividade de 🧩 Vocabulário primeiro!","warn");runQuiz(freeCtx("vocab",mixedVocab),vocabQs(pool,10,pool));}
 function mixedGrammar(){stopAll();let src=ALL_UNITS.filter(u=>levelUnlocked(u.level)&&S.done[u.id+":grammar"]);if(!src.length)src=LEVEL[currentLevel()].units.slice(0,1);const items=sample(src.flatMap(u=>u.quiz),10);runQuiz(freeCtx("grammar",mixedGrammar),items.map(q=>mkQ(esc(q[0]).replace("___","<span class='blank'>___</span>"),q[1],q[2],{explain:q[3]})));}
 
-/* =============================== PLANO =============================== */
+/* =============================== JORNADA (PROGRESSO + PLANO + ROTEIRO) =============================== */
 let PLAN_TAB="week";
-function openRoadmap(){PLAN_TAB="roadmap";go("plan");}
+function journeyBar(){
+ return `<div class="seg-tabs">
+  <button class="${JOURNEY_TAB==="progress"?"on":""}" onclick="JOURNEY_TAB='progress';renderJourney()">📈 Meu Progresso</button>
+  <button class="${JOURNEY_TAB==="plan"?"on":""}" onclick="JOURNEY_TAB='plan';PLAN_TAB='week';renderJourney()">🗓️ Plano Semanal</button>
+  <button class="${JOURNEY_TAB==="roadmap"?"on":""}" onclick="JOURNEY_TAB='roadmap';PLAN_TAB='roadmap';renderJourney()">🗺️ Roteiro Real (0 → B2/C1)</button>
+ </div>`;
+}
+function renderJourney(){
+ setNav("journey");
+ if(JOURNEY_TAB==="plan")return renderPlan("week");
+ if(JOURNEY_TAB==="roadmap")return renderPlan("roadmap");
+ return renderProgress();
+}
+function openRoadmap(){JOURNEY_TAB="roadmap";PLAN_TAB="roadmap";go("journey");}
 function toggleCanDo(id){
  S.canDo=S.canDo||{};S.canDo[id]=!S.canDo[id];save();
  const done=A1_CANDO.filter(c=>S.canDo[c[0]]).length;
  if(S.canDo[id]&&done===A1_CANDO.length)celebrate("🏆 Você marcou todas as 12 competências A1! Que tal fazer a Prova Oficial A1?");
- renderPlan("roadmap");
+ JOURNEY_TAB="roadmap";renderPlan("roadmap");
 }
 function renderPlan(tab){
  if(tab)PLAN_TAB=tab;
+ JOURNEY_TAB=(PLAN_TAB==="roadmap"?"roadmap":"plan");
+ setNav("journey");
  const p=S.profile,st=planStatus(),wk=weekPlan(),cl=currentLevel(),total=LEVEL[cl].units.length*7,rem=total-LEVEL[cl].units.reduce((a,u)=>a+unitDone(u),0),est=estimateDate(rem),extra=Math.min(2,Math.ceil(st.behind/5)||0);
- const tabs=`<div class="t-tabs">
-  <button class="btn ${PLAN_TAB==="week"?"primary":""}" onclick="renderPlan('week')">🗓️ Meu Plano Semanal</button>
-  <button class="btn ${PLAN_TAB==="roadmap"?"primary":""}" onclick="renderPlan('roadmap')">🗺️ Roteiro Real de Fluência (0 → B2/C1)</button>
- </div>`;
+ const tabs=journeyBar();
  if(PLAN_TAB==="roadmap"){
   const hrsWeek=Math.max(0.5,(p.minutes*Math.max(1,p.days.length))/60);
   const hrsMonth=hrsWeek*4.33;
   const mA1=Math.ceil(100/hrsMonth),mA2=Math.ceil(200/hrsMonth),mB1=Math.ceil(400/hrsMonth),mB2=Math.ceil(650/hrsMonth);
   const cdDone=A1_CANDO.filter(c=>S.canDo?.[c[0]]).length,ex=S.a1Exam;
-  main(`<div class="page-title"><div><h1>🗺️ Roteiro Real de Fluência</h1><p class="muted">Sem promessas mágicas: o caminho real de ~600–800 horas combinando base profunda aqui no app + materiais gratuitos de referência + prática ativa.</p></div><button class="btn primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div>${tabs}
+  main(`<div class="page-title"><div><h1>🗺️ Jornada</h1><p class="muted">Seu progresso real, plano semanal e o roteiro honesto de 600–800 horas até a fluência.</p></div><button class="btn primary" onclick="openA1Exam()">${ex?.passed?`🏅 Prova A1 (${ex.score}%)`:"🎓 Prova Oficial A1"}</button></div>${tabs}
   <div class="card hero fade"><div class="row between"><div style="flex:1;min-width:240px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">⏱️ Conta Honesta do CEFR</span><h2 style="margin:6px 0 4px">No seu ritmo atual: ${hrsWeek.toFixed(1)}h por semana</h2><p style="opacity:.92;margin:0">Com <b>${p.minutes} min/dia</b> em <b>${p.days.length} dia(s)/semana</b> (~${Math.round(hrsMonth)}h/mês), sua estimativa real saindo do zero (somando estudo + imersão ativa) é:</p></div><div class="row" style="gap:8px">
    <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>A1 (100h)</b><div class="small">~${mA1} mês(es)</div></div>
    <div class="card center" style="padding:10px 14px;background:rgba(255,255,255,.16);border:0;color:#fff;box-shadow:none"><b>A2 (200h)</b><div class="small">~${mA2} meses</div></div>
@@ -5377,7 +5442,7 @@ function renderPlan(tab){
  const dayCard=(day,i)=>{const lbl=i===0?"Hoje":i===1?"Amanhã":`${WD[day.d.getDay()]} ${fmtDate(day.k)}`;
   if(!day.study)return `<div class="card day rest"><b>${lbl}</b><div class="muted small mt1">😴 Descanso</div><div class="dtask">🃏 Flashcards (opcional)</div></div>`;
   return `<div class="card day ${i===0?"today":""}"><b>${lbl}</b><div class="dtask">🃏 Flashcards · ~5 min</div>${day.done.map(it=>`<div class="dtask ok">${SKILLS[it.k].e} ${SKILLS[it.k].n} · ${it.u.icon} ${it.u.level}</div>`).join("")}${day.items.map(it=>`<div class="dtask ${i===0?"go":""}" ${i===0?`onclick="startActivity('${it.u.id}','${it.k}',()=>go('plan'))"`:""}>${SKILLS[it.k].e} ${SKILLS[it.k].n}<div class="tiny muted">${it.u.icon} ${it.u.level} · ${esc(it.u.title)}</div></div>`).join("")}${!day.items.length&&!day.done.length?'<div class="tiny muted mt1">Trilha concluída 🏆</div>':""}</div>`;};
- main(`<div class="page-title"><div><h1>🗓️ Meu plano</h1><p class="muted">Personalizado para o seu nível, objetivo e tempo disponível. Começou em ${parseKey(p.planStart).toLocaleDateString("pt-BR")}.</p></div><button class="btn" onclick="go('settings')">⚙️ Ajustar plano</button></div>${tabs}
+ main(`<div class="page-title"><div><h1>🗺️ Jornada</h1><p class="muted">Plano personalizado para o seu ritmo — começou em ${parseKey(p.planStart).toLocaleDateString("pt-BR")}.</p></div><button class="btn" onclick="go('settings')">⚙️ Ajustar plano</button></div>${tabs}
  <div class="grid g4">${statCard(GOALS[p.goal].e,GOALS[p.goal].n,"seu objetivo",true)}${statCard("📍",`${cl} · ${LEVEL[cl].name}`,"nível atual",true)}${statCard("⏱️",`${p.minutes} min/dia`,`${p.days.length} dia(s) por semana · ${tasksPerDay()} atividade(s)/dia`,true)}${statCard("🏁",rem<=0?"Concluído!":est?est.toLocaleDateString("pt-BR"):"—",`previsão para concluir o ${cl}`,true)}</div>
  <div class="mt">${status}</div>
  <div class="row small muted mt1">📊 Atividades da trilha concluídas desde o início do plano: <b>${st.done}</b> · esperado até ontem: <b>${st.expected}</b></div>
@@ -5398,7 +5463,7 @@ function restartPlan(){if(!confirm("Recomeçar a contagem do plano a partir de h
 /* ====================== PROVA OFICIAL DE FECHAMENTO A1 ====================== */
 function openA1Exam(){
  stopAll();closeModal();
- $$(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.v==="trail"));
+ setNav("learn");
  const res={gOk:0,gTot:A1_EXAM.grammar.length,missed:{},rSc:0,lSc:0,wSc:0,wCorr:null,wTxt:""};
  const gQs=A1_EXAM.grammar.map(item=>{const opts=shuffle([item.c,...item.w]);return{...item,options:opts,ans:opts.indexOf(item.c)};});
  const hdr=(step,title)=>`<div class="act-head fade"><button class="btn ghost" onclick="if(confirm('Sair da Prova A1 agora?'))go('trail')">← Sair da prova</button><div style="flex:1"><div class="muted small">🎓 Simulado Oficial CEFR · Nível A1 · Parte ${step} de 4</div><h2 style="margin:4px 0 0">${title}</h2></div></div>`;
@@ -5495,8 +5560,9 @@ function openA1Exam(){
 
 /* ============================= PROGRESSO ============================ */
 function renderProgress(){
+ JOURNEY_TAB="progress";setNav("journey");
  const st=cardStats(),acts=S.log.filter(l=>l.k).length,totalMin=Object.values(S.days).reduce((a,d)=>a+(d.min||0),0),acc=S.stats.answered?Math.round(S.stats.correct/S.stats.answered*100):0;
- main(`<div class="page-title"><div><h1>📈 Meu progresso</h1><p class="muted">Cada quadradinho colorido é um dia de esforço. Orgulhe-se dele!</p></div></div>
+ main(`<div class="page-title"><div><h1>🗺️ Jornada</h1><p class="muted">Cada quadradinho colorido é um dia de esforço. Orgulhe-se dele!</p></div></div>${journeyBar()}
  <div class="grid g4">${statCard("⭐",S.xp,"XP total")}${statCard("🔥",streak(),"dias seguidos · recorde "+S.bestStreak)}${statCard("✅",acts,"atividades concluídas")}${statCard("⏱️",totalMin+" min","tempo de estudo")}${statCard("💎",st.mastered,"palavras dominadas")}${statCard("🃏",S.stats.reviews,"revisões de flashcards")}${statCard("🎯",acc+"%","acertos nos exercícios")}${statCard("📓",S.journal.length,"textos e anotações")}</div>
  <div class="card mt fade"><h3>🗓️ Calendário de estudos</h3>${heatmap()}<div class="row tiny muted mt1">Menos <i class="hm"></i><i class="hm h1"></i><i class="hm h2"></i><i class="hm h3"></i><i class="hm h4"></i> Mais · (cor forte = meta diária batida)</div></div>
  <div class="grid g2 mt"><div class="card fade"><h3>📊 XP nos últimos 14 dias</h3>${bars()}</div><div class="card fade"><h3>🕸️ Equilíbrio de habilidades</h3>${radar()}<p class="tiny muted center" style="margin:0">Quanto mais equilibrado o desenho, mais completo é o seu inglês.</p></div></div>
