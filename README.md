@@ -8,9 +8,9 @@ Aplicativo web completo (em um único arquivo HTML, pronto para uso online ou 10
   - **🏠 Hoje:** próximo passo, meta diária de XP e checklist do dia.
   - **🧗 Trilha (104 tópicos · A1 ao C2):** curso completo em ordem lógica; dentro de cada tópico, **📐 Gramática**, **📖 Vocabulário**, **💬 Conversação**, **🎧 Escuta & Leitura** e **✍️ Escrita & Tarefa** ficam separados em **5 abas limpas**.
   - **📐 Gramática & Referência:** todas as 104 aulas de gramática com filtro por nível e busca instantânea + **532 Palavras Essenciais A1** + **68 Verbos Irregulares com áudio** + **25 Falsos Cognatos**.
-  - **💬 Conversação & Pronúncia:** área dedicada para fala no microfone com corretor real, treino de pronúncia palavra a palavra, ditado/escuta ativa, **9 diálogos comentados com áudio** e **Guia Prático dos Sons (Fonética)**.
+  - **💬 Conversação & Shadowing:** área dedicada para fala no microfone com corretor real, **Estúdio de Shadowing (12 pacotes A1–C2 + texto livre + unidades da Trilha)** com marcação visual de sílaba tônica e ligações (`‿`), Loop Guiado 3x, modo Só Ouvido e microfone, treino de pronúncia palavra a palavra, ditado/escuta ativa, **9 diálogos comentados com áudio** e **Guia Prático dos Sons (Fonética)**.
   - **✍️ Exercícios & Escrita (2.869 exercícios com correção real):** Múltipla Escolha comentada, Complete Digitando, Caça-Erros, Traduza PT → EN, Monte a Frase, Vocabulário Intensivo, 128 propostas de Escrita Guiada, Flashcards com repetição espaçada (SM-2) e **✨ Corretor Livre de Frases** (LanguageTool online + regras para brasileiros).
-  - **🎬 Imersão (Músicas & Séries):** Estúdio da Música (letra completa + tradução lado a lado + player) + Missão Lollapalooza + guia de séries.
+  - **🎬 Imersão (Comprehensible Input, Músicas & Séries):** **Estúdio de Comprehensible Input (Método Krashen · i+1)** com **18 episódios graduados A1–C2 + 104 histórias da Trilha**, modos Só Áudio / Inglês + Glossário i+1 clicável / Bilíngue, destaque frase a frase e envio 1-clique aos Flashcards + Estúdio da Música (letra completa + tradução + Missão Lollapalooza) + guia de séries.
   - **🗺️ Jornada (Progresso, Plano & Roteiro Real):** calculadora honesta de horas CEFR, checklist de 12 competências A1, **🎓 Prova Oficial de Fechamento A1** e biblioteca curada de materiais gratuitos.
 
 - **🧗 Currículo completo do A1 ao C2 (104 unidades · padrão CEFR):**

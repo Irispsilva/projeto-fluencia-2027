@@ -347,6 +347,21 @@ details.acc>.acc-body{padding:14px 16px}
 @media (max-width:460px){
   .acct-btn .btn-lbl{display:none}
 }
+/* Comprehensible Input & Shadowing studios */
+.ci-line{padding:12px 15px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);margin-top:9px;transition:.2s}
+.ci-line.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 4px 14px rgba(214,40,40,.14)}
+.ci-en{font-size:1.12rem;line-height:1.7;font-weight:600}
+.ci-pt{font-size:.93rem;color:var(--muted);margin-top:4px;padding-top:4px;border-top:1px dashed var(--border)}
+.ci-gloss-w{background:var(--gold-soft);color:var(--text);border-bottom:2px solid var(--gold);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:800;transition:.12s}
+.ci-gloss-w:hover{background:var(--gold);color:#fff}
+.ci-pop{padding:12px 15px;border-radius:14px;background:var(--pine-soft);border:1.5px solid var(--pine);margin:12px 0;animation:fade .2s}
+.ci-blind{padding:30px 18px;text-align:center;border-radius:16px;background:var(--card2);border:2px dashed var(--border);margin:12px 0}
+.sh-stage{padding:20px;border-radius:18px;background:var(--card2);border:2px solid var(--border);margin:12px 0}
+.sh-rhythm{font-size:1.38rem;line-height:1.65;font-weight:600;letter-spacing:.01em}
+.sh-rhythm .st{color:var(--primary);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sh-rhythm .lk{color:var(--pine);font-weight:900;padding:0 1px}
+.sh-rhythm .ps{display:inline-block;margin:0 6px;color:var(--gold);font-weight:900}
+.sh-pulse{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -3961,7 +3976,7 @@ const EXPAND_U2={
    grammar:{title:"A Arte da Edição C2: Menos Palavras, Dobro de Impacto",html:"A maioria das pessoas escreve 'gordura verbal' achando que soa mais inteligente — editores de alto nível fazem o oposto!<ul><li><b>Corte locuções infladas:</b><br>• <i>due to the fact that</i> → <b>because</b><br>• <i>at this point in time</i> → <b>now</b><br>• <i>in order to</i> → <b>to</b><br>• <i>make a decision about</i> → <b>decide</b><br>• <i>has the ability to</i> → <b>can</b></li><li><b>Equilibre nominalização vs. verbos vivos:</b> prefira <i>'The committee <b>approved</b> the grant'</i> a <i>'An approval of the grant was conducted by the committee.'</i></li><li><b>Ritmo (Cadence):</b> varie o tamanho das frases — uma frase longa bem construída seguida de uma curta cria clareza magnética!</li></ul>",
     ex:[["Wordy: Due to the fact that we had a shortage of time, we made a decision to cut two slides.","Prolixo (18 palavras) — cheio de 'gordura'!"],["Crisp C2: Because time was tight, we cut two slides.","Enxuto (8 palavras) — direto, elegante e impossível de ignorar!"],["Good writing is rewriting: trim every word that doesn't earn its keep.","Boa escrita é reescrita: corte toda palavra que não faz diferença."]]},
    vocab:[["wordy / verbose","prolixo / cheio de enrolação","Trim verbose openings from executive emails."],["crisp","nítido / enxuto / direto","Aim for crisp, scannable paragraphs."],["redundant","redundante","'Free gift' and 'advance planning' are redundant."],["trim","aparar / cortar excesso","Trim twenty percent from your first draft."],["cadence","cadência / ritmo da frase","Vary sentence length for natural cadence."],["filler","enchimento de linguiça","Delete filler phrases like 'at this point in time'."],["clarity","clareza","Clarity always outperforms artificial jargon."],["scannable","fácil de bater o olho e ler","Busy leaders value scannable summaries."],["bottom line","resumo essencial / o que importa","Put the bottom line in the very first sentence."],["distill","destilar / sintetizar","Distill complex findings into three clear bullets."]],
-   quiz:[["Which revision best eliminates wordiness from 'due to the fact that it rained'?","because it rained",["owing to the rainy reality","in light of the fact that rain occurred","at the point in time of rain"],"Corte 5 palavras em 1: 'due to the fact that' → 'because'!"],["Which sentence uses strong active prose instead of weak nominalization?","The team resolved the outage in ten minutes.","An execution of a resolution of the outage was performed by the team.",["A decision for resolving was undergone.","There was a conducting of a fix."],"Verbo vivo ('resolved') > nominalização arrastada!"],["Which phrase is redundant (pleonasm in English)?","revert back / free gift",["concise summary","early prototype","clear evidence"],"'Revert' já significa voltar; 'gift' já é grátis!"],["Where should executive writing place the 'bottom line' (BLUF principle)?","Right at the beginning, so readers grasp the main point immediately.",["Hidden in the last footnote.","Never stated explicitly."],"BLUF = Bottom Line Up Front — regra de ouro em inglês corporativo!"],["What creates magnetic 'cadence' in a paragraph?","Varying sentence lengths deliberately (combining longer thoughts with crisp short sentences).","Writing every sentence with exactly 35 words.",["Using zero punctuation.","Starting every sentence with 'Furthermore'."]],["To 'distill' a 10-page report into an email means to:","Extract and present only its purest, most essential insights.",["Delete the entire file.","Translate it word for word into Latin."]]],
+   quiz:[["Which revision best eliminates wordiness from 'due to the fact that it rained'?","because it rained",["owing to the rainy reality","in light of the fact that rain occurred","at the point in time of rain"],"Corte 5 palavras em 1: 'due to the fact that' → 'because'!"],["Which sentence uses strong active prose instead of weak nominalization?","The team resolved the outage in ten minutes.",["An execution of a resolution of the outage was performed by the team.","A decision for resolving was undergone.","There was a conducting of a fix."],"Verbo vivo ('resolved') > nominalização arrastada!"],["Which phrase is redundant (pleonasm in English)?","revert back / free gift",["concise summary","early prototype","clear evidence"],"'Revert' já significa voltar; 'gift' já é grátis!"],["Where should executive writing place the 'bottom line' (BLUF principle)?","Right at the beginning, so readers grasp the main point immediately.",["Hidden in the last footnote.","Never stated explicitly."],"BLUF = Bottom Line Up Front — regra de ouro em inglês corporativo!"],["What creates magnetic 'cadence' in a paragraph?","Varying sentence lengths deliberately (combining longer thoughts with crisp short sentences).",["Writing every sentence with exactly 35 words.","Using zero punctuation.","Starting every sentence with 'Furthermore'."],"Alternar frases longas e curtas cria ritmo envolvente na leitura!"],["To 'distill' a 10-page report into an email means to:","Extract and present only its purest, most essential insights.",["Delete the entire file.","Translate it word for word into Latin."]]],
    reading:{title:"Why Short, Clear Prose Signals True Mastery",text:"When people write in a second language, they often assume that longer sentences look smarter. In fact, executive editors spot genuine C2 command by the exact opposite trait: effortless conciseness! Read a bloated draft packed with 'at this point in time', 'due to the fact that', and 'a decision was made to conduct an evaluation,' and your eyes glaze over. Now distill that exact thought: 'Now we're evaluating the plan.' Same message, half the friction! The secret isn't dumbing down your ideas — it's respecting your reader's time. Put the bottom line up front, choose active verbs that carry weight, trim every redundant adjective, and vary your cadence so long insights land with a crisp closing line. Clarity is courage.",
     qs:[["How do executive editors often recognize genuine C2 command?","By effortless conciseness rather than bloated, wordy sentences.",["By 60-word paragraphs with zero verbs.","By repeating 'due to the fact that'."]],["Does concise writing mean dumbing down complex ideas?","No — it means respecting the reader's time while keeping full precision.",["Yes — you can only write three-word sentences.","Yes — never include data."]],["What four editing habits does the closing paragraph recommend?","Bottom line up front, active verbs, trimming redundancies, and varying cadence.",["Adding filler, passive voice, footnotes, and jargon.","Never editing a first draft."]]]},
    listen:["Put the bottom line up front so busy readers stay engaged.","Good writing is really rewriting — trim every redundant phrase.","Varying your sentence cadence makes long arguments effortless to read.","Clarity always outperforms complicated corporate jargon."],
@@ -5465,6 +5480,16 @@ Object.assign(VIDEO_GUIDE, {
 </script>
 
 <script>
+/* Clean any duplicate correct answers in quiz/reading arrays across all units */
+function cleanQList(arr){
+ if(!Array.isArray(arr))return;
+ const nk=s=>String(s??"").trim();
+ arr.forEach(q=>{
+  if(!Array.isArray(q)||!Array.isArray(q[2]))return;
+  const seen=new Set([nk(q[1])]);
+  q[2]=q[2].filter(w=>{const k=nk(w);if(!k||seen.has(k))return false;seen.add(k);return true;});
+ });
+}
 /* Merge EXPAND_CORE1 & EXPAND_CORE2 into LEVELS (total: 104 units!) */
 LEVELS.forEach(l=>{
   if(l.id==="A1" && EXPAND_CORE1.A1){
@@ -5478,7 +5503,545 @@ LEVELS.forEach(l=>{
     l.units.push(...EXPAND_CORE1[l.id]);
   }
   if(EXPAND_CORE2[l.id])l.units.push(...EXPAND_CORE2[l.id]);
+  l.units.forEach(u=>{cleanQList(u.quiz);cleanQList(u.reading?.qs);});
 });
+</script>
+
+
+<script>
+/* ===== ESTÚDIO DE COMPREHENSIBLE INPUT (18 EPISÓDIOS i+1 · A1 AO C2) ===== */
+const CI_EPISODES = [
+  /* ---------- A1 ---------- */
+  {id:"ci_a1_1",level:"A1",icon:"🥐",title:"A Warm Morning at the Bakery",pt:"Uma manhã quentinha na padaria",topic:"Rotina & Comida",min:2,
+   lines:[
+    ["It is seven thirty on a sunny Saturday morning.","São sete e meia de uma manhã ensolarada de sábado."],
+    ["Ana puts on her sneakers and walks two blocks to the corner bakery.","Ana coloca o tênis e caminha dois quarteirões até a padaria da esquina."],
+    ["The smell of fresh bread and hot coffee fills the whole street.","O cheiro de pão fresco e café quente enche a rua inteira."],
+    ["Inside, the baker smiles and says, 'Good morning! What would you like today?'","Lá dentro, o padeiro sorri e diz: 'Bom dia! O que você gostaria hoje?'"],
+    ["Ana orders two cheese rolls, a slice of carrot cake, and a medium iced coffee.","Ana pede dois pães de queijo, uma fatia de bolo de cenoura e um café gelado médio."],
+    ["The total is nine dollars and fifty cents, and she pays by card.","O total dá nove dólares e cinquenta centavos, e ela paga no cartão."],
+    ["She sits near the window, takes a slow sip, and watches people walk their dogs.","Ela senta perto da janela, dá um gole devagar e observa as pessoas passeando com seus cachorros."]
+   ],
+   gloss:[
+    ["puts on","coloca / veste","Phrasal verb super comum para roupas e calçados"],
+    ["two blocks","dois quarteirões","Usado para distâncias curtas na cidade"],
+    ["corner bakery","padaria da esquina","Em inglês o modificador (corner) vem antes"],
+    ["smell","cheiro / aroma","Substantivo e verbo (It smells great!)"],
+    ["slice","fatia","Usado para bolo, pizza e pão (a slice of cake)"],
+    ["takes a slow sip","dá um gole devagar","Take a sip = dar um gole"]
+   ],
+   qs:[
+    ["Where does Ana go on Saturday morning?","To the corner bakery.",["To the airport.","To the gym."]],
+    ["How much does she pay in total?","$9.50",["$5.90","$19.50"]],
+    ["What does she do while drinking her coffee?","She sits near the window and watches people walk their dogs.",["She runs a marathon.","She goes back to sleep."]]
+   ]},
+  {id:"ci_a1_2",level:"A1",icon:"🚌",title:"The Lost Phone on Bus 42",pt:"O celular perdido no ônibus 42",topic:"Cidade & Ajuda",min:2,
+   lines:[
+    ["Leo gets off bus forty-two near the park and checks his jacket pocket.","Leo desce do ônibus 42 perto do parque e confere o bolso da jaqueta."],
+    ["Oh no! His phone is not there — it is still on the bus seat!","Ah não! O celular dele não está lá — ainda está no banco do ônibus!"],
+    ["He looks up, but the blue bus is already turning the corner.","Ele olha para cima, mas o ônibus azul já está virando a esquina."],
+    ["A kind woman at the bus stop sees his worried face and offers to help.","Uma mulher gentil no ponto de ônibus vê o rosto preocupado dele e se oferece para ajudar."],
+    ["She calls Leo's number from her own phone, and someone actually answers!","Ela liga para o número do Leo do celular dela, e alguém realmente atende!"],
+    ["It is the bus driver, who says he will keep the phone safe at the central station.","É o motorista do ônibus, que diz que vai guardar o celular em segurança na estação central."],
+    ["Twenty minutes later, Leo gets his phone back and thanks the driver with a huge smile.","Vinte minutos depois, Leo recupera o celular e agradece ao motorista com um sorrisão."]
+   ],
+   gloss:[
+    ["gets off","desce (do ônibus/trem)","Lembre: ônibus usa get on / get off"],
+    ["pocket","bolso","Jacket pocket = bolso da jaqueta"],
+    ["still","ainda","It is still there = ainda está lá"],
+    ["worried","preocupado(a)","Pronúncia: /UÃ-rid/"],
+    ["actually","realmente / na verdade","Falso cognato! NÃO significa 'atualmente'"],
+    ["keep ... safe","guardar em segurança","Keep it safe = guarde com cuidado"]
+   ],
+   qs:[
+    ["Where did Leo leave his phone?","On the bus seat.",["At home on his desk.","Inside the park."]],
+    ["Who answers Leo's phone?","The bus driver.",["His sister.","A police officer."]],
+    ["Where does Leo pick up his phone?","At the central station.",["At a bakery.","At the airport."]]
+   ]},
+  {id:"ci_a1_3",level:"A1",icon:"💻",title:"First Video Call with a New Friend",pt:"Primeira videochamada com um novo amigo",topic:"Apresentação & Amizade",min:2,
+   lines:[
+    ["Tonight is Maya's very first language exchange video call in English.","Hoje à noite é a primeira videochamada de intercâmbio de idiomas da Maya em inglês."],
+    ["Her hands are a little cold because she feels nervous about making mistakes.","As mãos dela estão um pouco frias porque ela está nervosa de cometer erros."],
+    ["At eight o'clock, Sam appears on the screen from Dublin with a warm mug of tea.","Às oito horas, Sam aparece na tela vindo de Dublin com uma caneca quentinha de chá."],
+    ["'Hi Maya! Don't worry — I'm learning Portuguese, so I make mistakes too!' he laughs.","'Oi Maya! Não se preocupe — estou aprendendo português, então eu erro também!' ele ri."],
+    ["Immediately, Maya relaxes and talks about her family, her favorite songs, and her dog.","Imediatamente, Maya relaxa e fala sobre sua família, suas músicas favoritas e seu cachorro."],
+    ["Sometimes she pauses to search for a word, and Sam patiently waits or gives a hint.","Às vezes ela faz pausa para procurar uma palavra, e Sam espera pacientemente ou dá uma dica."],
+    ["After thirty minutes, they hang up and plan to talk again next Thursday.","Depois de trinta minutos, eles desligam e combinam de conversar de novo na próxima quinta."]
+   ],
+   gloss:[
+    ["language exchange","intercâmbio de idiomas","Trocar prática de idiomas entre duas pessoas"],
+    ["making mistakes","cometer erros","Sempre MAKE a mistake (nunca 'do')"],
+    ["mug","caneca","A warm mug of tea = uma caneca quentinha de chá"],
+    ["immediately","imediatamente","Na hora / logo em seguida"],
+    ["hint","dica / pista","Give a hint = dar uma dica"],
+    ["hang up","desligar a chamada","Phrasal verb clássico de telefone/chamada"]
+   ],
+   qs:[
+    ["Why is Maya nervous before the call?","Because she is worried about making mistakes.",["Because her Wi-Fi is broken.","Because she hates tea."]],
+    ["Where is Sam calling from?","Dublin.",["Tokyo.","New York."]],
+    ["When do they plan to talk again?","Next Thursday.",["Tomorrow at 6 a.m.","Next year."]]
+   ]},
+
+  /* ---------- A2 ---------- */
+  {id:"ci_a2_1",level:"A2",icon:"🚗",title:"The Unexpected Road Trip Detour",pt:"O desvio inesperado na viagem de carro",topic:"Viagem & Passado",min:3,
+   lines:[
+    ["Last Sunday, my cousin and I drove toward the mountains for a quick day trip.","No domingo passado, meu primo e eu dirigimos em direção às montanhas para um bate-volta."],
+    ["Halfway there, heavy rain flooded the main highway, so we had to take a rural detour.","Na metade do caminho, uma chuva forte alagou a rodovia principal, então tivemos que pegar um desvio rural."],
+    ["At first we were annoyed because the GPS added forty extra minutes to our drive.","No começo ficamos irritados porque o GPS adicionou quarenta minutos extras à nossa viagem."],
+    ["However, as the clouds cleared, we passed green hills, wooden bridges, and tiny farms.","Contudo, quando as nuvens abriram, passamos por colinas verdes, pontes de madeira e fazendinhas."],
+    ["We stopped at a roadside café that wasn't even on the map and shared warm apple pie.","Paramos num café de beira de estrada que nem estava no mapa e dividimos uma torta de maçã quentinha."],
+    ["The owner told us stories about the valley while a friendly golden retriever slept by our table.","O dono nos contou histórias sobre o vale enquanto um golden retriever amigável dormia perto da nossa mesa."],
+    ["In the end, that unplanned detour turned out to be the highlight of our entire weekend.","No fim das contas, aquele desvio sem planejamento acabou sendo o ponto alto de todo o nosso fim de semana."]
+   ],
+   gloss:[
+    ["halfway there","na metade do caminho","Super útil em viagens e projetos"],
+    ["flooded","alagou / inundou","Verbo flood (pronúncia: /flâd/, rima com blood!)"],
+    ["detour","desvio de rota","Take a detour = pegar um desvio"],
+    ["annoyed","irritado(a) / incomodado(a)","Adjetivo -ed para sentimento da pessoa"],
+    ["turned out to be","acabou se mostrando / acabou sendo","Expressão super natural no inglês falado"],
+    ["highlight","ponto alto / melhor parte","The highlight of the trip"]
+   ],
+   qs:[
+    ["Why did they have to leave the main highway?","Because heavy rain flooded the road.",["Because they ran out of gas.","Because they missed their flight."]],
+    ["What did they eat at the roadside café?","Warm apple pie.",["Cold sandwiches.","Sushi."]],
+    ["How did they feel about the detour at the end?","It became the highlight of their weekend.",["They wished they had stayed home.","They got lost forever."]]
+   ]},
+  {id:"ci_a2_2",level:"A2",icon:"🍽️",title:"The Wrong Order That Made a New Favorite",pt:"O pedido errado que virou favorito",topic:"Restaurante & Cultura",min:3,
+   lines:[
+    ["During her first week in London, Carla went to a busy neighborhood Thai restaurant.","Durante sua primeira semana em Londres, Carla foi a um restaurante tailandês movimentado do bairro."],
+    ["The menu had dozens of unfamiliar dishes, and she pointed to number fourteen by mistake.","O cardápio tinha dezenas de pratos desconhecidos, e ela apontou para o número catorze sem querer."],
+    ["When the waiter brought a bright green curry with crispy tofu, Carla realized it wasn't what she meant.","Quando o garçom trouxe um curry verde vibrante com tofu crocante, Carla percebeu que não era o que queria."],
+    ["She almost sent it back, but the aroma of lemongrass and coconut milk was too tempting.","Ela quase mandou de volta, mas o aroma de capim-limão e leite de coco era tentador demais."],
+    ["She took one careful bite — it was slightly spicy, creamy, and bursting with flavor.","Ela deu uma mordida cuidadosa — estava levemente apimentado, cremoso e explodindo de sabor."],
+    ["By the time she finished, the bowl was completely clean and she asked the waiter for the dish's name.","Quando terminou, a tigela estava raspada e ela perguntou ao garçom o nome do prato."],
+    ["Now, whenever she feels stuck in a routine, she reminds herself that small mistakes can lead to great discoveries.","Agora, sempre que se sente presa na rotina, ela se lembra de que pequenos erros podem levar a grandes descobertas."]
+   ],
+   gloss:[
+    ["by mistake","por engano / sem querer","I grabbed your umbrella by mistake."],
+    ["realized","percebeu / deu-se conta","Falso cognato! NÃO é 'realizar' — é 'perceber'"],
+    ["sent it back","mandou de volta (para a cozinha)","Send back = devolver pedido ou compra"],
+    ["tempting","tentador(a)","Too tempting to resist"],
+    ["slightly spicy","levemente apimentado","Slightly = um pouquinho"],
+    ["bursting with flavor","explodindo de sabor","Expressão viva para comida deliciosa"]
+   ],
+   qs:[
+    ["Why did Carla get green curry?","She pointed to the wrong menu number by mistake.",["The waiter ignored her.","She ordered it every day."]],
+    ["Why didn't she send the dish back?","Because the aroma was too tempting.",["Because she was afraid of the waiter.","Because the restaurant closed."]],
+    ["What does 'realized' mean in the story?","Percebeu / deu-se conta.",["Realizou um sonho.","Cozinhou."]]
+   ]},
+  {id:"ci_a2_3",level:"A2",icon:"🌧️",title:"Five Minutes of Rain, One Great Conversation",pt:"Cinco minutos de chuva, uma ótima conversa",topic:"Small Talk & Cotidiano",min:3,
+   lines:[
+    ["A sudden afternoon shower caught Pedro without an umbrella right outside a bookstore.","Uma chuva repentina de tarde pegou Pedro sem guarda-chuva bem na frente de uma livraria."],
+    ["He stepped under the awning, where an older gentleman was already waiting with a stack of vinyl records.","Ele entrou debaixo do toldo, onde um senhor já esperava com uma pilha de discos de vinil."],
+    ["'Looks like we picked the wrong day to leave our umbrellas at home,' the man joked.","'Parece que escolhemos o dia errado para deixar o guarda-chuva em casa', brincou o senhor."],
+    ["Pedro laughed and noticed a classic Beatles album on top of the stack.","Pedro riu e reparou em um álbum clássico dos Beatles no topo da pilha."],
+    ["For the next ten minutes, they traded favorite bands, concert memories, and music recommendations.","Nos dez minutos seguintes, trocaram bandas favoritas, memórias de shows e recomendações musicais."],
+    ["When the sun finally came out, Pedro realized he had spoken entirely in English without translating once.","Quando o sol finalmente apareceu, Pedro percebeu que tinha falado inteiramente em inglês sem traduzir uma única vez."],
+    ["Walking home, he wrote down two album titles on his phone and felt prouder than ever.","Voltando para casa, ele anotou dois nomes de álbuns no celular e se sentiu mais orgulhoso do que nunca."]
+   ],
+   gloss:[
+    ["afternoon shower","chuva rápida de tarde","Shower = chuva passageira (além de chuveiro)"],
+    ["awning","toldo (de loja)","Under the awning = debaixo do toldo"],
+    ["stack","pilha (de livros, discos)","A stack of books / records"],
+    ["noticed","notou / reparou","Falso cognato: NÃO é 'noticiar'"],
+    ["traded","trocaram (ideias, dicas)","Trade stories / recommendations"],
+    ["came out (sun)","saiu / apareceu (o sol)","The sun came out after the rain"]
+   ],
+   qs:[
+    ["Why did Pedro stop under the bookstore awning?","Because of a sudden rain shower and no umbrella.",["To buy a coffee.","To catch a taxi."]],
+    ["What started their longer conversation?","A Beatles vinyl record in the man's stack.",["A football match.","A broken phone."]],
+    ["What surprised Pedro when the sun came out?","He had spoken entirely in English without translating once.",["He lost his wallet.","The bookstore was free."]]
+   ]},
+
+  /* ---------- B1 ---------- */
+  {id:"ci_b1_1",level:"B1",icon:"🧠",title:"Why Sleep Is Your Secret Vocabulary Superpower",pt:"Por que o sono é o superpoder secreto do vocabulário",topic:"Ciência & Aprendizado",min:3,
+   lines:[
+    ["Have you ever studied a list of English words at night, forgotten half of them, and magically remembered them the next morning?","Você já estudou uma lista de palavras em inglês à noite, esqueceu metade e magicamente lembrou na manhã seguinte?"],
+    ["That isn't luck — neuroscience shows that sleep plays a vital role in consolidating new memories.","Isso não é sorte — a neurociência mostra que o sono tem um papel vital em consolidar novas memórias."],
+    ["While you are awake, new vocabulary sits temporarily in a brain region called the hippocampus, like notes on a sticky pad.","Enquanto você está acordado, o vocabulário novo fica temporariamente no hipocampo, como rascunhos num post-it."],
+    ["During deep sleep, your brain replays those patterns and transfers the most useful ones into long-term storage.","Durante o sono profundo, seu cérebro reprisa esses padrões e transfere os mais úteis para o arquivo de longo prazo."],
+    ["That explains why pulling an all-nighter before an exam usually backfires within forty-eight hours.","Isso explica por que virar a noite estudando antes de uma prova costuma sair pela culatra em 48 horas."],
+    ["In contrast, reviewing flashcards for fifteen minutes in the evening and getting seven to eight hours of rest works wonders.","Em contraste, revisar flashcards por 15 minutos à noite e dormir de 7 a 8 horas faz maravilhas."],
+    ["So the next time you feel guilty about closing your notebook on time, remember: sleeping well is literally part of studying.","Então da próxima vez que sentir culpa por fechar o caderno na hora certa, lembre: dormir bem faz literalmente parte de estudar."]
+   ],
+   gloss:[
+    ["consolidating","consolidando / fixando","Consolidate memories = gravar na memória de longo prazo"],
+    ["sticky pad","bloco de post-its","Analogia visual para memória de curto prazo"],
+    ["pulling an all-nighter","virar a noite (estudando/trabalhando)","Expressão super usada em universidades e trabalho"],
+    ["backfires","sai pela culatra / dá o efeito oposto","The plan backfired"],
+    ["works wonders","faz maravilhas / funciona muito bem","Daily audio works wonders!"],
+    ["feel guilty","sentir culpa","Don't feel guilty about resting"]
+   ],
+   qs:[
+    ["What happens to new vocabulary during deep sleep?","The brain replays it and transfers it to long-term storage.",["It gets completely erased.","It turns into dreams only."]],
+    ["What does 'pulling an all-nighter' mean?","Staying awake all night studying or working.",["Sleeping for 12 hours.","Taking a short nap."]],
+    ["What practical study habit does the episode suggest?","Short evening review plus 7–8 hours of good sleep.",["Studying 6 hours at 3 a.m.","Never using flashcards."]]
+   ]},
+  {id:"ci_b1_2",level:"B1",icon:"✈️",title:"My First Solo Trip Taught Me One Big Lesson",pt:"Minha primeira viagem solo me ensinou uma grande lição",topic:"Viagem & Autoconfiança",min:3,
+   lines:[
+    ["Two years ago, I booked a solo ticket to Lisbon even though I was terrified of eating alone in restaurants.","Dois anos atrás, comprei uma passagem sozinho(a) para Lisboa mesmo morrendo de medo de comer sozinho(a) em restaurantes."],
+    ["On the first evening, I walked past three cafés before finally gathering the courage to ask for a table for one.","Na primeira noite, passei na frente de três cafés antes de finalmente reunir coragem para pedir mesa para um."],
+    ["To my surprise, nobody stared at me — the waiter brought a complimentary pastry and recommended a quiet viewpoint nearby.","Para minha surpresa, ninguém ficou me encarando — o garçom trouxe um doce cortesia e recomendou um mirante tranquilo por perto."],
+    ["Traveling alone forced me to ask strangers for directions, negotiate bus schedules, and solve small hiccups in real time.","Viajar sozinho(a) me forçou a pedir direções a desconhecidos, conferir horários de ônibus e resolver pequenos imprevistos na hora."],
+    ["I also noticed that solo travelers are much more approachable; I met friends from Ireland, South Korea, and Chile at the hostel kitchen.","Também notei que quem viaja só é muito mais acessível; fiz amigos da Irlanda, Coreia do Sul e Chile na cozinha do hostel."],
+    ["Every evening we shared travel tips in English — none of us spoke perfectly, yet everyone understood each other effortlessly.","Toda noite trocávamos dicas de viagem em inglês — nenhum de nós falava perfeitamente, mas todos se entendiam sem esforço."],
+    ["I flew home realizing that confidence doesn't show up before you act; it shows up right after you try.","Voltei para casa percebendo que a confiança não aparece antes de você agir; ela aparece logo depois que você tenta."]
+   ],
+   gloss:[
+    ["gathering the courage","reunindo coragem","Gather the courage to do something"],
+    ["stared at","encarou / ficou olhando fixo","Nobody stared at me"],
+    ["complimentary","cortesia / gratuito","Complimentary breakfast / pastry"],
+    ["small hiccups","pequenos imprevistos / contratempos","Figurativo! (Hiccup literal = soluço)"],
+    ["approachable","acessível / aberto a conversa","Friendly and approachable"],
+    ["shows up","aparece / surge","Confidence shows up after action"]
+   ],
+   qs:[
+    ["What was the narrator terrified of before the trip?","Eating alone in restaurants.",["Losing their passport.","Missing the train."]],
+    ["What does 'small hiccups' mean in this story?","Minor unexpected problems.",["Loud coughing.","Expensive meals."]],
+    ["What is the big lesson at the end?","Confidence shows up after you take action.",["You must speak perfectly before traveling.","Never stay in hostels."]]
+   ]},
+  {id:"ci_b1_3",level:"B1",icon:"🎧",title:"Why Comprehensible Input Changes Everything",pt:"Por que o Comprehensible Input muda tudo",topic:"Método Krashen · Idiomas",min:3,
+   lines:[
+    ["Linguist Stephen Krashen noticed something remarkable: people don't acquire fluency solely by memorizing grammar tables.","O linguista Stephen Krashen notou algo notável: pessoas não adquirem fluência só decorando tabelas gramaticais."],
+    ["Instead, our brains naturally absorb a language when we understand real messages that are just one notch above our current level.","Em vez disso, nosso cérebro absorve naturalmente o idioma quando entendemos mensagens reais só um degrau acima do nosso nível atual."],
+    ["He called this formula 'i + 1' — if you understand roughly eighty to ninety percent of a story, your brain fills in the missing ten percent automatically.","Ele chamou essa fórmula de 'i + 1' — se você entende cerca de 80% a 90% de uma história, seu cérebro preenche os 10% faltantes automaticamente."],
+    ["If a podcast is way too hard, you tune out and feel frustrated; if it's too easy, you get bored.","Se um podcast é difícil demais, você se desliga e se frustra; se é fácil demais, fica entediado."],
+    ["That's why graded stories, relatable dialogues, and songs you genuinely love are pure gold for language learners.","Por isso histórias graduadas, diálogos próximos da realidade e músicas que você ama de verdade são ouro puro para estudantes."],
+    ["When you focus on the meaning of the story instead of panicking over every single word, grammar patterns start sounding 'right' intuitively.","Quando você foca no sentido da história em vez de entrar em pânico por cada palavra, os padrões gramaticais começam a soar 'certos' intuitivamente."],
+    ["Pair daily comprehensible input with five minutes of shadowing out loud, and you build both comprehension and speaking rhythm together.","Combine comprehensible input diário com 5 minutos de shadowing em voz alta e você constrói compreensão e ritmo de fala juntos."]
+   ],
+   gloss:[
+    ["solely","unicamente / somente","Not solely by memorizing"],
+    ["one notch above","um degrau / nível acima","A expressão perfeita para o '+1' do i+1!"],
+    ["fills in","preenche (as lacunas)","Your brain fills in the missing pieces"],
+    ["tune out","desligar a atenção / desconectar","When audio is too fast, we tune out"],
+    ["relatable","com o qual você se identifica","Relatable stories = histórias próximas da sua vida"],
+    ["pure gold","ouro puro / extremamente valioso","Expressão idiomática de elogio"]
+   ],
+   qs:[
+    ["What percentage of a text should you roughly understand in 'i + 1'?","About 80% to 90%.",["Only 10% to 20%.","100% with zero new words."]],
+    ["What happens when audio is way too hard?","You tune out and get frustrated.",["You magically become fluent overnight.","You feel bored."]],
+    ["What two habits work best together according to the ending?","Daily comprehensible input plus shadowing out loud.",["Only copying verb lists.","Never listening to audio."]]
+   ]},
+
+  /* ---------- B2 ---------- */
+  {id:"ci_b2_1",level:"B2",icon:"⏳",title:"The Paradox of Choice in Everyday Life",pt:"O paradoxo da escolha no dia a dia",topic:"Psicologia & Cultura",min:3,
+   lines:[
+    ["Walk into a modern supermarket or open a streaming app, and you're greeted by hundreds of nearly identical options.","Entre num supermercado moderno ou abra um app de streaming e você é recebido por centenas de opções quase idênticas."],
+    ["Intuitively, more choice sounds like more freedom — yet psychologist Barry Schwartz discovered an unexpected twist.","Intuitivamente, mais escolha parece mais liberdade — mas o psicólogo Barry Schwartz descobriu uma reviravolta inesperada."],
+    ["Beyond a certain threshold, extra options actually trigger decision paralysis and leave us less satisfied with whatever we pick.","Além de certo limite, opções extras na verdade disparam paralisia de decisão e nos deixam menos satisfeitos com o que escolhemos."],
+    ["Why? Because the more alternatives you reject, the easier it is to imagine that one of the unchosen options would have been better.","Por quê? Porque quanto mais alternativas você rejeita, mais fácil imaginar que uma das opções não escolhidas teria sido melhor."],
+    ["The exact same trap hits language learners who download twelve apps, bookmark fifty YouTube channels, and never finish a single course.","A mesmíssima armadilha pega estudantes de idiomas que baixam 12 apps, salvam 50 canais no YouTube e nunca terminam um único curso."],
+    ["Constraints, ironically, free up mental energy: picking one clear path and sticking with it for ninety days beats endless browsing.","Limites, ironicamente, liberam energia mental: escolher um caminho claro e segui-lo por 90 dias vence ficar procurando sem fim."],
+    ["Next time you feel overwhelmed by options, trim the menu down to two solid choices and commit.","Da próxima vez que se sentir sobrecarregado(a) de opções, reduza o cardápio a duas escolhas sólidas e comprometa-se."]
+   ],
+   gloss:[
+    ["threshold","limiar / ponto limite","Beyond a certain threshold"],
+    ["decision paralysis","paralisia de decisão","Travar diante de opções demais"],
+    ["trap","armadilha","Fall into the same trap"],
+    ["constraints","restrições / limites úteis","Creative constraints help focus"],
+    ["free up","liberar (tempo, energia, espaço)","Free up mental energy"],
+    ["trim ... down to","reduzir / enxugar para","Trim the list down to three items"]
+   ],
+   qs:[
+    ["What happens when we have too many options beyond a threshold?","Decision paralysis and lower satisfaction.",["Instant happiness.","Faster decisions every time."]],
+    ["How does this paradox affect language learners?","Jumping between dozens of apps/channels without finishing one.",["Learning too fast.","Having no materials online."]],
+    ["What does 'free up' mean in 'constraints free up mental energy'?","Liberam (disponibilizam).",["Destroem.","Cobram caro."]]
+   ]},
+  {id:"ci_b2_2",level:"B2",icon:"🌍",title:"Working Across Three Time Zones Without Burning Out",pt:"Trabalhar em 3 fusos horários sem esgotar",topic:"Carreira Global & Tech",min:3,
+   lines:[
+    ["When Beatriz joined a distributed engineering team with colleagues in São Paulo, London, and San Francisco, the first month felt chaotic.","Quando Beatriz entrou numa equipe distribuída com colegas em São Paulo, Londres e São Francisco, o primeiro mês pareceu caótico."],
+    ["Her calendar quickly filled up with back-to-back calls, leaving barely an hour for deep coding work.","A agenda dela rapidamente lotou de reuniões emendadas, deixando mal uma hora para programar com foco profundo."],
+    ["Soon she realized that global teams thrive not on constant meetings, but on crisp asynchronous communication.","Logo ela percebeu que times globais prosperam não com reuniões constantes, mas com comunicação assíncrona cristalina."],
+    ["Instead of booking a thirty-minute call for every update, she started recording two-minute Loom videos and writing clear bullet-point summaries.","Em vez de marcar call de 30 minutos para cada atualização, passou a gravar vídeos de 2 minutos e escrever resumos objetivos em tópicos."],
+    ["She also learned to state expectations politely across cultures — direct enough to prevent ambiguity, yet warm enough to build trust.","Também aprendeu a expor expectativas com educação entre culturas — direta o bastante para evitar ambiguidade, mas calorosa o bastante para gerar confiança."],
+    ["Within six weeks, her team cut unnecessary calls in half and shipped their biggest release ahead of schedule.","Em seis semanas, o time cortou reuniões desnecessárias pela metade e entregou seu maior lançamento antes do prazo."],
+    ["Remote fluency, she discovered, is half English proficiency and half clear thinking on paper.","Fluência remota, ela descobriu, é metade proficiência em inglês e metade pensamento claro no papel."]
+   ],
+   gloss:[
+    ["back-to-back","emendadas / uma atrás da outra","Back-to-back meetings = reuniões sem intervalo"],
+    ["thrive on","prosperar graças a","Teams thrive on trust and clarity"],
+    ["crisp","nítido / enxuto / direto ao ponto","Crisp writing / crisp audio"],
+    ["ambiguity","ambiguidade / margem para dúvida","Prevent costly ambiguity"],
+    ["shipped (a release)","entregou / lançou (em tech)","Vocabulário real de equipes de produto e TI"],
+    ["ahead of schedule","adiantado / antes do prazo","Oposto: behind schedule"]
+   ],
+   qs:[
+    ["What problem did Beatriz face in her first month?","Her calendar was packed with back-to-back calls.",["Nobody spoke English.","Her internet didn't work."]],
+    ["How did her team reduce unnecessary meetings?","By using short videos and clear written summaries (async).",["By canceling all projects.","By moving to the same office."]],
+    ["What does 'ahead of schedule' mean?","Antes do prazo previsto.",["Com atraso.","Sem agenda."]]
+   ]},
+  {id:"ci_b2_3",level:"B2",icon:"🎼",title:"Why Music Locks Phrases Into Long-Term Memory",pt:"Por que a música trava frases na memória de longo prazo",topic:"Música & Cérebro",min:3,
+   lines:[
+    ["You can forget where you left your keys ten minutes ago, yet still recall every word of a chorus from five years back.","Você pode esquecer onde deixou as chaves dez minutos atrás, mas ainda lembrar cada palavra de um refrão de cinco anos atrás."],
+    ["Scientists call this the 'melodic memory effect': melody, rhythm, and emotion act like hooks that anchor language in multiple brain networks at once.","Cientistas chamam isso de 'efeito da memória melódica': melodia, ritmo e emoção agem como ganchos que ancoram a linguagem em várias redes cerebrais ao mesmo tempo."],
+    ["Songs also expose you effortlessly to natural contractions, linking, and poetic metaphors that rarely show up in rigid drills.","Músicas também te expõem sem esforço a contrações naturais, ligações e metáforas poéticas que raramente aparecem em exercícios rígidos."],
+    ["Of course, music alone won't teach you formal business reports — lyrics occasionally bend grammar to fit a rhyme.","Claro, música sozinha não vai te ensinar relatórios executivos — letras às vezes dobram a gramática para caber numa rima."],
+    ["However, when you actively break down a verse, look up one or two unfamiliar idioms, and sing along out loud, you get joyful spaced repetition for free.","Contudo, quando você desmonta um verso ativamente, consulta um ou dois idioms novos e canta junto em voz alta, ganha repetição espaçada prazerosa de graça."],
+    ["Better yet, emotional connection lowers what Krashen calls the 'affective filter' — the anxiety barrier that blocks learning.","Melhor ainda, a conexão emocional abaixa o que Krashen chama de 'filtro afetivo' — a barreira de ansiedade que bloqueia o aprendizado."],
+    ["In short, your favorite playlist isn't a distraction from studying; used deliberately, it's an accelerator.","Em resumo, sua playlist favorita não é distração dos estudos; usada com intenção, é um acelerador."]
+   ],
+   gloss:[
+    ["recall","recordar / puxar da memória","Recall vocabulary under pressure"],
+    ["anchor","ancorar / fixar firmemente","Anchor phrases in memory"],
+    ["bend grammar","flexibilizar/dobrar a gramática","Licença poética em letras de música"],
+    ["break down","destrinchar / analisar em partes","Break down a chorus line by line"],
+    ["affective filter","filtro afetivo (ansiedade que trava)","Conceito-chave de Stephen Krashen"],
+    ["deliberately","deliberadamente / com intenção","Used deliberately = usado com propósito"]
+   ],
+   qs:[
+    ["Why do song lyrics stick so well in memory?","Melody, rhythm, and emotion engage multiple brain networks at once.",["Because songs have no grammar.","Because lyrics are always slow."]],
+    ["What is Krashen's 'affective filter'?","The anxiety barrier that blocks language learning.",["A microphone noise filter.","A translation app."]],
+    ["What limitation of songs does the episode honestly mention?","Lyrics sometimes bend grammar for rhymes and don't teach formal writing alone.",["Songs contain no real vocabulary.","You can't listen to songs twice."]]
+   ]},
+
+  /* ---------- C1 ---------- */
+  {id:"ci_c1_1",level:"C1",icon:"⚡",title:"Decision Fatigue and Protecting Your Best Hours",pt:"Fadiga de decisão e proteger suas melhores horas",topic:"Produtividade & Mente",min:4,
+   lines:[
+    ["Every trivial choice you make before noon — what to wear, which email to open first, whether to check notifications — quietly draws from the same finite reservoir of willpower.","Cada escolha trivial que você faz antes do meio-dia — o que vestir, qual e-mail abrir primeiro, se checa notificações — silenciosamente consome o mesmo reservatório finito de força de vontade."],
+    ["Psychologists refer to this gradual erosion of mental sharpness as 'decision fatigue', and its consequences are surprisingly measurable.","Psicólogos chamam essa erosão gradual da nitidez mental de 'fadiga de decisão', e suas consequências são surpreendentemente mensuráveis."],
+    ["When our cognitive battery dips, we default to either impulsive shortcuts or passive procrastination — precisely why evening study plans so often crumble.","Quando nossa bateria cognitiva cai, recorremos a atalhos impulsivos ou procrastinação passiva — exatamente por isso planos de estudo noturnos desmoronam com tanta frequência."],
+    ["High performers rarely rely on heroic bursts of discipline; instead, they automate the starting ritual so no negotiation is required.","Pessoas de alto desempenho raramente dependem de surtos heroicos de disciplina; em vez disso, automatizam o ritual de início para não haver negociação."],
+    ["Deciding the night before which single unit or podcast episode you'll open removes friction before your brain can invent an excuse.","Decidir na noite anterior qual unidade ou episódio você vai abrir remove o atrito antes que seu cérebro invente uma desculpa."],
+    ["Equally important is honoring your natural energy curve: tackle active speaking or writing when alert, and save passive listening for tired hours.","Igualmente importante é respeitar sua curva natural de energia: encare fala ou escrita ativa quando estiver alerta e reserve escuta leve para horas cansadas."]
+   ],
+   gloss:[
+    ["finite reservoir","reservatório finito / limitado","Metáfora elegante para energia mental"],
+    ["erosion","erosão / desgaste gradual","Gradual erosion of focus"],
+    ["default to","recorrer automaticamente a","When tired, we default to scrolling"],
+    ["crumble","desmoronar / ruir","Good intentions crumble under fatigue"],
+    ["removes friction","remove o atrito / obstáculo inicial","Expressão-chave em design de hábitos"],
+    ["tackle","encarar / enfrentar (uma tarefa)","Tackle the hardest task first"]
+   ],
+   qs:[
+    ["What is 'decision fatigue'?","The gradual drop in mental sharpness after making many choices.",["Getting sleepy after lunch.","Forgetting English vocabulary."]],
+    ["How do consistent learners prevent evening plans from crumbling?","By automating the starting ritual and deciding the task beforehand.",["By relying only on heroic willpower.","By studying 5 hours straight."]],
+    ["What should you save for lower-energy hours?","Lighter listening / passive exposure.",["High-stakes timed essays.","Heavy grammar exams."]]
+   ]},
+  {id:"ci_c1_2",level:"C1",icon:"📚",title:"How Stories Rewire Human Empathy",pt:"Como histórias reprogramam a empatia humana",topic:"Cultura & Comunicação",min:4,
+   lines:[
+    ["Long before spreadsheets or slide decks existed, human beings transmitted survival knowledge and moral nuance through storytelling.","Muito antes de planilhas ou slides existirem, seres humanos transmitiam conhecimento de sobrevivência e nuances morais através de histórias."],
+    ["Neuroimaging reveals a striking phenomenon called 'neural coupling': when someone listens to a vivid story, their brain activity actually mirrors the speaker's.","A neuroimagem revela um fenômeno impressionante chamado 'acoplamento neural': quando alguém ouve uma história vívida, sua atividade cerebral espelha a de quem fala."],
+    ["Whereas raw statistics appeal mainly to analytical circuits, a well-crafted narrative triggers sensory, emotional, and motor regions simultaneously.","Enquanto estatísticas brutas apelam principalmente a circuitos analíticos, uma narrativa bem construída ativa regiões sensoriais, emocionais e motoras ao mesmo tempo."],
+    ["In international presentations and job interviews, this explains why a single concrete anecdote often outshines ten bullet points of abstract claims.","Em apresentações internacionais e entrevistas, isso explica por que uma única história concreta costuma brilhar mais que dez tópicos de afirmações abstratas."],
+    ["Crucially, great storytellers resist the urge to over-explain; they sketch just enough vivid detail for the listener's imagination to step in.","Crucialmente, grandes contadores de histórias resistem ao impulso de explicar demais; esboçam detalhes vívidos na medida para a imaginação do ouvinte entrar em cena."],
+    ["That's also why reading fiction and listening to real stories in English builds a depth of tone and intuition no isolated sentence list can replicate.","É também por isso que ler ficção e ouvir histórias reais em inglês constrói uma profundidade de tom e intuição que nenhuma lista isolada de frases replica."]
+   ],
+   gloss:[
+    ["striking","impressionante / marcante","A striking phenomenon"],
+    ["neural coupling","acoplamento neural","Sincronia cerebral entre falante e ouvinte"],
+    ["whereas","ao passo que / enquanto (contraste C1)","Excelente conector de contraste formal"],
+    ["outshines","ofusca / supera com brilho","One story outshines ten slides"],
+    ["over-explain","explicar em excesso","Resist the urge to over-explain"],
+    ["replicate","replicar / reproduzir","Hard to replicate artificially"]
+   ],
+   qs:[
+    ["What is 'neural coupling'?","When a listener's brain activity mirrors the storyteller's.",["Two computers connected by cable.","Memorizing vocabulary in pairs."]],
+    ["Why does a concrete story work better than abstract claims in interviews?","It activates sensory and emotional regions, making the point memorable.",["Because interviewers hate numbers.","Because stories are always shorter."]],
+    ["What mistake do great storytellers avoid?","Over-explaining instead of letting vivid details do the work.",["Using concrete details.","Pausing between ideas."]]
+   ]},
+  {id:"ci_c1_3",level:"C1",icon:"🧭",title:"The Craft of Clear Thinking in a Second Language",pt:"A arte de pensar com clareza em um segundo idioma",topic:"Pensamento & Escrita C1",min:4,
+   lines:[
+    ["There is a liberating milestone every serious language learner eventually hits: the first time you write or think through a tricky problem directly in English.","Existe um marco libertador que todo estudante dedicado eventualmente atinge: a primeira vez que você escreve ou resolve um problema difícil diretamente em inglês."],
+    ["Interestingly, research on the 'foreign language effect' suggests that reasoning in a second language can slightly reduce emotional bias and clarify trade-offs.","Curiosamente, pesquisas sobre o 'efeito da língua estrangeira' sugerem que raciocinar em outro idioma pode reduzir levemente o viés emocional e clarear prós e contras."],
+    ["Because you must choose words more deliberately, vague filler evaporates and you're forced to confront what you genuinely mean.","Como você precisa escolher palavras mais deliberadamente, enrolação vaga evapora e você é forçado a encarar o que realmente quer dizer."],
+    ["Still, many advanced learners fall into the trap of mistaking complexity for sophistication — stuffing simple thoughts into tangled clauses.","Ainda assim, muitos alunos avançados caem na armadilha de confundir complexidade com sofisticação — enfiando ideias simples em orações emboladas."],
+    ["True C1 clarity looks effortless precisely because every verb carries real weight and every transition earns its place.","A verdadeira clareza C1 parece sem esforço justamente porque cada verbo carrega peso real e cada transição merece estar ali."],
+    ["Aim to be unmistakable rather than impressive, and ironically, you will end up being both.","Busque ser inconfundível (cristalino) em vez de impressionante e, ironicamente, você acabará sendo ambos."]
+   ],
+   gloss:[
+    ["milestone","marco importante","A major milestone in fluency"],
+    ["trade-offs","prós e contras / concessões","Weigh the trade-offs carefully"],
+    ["evaporates","evapora / desaparece","Vague fluff evaporates"],
+    ["tangled clauses","orações emboladas / confusas","Tangled = emaranhado"],
+    ["earns its place","justifica sua presença","Expressão elegante de edição"],
+    ["unmistakable","inconfundível / cristalino","Unmistakable clarity"]
+   ],
+   qs:[
+    ["What does the 'foreign language effect' suggest?","Thinking in a second language can reduce emotional bias and clarify trade-offs.",["People forget their native language.","Second languages are always slower."]],
+    ["What trap do some advanced learners fall into?","Mistaking overly complex, tangled sentences for sophistication.",["Writing too clearly.","Using strong verbs."]],
+    ["What final advice does the narrator offer?","Aim to be unmistakable (clear), and you'll naturally sound impressive too.",["Use the longest words in the dictionary.","Avoid short sentences."]]
+   ]},
+
+  /* ---------- C2 ---------- */
+  {id:"ci_c2_1",level:"C2",icon:"✨",title:"On Untranslatable Words and Cultural Lenses",pt:"Sobre palavras intraduzíveis e lentes culturais",topic:"Linguística & Cultura C2",min:4,
+   lines:[
+    ["Every language carves human experience along slightly different seams, capturing subtle feelings that another tongue needs a whole paragraph to approximate.","Cada idioma recorta a experiência humana em costuras levemente diferentes, capturando sentimentos sutis que outra língua precisa de um parágrafo inteiro para aproximar."],
+    ["Portuguese speakers know this intimately through 'saudade' — a bittersweet ache of absence woven together with gratitude for what once was.","Falantes de português conhecem isso intimamente pela 'saudade' — uma dor agridoce de ausência tecida junto com gratidão pelo que já foi."],
+    ["English carries its own quiet treasures: 'serendipity' for a fortunate accident, 'petrichor' for the earthy scent after rain, or 'sonder' for realizing every passerby lives a story as vivid as yours.","O inglês guarda seus próprios tesouros silenciosos: 'serendipity' para um acaso feliz, 'petrichor' para o cheiro de terra molhada pós-chuva, ou 'sonder' para perceber que cada desconhecido vive uma história tão vívida quanto a sua."],
+    ["Strictly speaking, no concept is wholly untranslatable; given enough patience, we can always paraphrase an emotion.","A rigor, nenhum conceito é totalmente intraduzível; com paciência suficiente, sempre podemos parafrasear uma emoção."],
+    ["Yet having a single crisp label changes what we notice — it brings a fleeting sensation into sharp focus.","Ainda assim, ter um único rótulo nítido muda o que percebemos — traz uma sensação passageira para foco cristalino."],
+    ["Perhaps that is the deepest gift of reaching C2: you don't lose your first lens; you gain a second prism through which the world looks wider.","Talvez esse seja o maior presente de alcançar o C2: você não perde sua primeira lente; ganha um segundo prisma pelo qual o mundo parece mais amplo."]
+   ],
+   gloss:[
+    ["carves ... along different seams","recorta por costuras diferentes","Metáfora literária refinada"],
+    ["bittersweet","agridoce","Mistura de doçura e melancolia"],
+    ["serendipity","acaso feliz / descoberta afortunada","Palavra adorada no inglês avançado"],
+    ["petrichor","cheiro de terra molhada após chuva","Pronúncia: /PÉ-tri-kór/"],
+    ["fleeting","passageiro / fugaz","A fleeting moment / sensation"],
+    ["prism","prisma / ângulo de visão","A second prism on the world"]
+   ],
+   qs:[
+    ["What does 'petrichor' refer to?","The earthy scent that rises after rain.",["A bittersweet longing.","A fortunate accident."]],
+    ["Does the author believe these words are literally impossible to explain in another language?","No — we can paraphrase them, though a single word sharpens our awareness.",["Yes, they can never be explained.","Only Portuguese has them."]],
+    ["What is described as the deepest gift of C2 fluency?","Gaining a second cultural prism without losing your first.",["Forgetting your native tongue.","Translating faster than machines."]]
+   ]},
+  {id:"ci_c2_2",level:"C2",icon:"🎩",title:"The Subtle Art of Understatement and Irony",pt:"A arte sutil do understatement e da ironia",topic:"Pragmática & Humor C2",min:4,
+   lines:[
+    ["Should you ever find yourself caught in a torrential London downpour, don't be startled if a local smiles and remarks, 'A bit damp out today, isn't it?'","Caso você se veja preso numa chuva torrencial em Londres, não se assuste se um morador sorrir e comentar: 'Meio úmido lá fora hoje, né?'"],
+    ["Welcome to understatement — the deliberate habit of dialing down intensity so the contrast between calm words and chaotic reality delivers the humor.","Bem-vindo ao understatement — o hábito deliberado de baixar a intensidade para que o contraste entre palavras calmas e realidade caótica entregue o humor."],
+    ["To an unaccustomed ear, hearing 'Not bad at all' after a dazzling performance might sound lukewarm; in context, it can signal genuine admiration.","Para um ouvido desacostumado, ouvir 'Nada mal' depois de uma apresentação brilhante pode soar morno; no contexto, pode sinalizar admiração genuína."],
+    ["Similarly, in diplomatic business English, 'That's an ambitious timeline' rarely means praise — it is a velvet-gloved warning that the deadline is unrealistic.","Da mesma forma, no inglês corporativo diplomático, 'Esse é um prazo ambicioso' raramente é elogio — é um aviso em luva de pelica de que o prazo é irrealista."],
+    ["Decoding these layers isn't about memorizing a secret dictionary; it's about listening for tone, eyebrow raises, and what was pointedly left unsaid.","Decodificar essas camadas não é decorar um dicionário secreto; é escutar o tom, o levantar de sobrancelha e o que foi propositalmente deixado sem dizer."],
+    ["Once you start catching the subtext effortlessly, movies, boardrooms, and witty conversations open up in full high definition.","Assim que você passa a captar o subtexto sem esforço, filmes, salas de reunião e conversas espirituosas se abrem em altíssima definição."]
+   ],
+   gloss:[
+    ["torrential downpour","temporal / chuva torrencial","Bem mais forte que 'rain'"],
+    ["dialing down","baixando o volume / suavizando","Dial down the intensity"],
+    ["lukewarm","morno / pouco entusiasmado","A lukewarm reaction"],
+    ["velvet-gloved warning","aviso educadíssimo mas firme","Expressão figurada C2"],
+    ["pointedly","propositalmente / de forma calculada","Pointedly left unsaid"],
+    ["subtext","subtexto / o que está nas entrelinhas","Catch the subtext"]
+   ],
+   qs:[
+    ["In diplomatic English, what does 'That's an ambitious timeline' usually signal?","A polite warning that the deadline is probably unrealistic.",["Unconditional agreement.","Complete indifference."]],
+    ["How does understatement create humor?","Through the contrast between calm wording and an extreme situation.",["By shouting loudly.","By using rare Latin words."]],
+    ["What does 'lukewarm' mean when describing praise?","Morno / sem entusiasmo.",["Entusiástico ao extremo.","Grosseiro."]]
+   ]},
+  {id:"ci_c2_3",level:"C2",icon:"🌟",title:"Living Inside a Second Voice",pt:"Viver dentro de uma segunda voz",topic:"Identidade & Maestria C2",min:4,
+   lines:[
+    ["Ask multilingual speakers whether they feel slightly different depending on the language they speak, and most will nod without hesitation.","Pergunte a pessoas multilíngues se elas se sentem levemente diferentes conforme o idioma que falam, e a maioria concordará sem hesitar."],
+    ["This isn't about abandoning who you are; rather, each language nudges different rhythms of humor, directness, and cadence to the surface.","Não se trata de abandonar quem você é; antes, cada idioma traz à superfície ritmos diferentes de humor, objetividade e cadência."],
+    ["At the beginner stage, speaking feels like borrowing somebody else's coat — slightly stiff at the shoulders and awkward to move in.","No estágio iniciante, falar parece vestir o casaco emprestado de outra pessoa — um pouco rígido nos ombros e desconfortável para se mexer."],
+    ["Yet across hundreds of hours of input, imperfect chats, songs, and quiet reading, the fabric softens until it fits your own stride.","Contudo, ao longo de centenas de horas de input, conversas imperfeitas, músicas e leitura tranquila, o tecido amacia até vestir o seu próprio passo."],
+    ["You stop chasing a mythical 'zero-accent' mask and realize that clarity, warmth, and an unmistakable Brazilian spark are assets, not flaws.","Você para de perseguir uma máscara mítica de 'sotaque zero' e percebe que clareza, calor humano e seu brilho brasileiro são forças, não defeitos."],
+    ["Fluency, ultimately, is the moment English ceases to be a test you are trying to pass and becomes a home you are glad to live in.","Fluência, em última análise, é o momento em que o inglês deixa de ser uma prova que você tenta passar e se torna uma casa onde você gosta de morar."]
+   ],
+   gloss:[
+    ["nudges ... to the surface","traz suavemente à tona","Nudge = empurrãozinho gentil"],
+    ["cadence","cadência / musicalidade da fala","Rhythm and cadence"],
+    ["fits your own stride","encaixa no seu próprio passo","Hit your stride = pegar o ritmo perfeito"],
+    ["assets, not flaws","trunfos/qualidades, não defeitos","Turn your perspective into an asset"],
+    ["ceases to be","deixa de ser (formal C2)","Mais elegante que 'stops being'"],
+    ["ultimately","em última análise / no fim","Conector conclusivo C2"]
+   ],
+   qs:[
+    ["What metaphor describes speaking a new language at the beginner stage?","Borrowing somebody else's stiff coat.",["Flying an airplane.","Running a race."]],
+    ["How does the text view a speaker's natural accent?","Clarity and warmth matter most — your authentic voice is an asset, not a flaw.",["You must erase every trace of accent.","Accents prevent fluency."]],
+    ["How is true fluency defined in the final sentence?","When English stops being a test to pass and becomes a home to live in.",["Scoring 100% on a grammar sheet.","Never pausing for a word."]]
+   ]}
+];
+
+/* ===== ESTÚDIO DE SHADOWING (12 PACOTES DE RITMO, LINKING E ENTONAÇÃO · A1 AO C2) ===== */
+const SHADOW_PACKS = [
+  /* A1 */
+  {id:"sh_a1_1",level:"A1",icon:"👋",title:"Primeiras Conversas & Ritmo Básico",pt:"Contrações naturais e ligação simples",focus:"Contrações (I'm, It's) + Entonação",
+   items:[
+    {en:"Hi, I'm Iris! Nice to meet you.",rhythm:"**HI**, I'm **I**-ris! **NICE** to **MEET**‿you.",pt:"Oi, eu sou a Íris! Prazer em te conhecer.",tip:"Junte 'meet‿you' (soa quase 'mee-tchu') e dê sorriso na voz no 'Hi!'."},
+    {en:"Where are you from? I'm from Brazil.",rhythm:"**WHERE**‿are you **FROM**? ↘  I'm from Bra-**ZIL**. ↘",pt:"De onde você é? Eu sou do Brasil.",tip:"Wh-question desce no final (↘). 'Where are' liga rapidinho: /uér-âr/."},
+    {en:"How's your day going so far?",rhythm:"**HOW'S** your **DAY** **GO**-ing so **FAR**? ↘",pt:"Como está indo o seu dia até agora?",tip:"Reduza 'your' para /iâr/ curtinho e marque o ritmo em HOW'S – DAY – GO – FAR."},
+    {en:"Could you say that again, please?",rhythm:"Could‿you **SAY** that‿a-**GAIN**, **PLEASE**? ↗",pt:"Você pode dizer isso de novo, por favor?",tip:"Pergunta educada Sim/Não sobe no final (↗)! 'Could you' liga em /ku-dju/."},
+    {en:"Thank you so much! Have a great day!",rhythm:"**THANK**‿you so **MUCH**! **HAVE**‿a **GREAT** **DAY**!",pt:"Muito obrigado(a)! Tenha um ótimo dia!",tip:"Ligue 'have‿a' (/hé-vâ/) — nunca pause entre 'have' e 'a'!"}
+   ]},
+  {id:"sh_a1_2",level:"A1",icon:"☕",title:"Café, Números & Rotina Diária",pt:"Pedidos educados, horas e preços",focus:"Linking C+V + Ritmo de rotina",
+   items:[
+    {en:"I'd like an iced coffee and a croissant, please.",rhythm:"I'd **LIKE**‿an **ICED** **COF**-fee‿and‿a crois-**SANT**, **PLEASE**.",pt:"Eu gostaria de um café gelado e um croissant, por favor.",tip:"'Like‿an' cola tudo (/lai-kân/) e 'and‿a' vira um /â-nâ/ bem leve!"},
+    {en:"How much is this blue jacket?",rhythm:"How **MUCH**‿is this **BLUE** **JA**-cket? ↘",pt:"Quanto custa esta jaqueta azul?",tip:"Ligue 'much‿is' (/mâ-tchiz/) e destaque BLUE + JA-cket."},
+    {en:"I wake up at seven thirty every morning.",rhythm:"I **WAKE**‿up‿at **SE**-ven **THIR**-ty **EV**-ry **MOR**-ning.",pt:"Eu acordo às sete e meia toda manhã.",tip:"'Wake‿up‿at' vira um bloco só: /uei-kâ-pât/! 'Every' tem só 2 sílabas na fala: /év-ri/."},
+    {en:"My birthday is on October twenty-first.",rhythm:"My **BIRTH**-day‿is‿on Oc-**TO**-ber **TWEN**-ty-**FIRST**.",pt:"Meu aniversário é em 21 de outubro.",tip:"Atenção ao TH em 'birthday' e 'first' no final com /st/ bem claro."},
+    {en:"Let's grab a quick bite after work!",rhythm:"Let's **GRAB**‿a **QUICK** **BITE** **AF**-ter **WORK**!",pt:"Vamos comer algo rápido depois do trabalho!",tip:"'Grab‿a' liga em /gré-bâ/ — sinta a batida nos 4 tempos fortes."}
+   ]},
+
+  /* A2 */
+  {id:"sh_a2_1",level:"A2",icon:"✈️",title:"Viagem, Aeroporto & Direções",pt:"Sobrevivência real em inglês falado",focus:"Preposições átonas + Flap T",
+   items:[
+    {en:"Excuse me, where is gate twenty-four?",rhythm:"Ex-**CUSE** me, **WHERE**‿is **GATE** twen-ty-**FOUR**? ↘",pt:"Com licença, onde fica o portão 24?",tip:"No inglês americano, 'twenty' frequentemente suaviza o segundo T: /tué-ni/."},
+    {en:"Go straight ahead and turn left at the corner.",rhythm:"Go **STRAIGHT**‿a-**HEAD** and **TURN** **LEFT**‿at the **COR**-ner.",pt:"Siga reto e vire à esquerda na esquina.",tip:"'Straight‿ahead' liga o T com a vogal: /strei-râ-héd/!"},
+    {en:"We got on the train and arrived at noon.",rhythm:"We **GOT**‿on the **TRAIN** and‿a-**RRIVED**‿at **NOON**.",pt:"Pegamos o trem e chegamos ao meio-dia.",tip:"Ligue 'got‿on' (/gó-ron/) e 'arrived‿at' (/â-raiv-dât/)."},
+    {en:"Is there a pharmacy near the hotel?",rhythm:"Is **THERE**‿a **PHAR**-ma-cy **NEAR** the ho-**TEL**? ↗",pt:"Tem uma farmácia perto do hotel?",tip:"Pergunta Sim/Não sobe no final (↗)! Destaque PHAR-ma-cy e ho-TEL."},
+    {en:"Could I check in a little bit earlier?",rhythm:"Could‿I **CHECK**‿in‿a **LI**-ttle bit **EAR**-li-er? ↗",pt:"Posso fazer o check-in um pouquinho mais cedo?",tip:"'Check‿in‿a' flui como uma palavra só: /tché-ki-nâ/!"}
+   ]},
+  {id:"sh_a2_2",level:"A2",icon:"📞",title:"Telefone & Small Talk Natural",pt:"Reagir com naturalidade em conversas",focus:"Entonação calorosa + Blocos rápidos",
+   items:[
+    {en:"Hey, how's it going? Long time no see!",rhythm:"**HEY**, **HOW'S**‿it **GO**-ing? **LONG** **TIME** no **SEE**!",pt:"Oi, como vão as coisas? Quanto tempo!",tip:"'How's‿it' junta em /háu-zit/ — mantenha a melodia animada!"},
+    {en:"Sorry, you're breaking up a little bit.",rhythm:"**SO**-rry, you're **BREA**-king‿up‿a **LI**-ttle bit.",pt:"Desculpa, sua ligação está falhando um pouquinho.",tip:"'Breaking‿up‿a' liga em /brei-kin-â-pâ/ com fluxo contínuo."},
+    {en:"Hold on a second, let me check my calendar.",rhythm:"**HOLD**‿on‿a **SE**-cond, lem-me **CHECK** my **CA**-len-dar.",pt:"Espera um segundinho, deixa eu olhar minha agenda.",tip:"'Hold‿on‿a' = /houl-dó-nâ/; 'let me' reduz suavemente para /lé-mi/."},
+    {en:"No way! That's awesome — congratulations!",rhythm:"No **WAY**! That's **AWE**-some — con-gra-tu-**LA**-tions!",pt:"Mentira! Que demais — parabéns!",tip:"Exagere levemente a melodia no WAY e no AWE — inglês expressa emoção no pitch!"},
+    {en:"Sounds good! I'll text you the address later.",rhythm:"**SOUNDS** **GOOD**! I'll **TEXT**‿you the‿a-**DDRESS** **LA**-ter.",pt:"Combinado! Te mando o endereço por mensagem depois.",tip:"'The' antes de vogal ('address') soa /diː/: /di â-drés/."}
+   ]},
+
+  /* B1 */
+  {id:"sh_b1_1",level:"B1",icon:"🗣️",title:"Fala Real: Gonna, Wanna & Fillers",pt:"Como nativos realmente conectam frases",focus:"Reduções naturais + Ritmo fluido",
+   items:[
+    {en:"To be honest, I'm gonna take it easy tonight.",rhythm:"To be **HO**-nest, I'm gon-na **TAKE**‿it **EA**-sy to-**NIGHT**.",pt:"Para ser sincero(a), vou ficar de boa hoje à noite.",tip:"H mudo em 'honest' (/Ó-nist/)! 'Take‿it' cola em /tei-kit/."},
+    {en:"By the way, do you wanna grab lunch later?",rhythm:"By the **WAY**, d'you wan-na **GRAB** **LUNCH** **LA**-ter? ↗",pt:"Aliás, quer almoçar depois?",tip:"'Do you' na fala rápida vira /dju/! Sobe no final (↗)."},
+    {en:"I used to be nervous, but I'm getting used to it.",rhythm:"I **USED**‿to be **NER**-vous, but‿I'm ge-tting **USED**‿to‿it.",pt:"Eu costumava ficar nervoso(a), mas estou me acostumando.",tip:"'Used to' soa sempre /IÚS-tâ/ (som de S, nunca Z)!"},
+    {en:"It really depends on how much time we have.",rhythm:"It **REA**-lly de-**PENDS**‿on how much **TIME** we **HAVE**.",pt:"Depende muito de quanto tempo temos.",tip:"Ligue 'depends‿on' (/di-pén-zon/) sem pausa."},
+    {en:"I see your point, but let's look at the other side.",rhythm:"I **SEE** your **POINT**, but let's **LOOK**‿at the‿**O**-ther **SIDE**.",pt:"Entendo seu ponto, mas vamos olhar o outro lado.",tip:"Pausa curtinha na vírgula após 'point' deixa a discordância educada e natural."}
+   ]},
+  {id:"sh_b1_2",level:"B1",icon:"💻",title:"Tecnologia, Trabalho & Resolução",pt:"Falar em reuniões e calls sem travar",focus:"Phrasal verbs + Clareza profissional",
+   items:[
+    {en:"Sorry, my screen froze — can you hear me now?",rhythm:"**SO**-rry, my **SCREEN** **FROZE** — can you **HEAR** me **NOW**? ↗",pt:"Desculpa, minha tela travou — consegue me ouvir agora?",tip:"Note a queda em 'froze' e a subida clara em 'now?' (↗)."},
+    {en:"Have you tried restarting the app and logging in again?",rhythm:"Have you **TRIED** re-**STAR**-ting the‿**APP** and **LOG**-ging‿in‿a-**GAIN**? ↗",pt:"Você já tentou reiniciar o app e entrar de novo?",tip:"'Logging‿in‿again' liga tudo em cadeia: /ló-guin-in-â-guén/!"},
+    {en:"Let me share my screen so we can walk through it.",rhythm:"Lem-me **SHARE** my **SCREEN** so we can **WALK** **THROUGH**‿it.",pt:"Deixa eu compartilhar minha tela para vermos juntos.",tip:"'Through' = /thruː/ (rima com blue), ligando em 'it': /thru-wit/."},
+    {en:"Don't forget to back up your files in the cloud.",rhythm:"Don't for-**GET** to **BACK**‿up your **FILES**‿in the **CLOUD**.",pt:"Não esqueça de fazer backup dos seus arquivos na nuvem.",tip:"Ligue 'back‿up' (/bé-kâp/) e 'files‿in' (/fai-zân/)."},
+    {en:"That makes total sense — I'll send an update by Friday.",rhythm:"That makes **TO**-tal **SENSE** — I'll **SEND**‿an‿**UP**-date by **FRI**-day.",pt:"Faz todo sentido — mando uma atualização até sexta.",tip:"'Send‿an‿update' flui sem quebras: /sén-dâ-nâp-deit/."}
+   ]},
+
+  /* B2 */
+  {id:"sh_b2_1",level:"B2",icon:"🎵",title:"Schwa (/ə/), Elisão & Fluxo Nativo",pt:"O segredo rítmico da fala fluente",focus:"Weak forms + Elisão de /t/ e /d/",
+   items:[
+    {en:"Turn it off before you walk out of the room.",rhythm:"**TURN**‿it‿**OFF** be-fore you **WALK**‿out‿of the **ROOM**.",pt:"Desligue isso antes de sair do quarto.",tip:"'Turn‿it‿off' = /tãr-ni-tóf/; 'out‿of' = /áu-râ/ (US) ou /áu-tâv/!"},
+    {en:"I'll see you next week at the usual spot.",rhythm:"I'll **SEE** you **NEX**' **WEEK**‿at the **U**-sual **SPOT**.",pt:"Te vejo na semana que vem no lugar de sempre.",tip:"Elisão natural: o T de 'next' some antes do W de 'week' → 'nex week'!"},
+    {en:"I wish I had started practicing out loud much sooner.",rhythm:"I **WISH**‿I'd **STAR**-ted **PRAC**-ti-cing‿out **LOUD** much **SOO**-ner.",pt:"Queria ter começado a praticar em voz alta muito antes.",tip:"Na fala natural, 'I had' comprime para /aid/ — a ênfase cai em WISH, STAR-ted e LOUD."},
+    {en:"Would you mind giving me a quick piece of advice?",rhythm:"Wou-dju **MIND** **GI**-ving me‿a **QUICK** **PIECE**‿of‿ad-**VICE**? ↗",pt:"Você se importaria de me dar um conselho rápido?",tip:"Assimilação: 'Would you' = /uú-dju/; 'piece‿of‿advice' = /pi-sâ-vâd-vais/."},
+    {en:"On the one hand it's risky; on the other, it's worth trying.",rhythm:"On the **ONE** hand it's **RIS**-ky; on the **O**-ther, it's **WORTH** **TRY**-ing.",pt:"Por um lado é arriscado; por outro, vale tentar.",tip:"Contraste melódico: destaque ONE vs. O-ther e RIS-ky vs. WORTH."}
+   ]},
+  {id:"sh_b2_2",level:"B2",icon:"💼",title:"Entrevistas & Reuniões Internacionais",pt:"Falar com segurança e método STAR",focus:"Pausas estratégicas + Confiança vocal",
+   items:[
+    {en:"What excites me most about this role is the global impact.",rhythm:"What‿ex-**CITES** me **MOST**‿about this **ROLE** | is the **GLO**-bal **IM**-pact.",pt:"O que mais me anima nessa vaga é o impacto global.",tip:"Faça uma micro-pausa intencional onde está o '|' — transmite calma e autoridade!"},
+    {en:"At the time, our team was facing a tight deadline.",rhythm:"At the **TIME**, | our **TEAM** was **FA**-cing‿a **TIGHT** **DEAD**-line.",pt:"Naquela época, nossa equipe enfrentava um prazo apertado.",tip:"Pausa breve depois de 'At the time' prepara o ouvinte para a história STAR."},
+    {en:"To solve the bottleneck, I streamlined our weekly workflow.",rhythm:"To **SOLVE** the **BO**-ttleneck, | I **STREAM**-lined our **WEEK**-ly **WORK**-flow.",pt:"Para resolver o gargalo, simplifiquei nosso fluxo semanal.",tip:"Enfatize verbos de ação fortes: SOLVE e STREAM-lined."},
+    {en:"As a result, response times dropped by nearly forty percent.",rhythm:"As‿a re-**SULT**, | re-**SPONSE** times **DROPPED** by **NEAR**-ly **FOR**-ty per-**CENT**.",pt:"Como resultado, o tempo de resposta caiu quase quarenta por cento.",tip:"'As‿a' liga em /â-zâ/; dê destaque firme ao número (FOR-ty per-CENT)!"},
+    {en:"I'd love to hear how your team measures success in year one.",rhythm:"I'd **LOVE** to **HEAR** | how your **TEAM** **MEA**-sures suc-**CESS** in year **ONE**.",pt:"Adoraria ouvir como o time mede sucesso no primeiro ano.",tip:"Entonação aberta e curiosa no final mostra interesse genuíno."}
+   ]},
+
+  /* C1 */
+  {id:"sh_c1_1",level:"C1",icon:"🎙️",title:"Fala Espontânea & Método PREP",pt:"Comprar tempo e articular ideias ao vivo",focus:"Cadência executiva + Transições fluidas",
+   items:[
+    {en:"That's a nuanced question — off the top of my head, two points stand out.",rhythm:"That's‿a **NU**-anced **QUES**-tion — | off the **TOP**‿of my **HEAD**, | **TWO** points **STAND**‿out.",pt:"Essa é uma pergunta com nuances — de cabeça, dois pontos se destacam.",tip:"Use o ritmo em 3 blocos separados por pausas suaves para soar articulado(a)."},
+    {en:"Put differently, consistency quietly outperforms occasional intensity.",rhythm:"**PUT** **DI**-ff'rent-ly, | con-**SIS**-ten-cy **QUI**-et-ly out-per-**FORMS** oc-**CA**-sional in-**TEN**-si-ty.",pt:"Colocando de outra forma, consistência supera silenciosamente a intensidade esporádica.",tip:"'Differently' na fala fluida costuma ter 3 sílabas (/DI-frânt-li/)."},
+    {en:"A concrete illustration of this is how daily audio rewires your ear.",rhythm:"A **CON**-crete i-llu-**STRA**-tion‿of this | is how **DAI**-ly **AU**-dio re-**WIRES** your **EAR**.",pt:"Uma ilustração concreta disso é como o áudio diário reprograma seu ouvido.",tip:"Mantenha o fôlego estável até 'of this' e dê ênfase limpa em DAI-ly e re-WIRES."},
+    {en:"Sorry, I briefly lost my train of thought — what I'm getting at is clarity.",rhythm:"**SO**-rry, I **BRIEF**-ly lost my **TRAIN**‿of **THOUGHT** — | what‿I'm **GE**-tting‿at is **CLA**-ri-ty.",pt:"Desculpa, perdi rapidinho o fio da meada — onde quero chegar é clareza.",tip:"Recuperação calma e sem pressa soa 100% nativa."},
+    {en:"So overall, to wrap up, deliberate practice beats passive exposure.",rhythm:"So‿o-ver-**ALL**, to **WRAP**‿up, | de-**LI**-be-rate **PRAC**-tice **BEATS** **PA**-ssive‿ex-**PO**-sure.",pt:"Então no geral, para encerrar, prática deliberada vence exposição passiva.",tip:"Desça a voz com firmeza em 'exposure' (↘) para fechar o raciocínio."}
+   ]},
+  {id:"sh_c1_2",level:"C1",icon:"🤝",title:"Diplomacia, Negociação & Apresentações",pt:"Discordar com elegância e conduzir plateias",focus:"Suavização tonal (Softening) + Signposting",
+   items:[
+    {en:"I appreciate where you're coming from; however, I'd flag one trade-off.",rhythm:"I‿a-**PPRE**-ciate where you're **CO**-ming from; | how-**E**-ver, I'd **FLAG** **ONE** **TRADE**-off.",pt:"Entendo de onde você parte; contudo, eu sinalizaria um ponto de atenção.",tip:"Tom caloroso na primeira metade e firme, sem rispidez, após 'however'."},
+    {en:"Before we dive into the data, let me frame the core challenge.",rhythm:"Be-fore we **DIVE**‿in-to the **DA**-ta, | lem-me **FRAME** the **CORE** **CHA**-llenge.",pt:"Antes de mergulharmos nos dados, deixe-me enquadrar o desafio central.",tip:"Signposting claro prende a atenção da audiência desde o segundo 1."},
+    {en:"Would you be open to piloting this with a smaller group first?",rhythm:"Wou-dju be **O**-pen to **PI**-lo-ting this | with‿a **SMA**-ller **GROUP** **FIRST**? ↗",pt:"Você estaria aberto(a) a testar isso num grupo menor primeiro?",tip:"'Would you' = /uú-dju/; pergunta exploratória suave sobe levemente no final."},
+    {en:"To put that figure into perspective, it doubled in six months.",rhythm:"To **PUT** that **FI**-gure in-to per-**SPEC**-tive, | it **DOU**-bled‿in **SIX** **MONTHS**.",pt:"Para colocar esse número em perspectiva, ele dobrou em seis meses.",tip:"Enfatize DOU-bled e SIX MONTHS com clareza."},
+    {en:"That brings me to my final takeaway — and I'd welcome your questions.",rhythm:"That **BRINGS** me to my **FI**-nal **TAKE**-a-way — | and‿I'd **WEL**-come your **QUES**-tions.",pt:"Isso me leva à conclusão final — e ficarei feliz com suas perguntas.",tip:"Reduza ligeiramente a velocidade nas últimas 4 palavras para um fechamento memorável."}
+   ]},
+
+  /* C2 */
+  {id:"sh_c2_1",level:"C2",icon:"🎭",title:"Nuance, Ênfase Retórica & Ironia",pt:"Domínio prosódico e ritmo C2",focus:"Pausas dramáticas + Advérbios de postura",
+   items:[
+    {en:"Admittedly, the climb is steep; even so, it might well prove transformative.",rhythm:"Ad-**MI**-tted-ly, | the **CLIMB** is **STEEP**; | **E**-ven **SO**, it might **WELL** prove trans-**FOR**-ma-tive.",pt:"Reconheço que a subida é íngreme; ainda assim, pode muito bem ser transformadora.",tip:"Micro-pausa após 'Admittedly' e ênfase segura em WELL."},
+    {en:"Tempting as it may be to wait for perfection, momentum tips the balance.",rhythm:"**TEMP**-ting‿as‿it **MAY** be to **WAIT** for per-**FEC**-tion, | mo-**MEN**-tum **TIPS** the **BA**-lance.",pt:"Por mais tentador que seja esperar a perfeição, o embalo decide o jogo.",tip:"Ligue 'tempting‿as‿it' fluentemente, sem tropeçar nas sílabas curtas."},
+    {en:"Ostensibly, the change was minor — yet its ripple effects lasted years.",rhythm:"Os-**TEN**-si-bly, the **CHANGE** was **MI**-nor — | **YET** its **RI**-pple‿e-**FFECTS** **LAS**-ted **YEARS**.",pt:"Aparentemente, a mudança foi pequena — mas seus efeitos cascata duraram anos.",tip:"Um leve toque cético em 'Ostensibly' comunica o subtexto antes mesmo do 'yet'."},
+    {en:"Rarely have I seen a habit compound quite as quietly as daily reading.",rhythm:"**RARE**-ly have‿I **SEEN**‿a **HA**-bit com-**POUND** | **QUITE**‿as **QUI**-et-ly‿as **DAI**-ly **REA**-ding.",pt:"Raramente vi um hábito acumular resultado tão silenciosamente quanto ler todo dia.",tip:"Inversão enfática: dê peso especial na primeira palavra ('RARE-ly')."},
+    {en:"At its core, fluency isn't a mask you wear — it's a voice you grow into.",rhythm:"At‿its **CORE**, | **FLU**-en-cy **IS**-n't‿a **MASK** you **WEAR** — | it's‿a **VOICE** you **GROW**‿in-to.",pt:"Em sua essência, fluência não é uma máscara que você veste — é uma voz na qual você cresce.",tip:"Deixe a frase respirar no travessão — ritmo calmo é a assinatura do C2."}
+   ]},
+  {id:"sh_c2_2",level:"C2",icon:"👑",title:"Debate, Síntese & Ritmo de Palestra",pt:"Falar com elegância em discussões complexas",focus:"Síntese contrastiva + Controle de ritmo",
+   items:[
+    {en:"While proponents champion speed, critics contend that depth cannot be rushed.",rhythm:"**WHILE** pro-**PO**-nents **CHAM**-pion **SPEED**, | **CRI**-tics con-**TEND** that **DEPTH** can-not be **RUSHED**.",pt:"Enquanto defensores exaltam velocidade, críticos sustentam que profundidade não se apressa.",tip:"Pares contrastivos em destaque: PROPONENTS/SPEED vs. CRITICS/DEPTH."},
+    {en:"Skeptics might rightly point out the friction; nevertheless, the payoff is clear.",rhythm:"**SKEP**-tics might **RIGHT**-ly point‿out the **FRIC**-tion; | ne-ver-the-**LESS**, the **PAY**-off is **CLEAR**.",pt:"Céticos podem apontar com razão o atrito; contudo, o retorno é claro.",tip:"Fale 'nevertheless' com naturalidade rítmica: /né-vâr-dâ-LÉS/."},
+    {en:"Stripped of its jargon, the entire debate hinges on one simple question.",rhythm:"**STRIPPED**‿of‿its **JAR**-gon, | the‿en-**TIRE** de-**BATE** **HIN**-ges‿on **ONE** **SIM**-ple **QUES**-tion.",pt:"Despido do jargão, o debate inteiro gira em torno de uma pergunta simples.",tip:"Ligue 'stripped‿of‿its' (/stript-â-vits/) e 'hinges‿on' (/hin-djiz-on/)."},
+    {en:"We've already come this far — we might as well see it through to twenty twenty-seven.",rhythm:"We've‿al-**REA**-dy **COME** this **FAR** — | we might‿as **WELL** **SEE**‿it **THROUGH** to twen-ty twen-ty-**SE**-ven.",pt:"Já chegamos tão longe — melhor irmos até o fim até 2027.",tip:"'Might‿as well' soa quase um bloco só: /mai-râz uél/!"},
+    {en:"Ultimately, you don't just learn English — you expand the life you can imagine.",rhythm:"**UL**-ti-mate-ly, | you don't **JUST** **LEARN** **EN**-glish — | you‿ex-**PAND** the **LIFE** you can‿i-**MA**-gine.",pt:"Em última análise, você não apenas aprende inglês — expande a vida que consegue imaginar.",tip:"Feche com calma, clareza e confiança!"}
+   ]}
+];
 </script>
 
 <script>
@@ -5522,8 +6085,8 @@ const GOALS={
 
 /* ============================== ESTADO ============================== */
 const STORE="fluentpath_v1";
-function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},canDo:{},a1Exam:null,log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
-function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});m.canDo=Object.assign({},s.canDo||{});return m;}}catch(e){}return d;}
+function defaults(){return{profile:null,xp:0,skills:{grammar:0,vocab:0,reading:0,listening:0,speaking:0,writing:0,task:0},days:{},done:{},videos:{},exDone:{total:0},canDo:{},a1Exam:null,log:[],cards:{},newIntro:{},journal:[],badges:{},stats:{reviews:0,answered:0,correct:0},immersion:{songs:{},customSongs:[],lyrics:{},episodes:0,ciDone:{},shadowDone:{}},settings:{theme:"light",voice:"",rate:0.95,sound:true,snow:true,lastNotif:""},bestStreak:0};}
+function load(){const d=defaults();try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==="object"){const m=Object.assign(d,s);m.skills=Object.assign(defaults().skills,s.skills||{});m.stats=Object.assign(defaults().stats,s.stats||{});m.settings=Object.assign(defaults().settings,s.settings||{});m.immersion=Object.assign(defaults().immersion,s.immersion||{});m.immersion.lyrics=Object.assign({},m.immersion.lyrics||{});m.immersion.ciDone=Object.assign({},m.immersion.ciDone||{});m.immersion.shadowDone=Object.assign({},m.immersion.shadowDone||{});m.videos=Object.assign({},s.videos||{});m.exDone=Object.assign({total:0},s.exDone||{});m.canDo=Object.assign({},s.canDo||{});return m;}}catch(e){}return d;}
 let S=load();
 function save(){if(!CLOUD.applying)S.updatedAt=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast("Não consegui salvar seu progresso neste navegador.","bad");}cloudOnSave();}
 let ON_VIEW=null;
@@ -5783,7 +6346,8 @@ function stopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let REC=null;
 function listenOnce(onResult,onError,onEnd){const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=4;let got=false;r.onresult=e=>{got=true;onResult([...e.results[0]].map(x=>x.transcript));};r.onerror=e=>onError(e.error);r.onend=()=>onEnd(got);try{r.start();}catch(e){onError("start");}return r;}
-function stopAll(){stopSpeech();if(REC){try{REC.abort();}catch(e){}REC=null;}KEYH=null;}
+let LOOP_STOP=null;
+function stopAll(){if(LOOP_STOP){try{LOOP_STOP();}catch(e){}LOOP_STOP=null;}stopSpeech();if(REC){try{REC.abort();}catch(e){}REC=null;}KEYH=null;}
 let AC=null;
 function sfx(type){if(!S.settings.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.08],[880,.13]],bad:[[240,.12],[200,.16]],win:[[523,.1],[659,.1],[784,.1],[1047,.22]],chime:[[880,.16],[660,.16],[880,.28]]}[type]||[];let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9;});}catch(e){}}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-say]");if(el&&el.dataset.say)speak(el.dataset.say,el.dataset.rate?+el.dataset.rate:undefined);});
@@ -5937,7 +6501,7 @@ function unitConvPanel(u){
  const pronHtml=th?.pron?`<div class="pron-box mt"><b>🗣️ Dica de Pronúncia desta Unidade</b><div class="mt1">💡 ${esc(th.pron.tip)}</div><div class="mt1">${th.pron.items.map(it=>`<div class="row between small mt1" style="flex-wrap:nowrap"><span><b>${esc(it[0])}</b> — <span class="muted">${esc(it[1])}</span></span>${sayBtn(it[0])}</div>`).join("")}</div></div>`:"";
  return `<div class="card fade">
   <div class="row between"><div><span class="ex-tag w">💬 Somente Conversação & Pronúncia</span><h2 class="mt1" style="margin-bottom:2px">Fala, Diálogo & Pronúncia</h2><p class="small muted" style="margin:0">Ouça as frases modelo, treine o ritmo e pratique falando no microfone com avaliação palavra por palavra.</p></div>
-  <button class="btn primary" onclick="startActivity('${u.id}','speaking',()=>openUnit('${u.id}','conv'))">${d?`↻ Refazer Fala (${Math.round(d.score*100)}%)`:"🎙️ Treinar no Microfone →"}</button></div>
+  <div class="row"><button class="btn" onclick="openUnitShadowing('${u.id}')">🗣️ Shadowing</button><button class="btn primary" onclick="startActivity('${u.id}','speaking',()=>openUnit('${u.id}','conv'))">${d?`↻ Refazer Fala (${Math.round(d.score*100)}%)`:"🎙️ Microfone →"}</button></div></div>
   ${pronHtml}
   ${dlgHtml}
   <div class="mt"><h4>🎤 Frases para Treinar em Voz Alta (${u.speak.length})</h4>
@@ -6155,13 +6719,155 @@ function renderGrammarHub(lv,cat){
  }
 }
 
-/* ============================= CONVERSAÇÃO & PRONÚNCIA HUB ============================= */
+/* ============================= CONVERSAÇÃO, SHADOWING & PRONÚNCIA HUB ============================= */
+let SH_LV="ALL",SH_RATE=0.85,SH_VIEW="rhythm",SH_PT=true,SH_CUR=null,SH_IDX=0;
+function fmtRhythm(s){
+ return esc(s)
+  .replace(/\*\*([^*]+)\*\*/g,'<span class="st">$1</span>')
+  .replace(/‿/g,'<span class="lk">‿</span>')
+  .replace(/\|/g,'<span class="ps">|</span>');
+}
+function speakOne(text,rate,onDone){
+ if(!("speechSynthesis" in window)){toast("Seu navegador não suporta voz sintetizada. Use o Google Chrome 🙂","warn");if(onDone)onDone();return;}
+ speechSynthesis.cancel();
+ const v=getVoice();
+ const u=new SpeechSynthesisUtterance(String(text).trim());
+ u.lang=v?v.lang:"en-US";if(v)u.voice=v;u.rate=rate||S.settings.rate;
+ u.onend=()=>{if(onDone)onDone();};
+ u.onerror=()=>{if(onDone)onDone();};
+ speechSynthesis.speak(u);
+}
+function openUnitShadowing(uid){
+ const u=UNIT[uid];if(!u)return;
+ const items=u.speak.map(s=>({en:s,rhythm:s,pt:`Frase de prática da unidade ${u.title}`,tip:"Ouça o ritmo primeiro em 0.75x, depois fale junto com o áudio (shadowing) e teste no microfone!"}));
+ SH_CUR={id:"u_"+u.id,level:u.level,icon:u.icon,title:`Shadowing · ${u.title}`,pt:u.pt,focus:`Ritmo e pronúncia (${u.level})`,items,backUnit:u.id};
+ SH_IDX=0;SPEAK_TAB="shadowing";setNav("speaking");ON_VIEW="speaking";
+ renderShadowPlayer();window.scrollTo(0,0);
+}
+function openDialogueShadowing(uid){
+ const u=UNIT[uid],dg=A1_DEEP[uid]?.dialogue;if(!u||!dg)return;
+ const items=dg.lines.map(l=>({en:l[1],rhythm:l[1],pt:`${l[0]}: ${l[2]}`,tip:l[3]}));
+ SH_CUR={id:"dlg_"+uid,level:u.level,icon:"💬",title:`Shadowing · ${dg.title}`,pt:dg.context,focus:"Diálogo real falado",items};
+ SH_IDX=0;SPEAK_TAB="shadowing";setNav("speaking");ON_VIEW="speaking";
+ renderShadowPlayer();window.scrollTo(0,0);
+}
+function openShadowPack(id){
+ const pk=SHADOW_PACKS.find(p=>p.id===id);if(!pk)return;
+ SH_CUR=pk;SH_IDX=0;SPEAK_TAB="shadowing";setNav("speaking");ON_VIEW="speaking";
+ renderShadowPlayer();window.scrollTo(0,0);
+}
+function openCustomShadowing(){
+ const raw=($("#sh_custom")?.value||"").trim();
+ if(raw.length<6)return toast("Cole pelo menos 1 frase em inglês para treinar shadowing 🙂","warn");
+ const sents=raw.split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>2).slice(0,12);
+ SH_CUR={id:"custom_"+Date.now(),level:"Livre",icon:"✨",title:"Shadowing · Seu Texto",pt:`${sents.length} frase(s) personalizada(s)`,focus:"Ritmo, entonação e fala simultânea",items:sents.map(s=>({en:s,rhythm:s,pt:"Foque na melodia e nas ligações entre palavras!",tip:"Comece em 0.72x repetindo junto com a voz e depois suba para 1.0x!"}))};
+ SH_IDX=0;renderShadowPlayer();window.scrollTo(0,0);
+}
+function renderShadowPlayer(){
+ stopAll();
+ const pk=SH_CUR;if(!pk)return renderSpeakingHub();
+ const it=pk.items[SH_IDX]||pk.items[0];
+ const backCall=pk.backUnit?`openUnit('${pk.backUnit}','conv')`:"SH_CUR=null;SPEAK_TAB='shadowing';renderSpeakingHub()";
+ const stageText=SH_VIEW==="blind"
+  ? `<div class="ci-blind"><div style="font-size:2.2rem">🙈🎧</div><b>Modo Só Ouvido (Nível Ouro!)</b><div class="small muted mt1">Feche os olhos, dê play e imite a melodia diretamente pelo som — sem ler!</div></div>`
+  : SH_VIEW==="rhythm"
+   ? `<div class="sh-rhythm">${fmtRhythm(it.rhythm)}</div><div class="tiny muted mt1">🔴 <b>Sublinhado</b> = sílaba forte &nbsp;·&nbsp; <span style="color:var(--pine);font-weight:800">‿</span> = grude as palavras &nbsp;·&nbsp; <span style="color:var(--gold);font-weight:800">|</span> = micro-pausa</div>`
+   : `<div class="sh-rhythm">${esc(it.en)}</div>`;
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="${backCall}">← Voltar</button>
+  <div style="flex:1;min-width:200px"><div class="row">${lvChip(pk.level)}<span class="chip">🗣️ Estúdio de Shadowing</span><span class="chip">Frase ${SH_IDX+1} de ${pk.items.length}</span></div><h2 style="margin:4px 0 0">${pk.icon} ${esc(pk.title)}</h2><div class="small muted">${esc(pk.focus)}</div></div></div>
+ <div class="card fade">
+  <div class="qbar"><div style="width:${(SH_IDX+1)/pk.items.length*100}%"></div></div>
+  <div class="row between">
+   <div class="row">
+    <button class="btn sm ${SH_VIEW==="rhythm"?"primary":""}" onclick="SH_VIEW='rhythm';renderShadowPlayer()">🎯 Guia de Ritmo</button>
+    <button class="btn sm ${SH_VIEW==="clean"?"primary":""}" onclick="SH_VIEW='clean';renderShadowPlayer()">📄 Texto Limpo</button>
+    <button class="btn sm ${SH_VIEW==="blind"?"primary":""}" onclick="SH_VIEW='blind';renderShadowPlayer()">🙈 Só Ouvido</button>
+    <button class="btn sm ghost" onclick="SH_PT=!SH_PT;renderShadowPlayer()">${SH_PT?"🙈 Ocultar PT":"🇧🇷 Ver PT"}</button>
+   </div>
+   <div class="row">
+    <span class="tiny muted">Velocidade:</span>
+    ${[[0.70,"0.70x 🐢"],[0.85,"0.85x"],[1.0,"1.0x ⚡"],[1.15,"1.15x"]].map(([r,l])=>`<button class="btn sm ${Math.abs(SH_RATE-r)<0.02?"primary":""}" onclick="SH_RATE=${r};renderShadowPlayer()">${l}</button>`).join("")}
+   </div>
+  </div>
+  <div class="sh-stage">
+   ${stageText}
+   ${SH_PT&&SH_VIEW!=="blind"?`<div class="ci-pt mt1">🇧🇷 ${esc(it.pt)}</div>`:""}
+   ${it.tip?`<div class="pron-box mt1" style="margin-bottom:0"><b>💡 Dica de Ritmo & Ligação:</b> ${esc(it.tip)}</div>`:""}
+  </div>
+  <div id="sh_status" class="mt1"></div>
+  <div class="row mt">
+   <button class="btn primary" id="sh_play">▶ Ouvir (${SH_RATE.toFixed(2).replace(/\.00$/,".0")}x)</button>
+   <button class="btn" id="sh_loop">🔁 Loop Guiado 3x (Fale Junto!)</button>
+   <button class="btn ghost" id="sh_stop">⏹ Parar</button>
+  </div>
+  <div class="card mt" style="background:var(--card2);box-shadow:none">
+   <div class="row between">
+    <div style="flex:1;min-width:200px"><b>🎤 Passo Final — Teste seu Shadowing no Microfone</b><div class="small muted">Ouça o áudio e logo em seguida aperte o microfone e repita no mesmo ritmo!</div></div>
+    <button class="btn primary" id="sh_mic">${SR?"🎤 Gravar minha voz":"⌨️ Sem microfone neste navegador"}</button>
+   </div>
+   <div id="sh_mic_out" class="mt1"></div>
+  </div>
+  <div class="row between mt2">
+   <button class="btn" ${SH_IDX===0?"disabled":""} onclick="SH_IDX--;renderShadowPlayer()">← Anterior</button>
+   ${SH_IDX+1<pk.items.length?`<button class="btn primary" onclick="SH_IDX++;renderShadowPlayer()">Próxima frase →</button>`:`<button class="btn primary" id="sh_finish">🏆 Concluir Pacote (+15 XP)</button>`}
+  </div>
+ </div>`);
+ $("#sh_play").onclick=()=>{
+  stopAll();
+  $("#sh_status").innerHTML=`<span class="sh-pulse">🎧 Ouvindo em ${SH_RATE}x — fale junto (0,5s atrás da voz)!</span>`;
+  speakOne(it.en,SH_RATE,()=>{const st=$("#sh_status");if(st)st.innerHTML=`<span class="small muted">✅ Pronto! Clique em <b>🔁 Loop 3x</b> ou teste no <b>🎤 Microfone</b>.</span>`;});
+ };
+ $("#sh_stop").onclick=()=>{stopAll();const st=$("#sh_status");if(st)st.innerHTML="";};
+ $("#sh_loop").onclick=()=>{
+  stopAll();
+  let cancelled=false,rep=0,timer=null;
+  LOOP_STOP=()=>{cancelled=true;if(timer)clearTimeout(timer);};
+  const nextRep=()=>{
+   if(cancelled)return;
+   rep++;
+   if(rep>3){LOOP_STOP=null;const st=$("#sh_status");if(st)st.innerHTML=`<div class="fb ok" style="margin:0">🔥 3 repetições completas! Agora tente subir a velocidade ou ativar <b>🙈 Só Ouvido</b>!</div>`;sfx("ok");return;}
+   const st=$("#sh_status");if(st)st.innerHTML=`<span class="sh-pulse">🔁 Repetição ${rep}/3 — fale JUNTO com a voz imitando o ritmo!</span>`;
+   speakOne(it.en,SH_RATE,()=>{
+    if(cancelled)return;
+    const st2=$("#sh_status");if(st2)st2.innerHTML=`<span class="sh-pulse" style="background:var(--ok-soft);color:var(--ok)">🗣️ Sua vez de ecoar sozinho(a)... (${rep}/3)</span>`;
+    timer=setTimeout(nextRep,2200);
+   });
+  };
+  nextRep();
+ };
+ $("#sh_mic").onclick=()=>{
+  if(!SR)return toast("O reconhecimento de voz funciona melhor no Google Chrome!","warn");
+  stopAll();
+  const btn=$("#sh_mic"),out=$("#sh_mic_out");
+  btn.textContent="🎙️ Ouvindo... fale agora!";btn.disabled=true;
+  REC=listenOnce(alts=>{
+   const tgt=norm(it.en);
+   let best={score:0,flags:tgt.map(()=>false),said:alts[0]||""};
+   alts.forEach(a=>{const r=lcs(tgt,norm(a));if(r.score>best.score)best={...r,said:a};});
+   const pct=Math.round(best.score*100);
+   out.innerHTML=`<div class="fb ${pct>=75?"ok":pct>=50?"warn":"bad"}" style="margin:0"><b>${pct>=80?"🔥 Ritmo e clareza excelentes!":pct>=60?"👏 Muito bom! Repita mais 1 vez focando nas palavras em vermelho.":"💪 Quase lá! Faça 1 rodada do Loop 3x em 0.70x e tente de novo."} (${pct}%)</b>
+    <div class="mt1">Alvo: ${colorWords(tgt,best.flags)}</div>
+    <div class="small muted mt1">Você falou: “${esc(best.said)}”</div></div>`;
+   if(pct>=70){sfx("ok");addXP(4,"speaking",1,false);save();}
+  },err=>{out.innerHTML=`<div class="fb bad" style="margin:0">Não consegui captar o microfone (${esc(err)}). Confira a permissão do microfone no Chrome.</div>`;},
+  got=>{REC=null;btn.textContent="🎤 Gravar novamente";btn.disabled=false;if(!got&&!out.innerHTML)out.innerHTML=`<div class="fb warn" style="margin:0">Não ouvi sua voz — chegue mais perto do microfone e tente de novo!</div>`;});
+ };
+ if($("#sh_finish"))$("#sh_finish").onclick=()=>{
+  S.immersion.shadowDone=S.immersion.shadowDone||{};
+  S.immersion.shadowDone[pk.id]=(S.immersion.shadowDone[pk.id]||0)+1;
+  addXP(15,"speaking",5,true);save();
+  celebrate(`🗣️ Shadowing concluído: ${pk.title}! +15 XP`);
+  if(pk.backUnit)openUnit(pk.backUnit,"conv");else{SH_CUR=null;SPEAK_TAB="shadowing";renderSpeakingHub();}
+ };
+}
+
 function speakingBar(){
  const dlgCount=Object.values(A1_DEEP).filter(x=>x.dialogue).length;
  return `<div class="seg-tabs">
   <button class="${SPEAK_TAB==="practice"?"on":""}" onclick="SPEAK_TAB='practice';renderSpeakingHub()">🎙️ Fala & Escuta</button>
-  <button class="${SPEAK_TAB==="dialogues"?"on":""}" onclick="SPEAK_TAB='dialogues';renderSpeakingHub()">💬 Diálogos Comentados (${dlgCount})</button>
-  <button class="${SPEAK_TAB==="sounds"?"on":""}" onclick="SPEAK_TAB='sounds';renderSpeakingHub()">🔤 Guia dos Sons (Fonética)</button>
+  <button class="${SPEAK_TAB==="shadowing"?"on":""}" onclick="SPEAK_TAB='shadowing';SH_CUR=null;renderSpeakingHub()">🗣️ Shadowing (${SHADOW_PACKS.length})</button>
+  <button class="${SPEAK_TAB==="dialogues"?"on":""}" onclick="SPEAK_TAB='dialogues';renderSpeakingHub()">💬 Diálogos (${dlgCount})</button>
+  <button class="${SPEAK_TAB==="sounds"?"on":""}" onclick="SPEAK_TAB='sounds';renderSpeakingHub()">🔤 Guia dos Sons</button>
  </div>`;
 }
 
@@ -6171,14 +6877,30 @@ function renderSpeakingHub(lv){
  setNav("speaking");ON_VIEW="speaking";
  const c=exCounts(SPEAK_LV);
  let body="";
- if(SPEAK_TAB==="dialogues"){
+ if(SPEAK_TAB==="shadowing"){
+  const shDone=S.immersion.shadowDone||{};
+  const packs=SH_LV==="ALL"?SHADOW_PACKS:SHADOW_PACKS.filter(p=>p.level===SH_LV);
+  const doneCnt=SHADOW_PACKS.filter(p=>shDone[p.id]).length;
+  body=`<div class="card hero fade"><div class="row between"><div style="flex:1;min-width:250px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">🗣️ Método Shadowing · Alexander Arguelles</span><h2 style="margin:6px 0 4px">Estúdio de Shadowing (Imite em Tempo Real)</h2><p style="opacity:.93;margin:0;max-width:660px">Fale <b>junto com a voz</b> (meio segundo atrás), copiando ritmo, ligações (<b>‿</b>) e entonação. 5–10 minutos por dia transformam sua pronúncia e destravam o ouvido!</p></div><div class="center" style="min-width:120px"><div style="font-size:2rem;font-weight:800">${doneCnt}/${SHADOW_PACKS.length}</div><div class="small" style="opacity:.9">pacotes feitos</div></div></div></div>
+  <div class="card mt fade"><div class="grid g4">
+   <div class="vcard"><b>1. 🎧 Sinta o ritmo</b><div class="tiny muted mt1">Observe as sílabas fortes sublinhadas e as ligações (‿).</div></div>
+   <div class="vcard"><b>2. 🐢 Loop 0.70x</b><div class="tiny muted mt1">Use o <b>Loop 3x</b> falando junto com o áudio sem pausar.</div></div>
+   <div class="vcard"><b>3. ⚡ Ritmo 1.0x + Mic</b><div class="tiny muted mt1">Suba para velocidade normal e confira palavra por palavra no microfone.</div></div>
+   <div class="vcard"><b>4. 🙈 Só Ouvido</b><div class="tiny muted mt1">Esconda o texto e copie direto do som — onde a fluência nasce!</div></div>
+  </div></div>
+  <div class="card mt fade"><div class="row between"><b class="small">🎯 Filtrar pacotes por nível:</b><div class="row">${["ALL",...LV].map(k=>`<button class="btn sm ${SH_LV===k?"primary":""}" onclick="SH_LV='${k}';renderSpeakingHub()">${k==="ALL"?"✨ Todos ("+SHADOW_PACKS.length+")":k}</button>`).join("")}</div></div></div>
+  <div class="grid ex-g3 mt">${packs.map(p=>`<div class="card ex-card fade ${shDone[p.id]?"done":""}" onclick="openShadowPack('${p.id}')"><div><div class="row between"><span class="emoji">${p.icon}</span><div class="row">${shDone[p.id]?`<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ ${shDone[p.id]}x</span>`:""}${lvChip(p.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(p.title)}</h3><div class="small muted">${esc(p.pt)}</div><div class="tiny mt1" style="color:var(--pine);font-weight:700">🎯 ${esc(p.focus)}</div></div><div class="row between mt1"><span class="tiny muted">${p.items.length} frases com marcação rítmica</span><span class="ex-tag">Treinar →</span></div></div>`).join("")}</div>
+  <div class="card mt2 fade"><h3 style="margin-top:0">✨ Shadowing com Qualquer Texto ou Diálogo Seu</h3><p class="small muted" style="margin-top:0">Cole frases de uma série, entrevista, música ou apresentação em inglês para treinar com Loop Guiado 3x + Microfone!</p>
+   <textarea id="sh_custom" style="min-height:95px" placeholder="Ex.: Hi everyone, thanks for joining today! I'm really excited to share our progress with the team."></textarea>
+   <div class="row mt1"><button class="btn primary" onclick="openCustomShadowing()">🗣️ Iniciar Shadowing do meu texto →</button><button class="btn" onclick="go('immerse');IMM_TAB='ci';renderImmerse('ci')">🎧 Ir para Comprehensible Input →</button></div></div>`;
+ } else if(SPEAK_TAB==="dialogues"){
   const items=Object.entries(A1_DEEP).filter(([_,d])=>d.dialogue).map(([uid,d])=>({u:UNIT[uid],dg:d.dialogue})).filter(x=>x.u);
-  body=`<div class="card fade"><h3 style="margin-top:0">💬 Diálogos Reais Comentados com Áudio</h3><p class="small muted">Ouça o diálogo inteiro em velocidade normal ou 🐢 devagar, esconda a tradução para testar o ouvido e repita cada fala em voz alta (shadowing)!</p>
+  body=`<div class="card fade"><h3 style="margin-top:0">💬 Diálogos Reais Comentados com Áudio</h3><p class="small muted">Ouça o diálogo inteiro, esconda a tradução para testar o ouvido ou clique em <b>🗣️ Shadowing</b> para imitar fala por fala!</p>
   ${items.map(({u,dg},idx)=>{
    const fullAudio=dg.lines.map(l=>l[1]).join(" ");
    return `<details class="acc" ${idx===0?"open":""}><summary><span>${u.icon} <b>${esc(dg.title)}</b> <span class="muted small">· ${esc(u.title)}</span></span><span class="chip">${dg.lines.length} falas</span></summary>
    <div class="acc-body"><p class="small muted" style="margin:0 0 8px">${esc(dg.context)}</p>
-   <div class="dlg-box" style="margin:0"><div class="row between"><div class="row"><button class="btn sm primary" data-say="${esc(fullAudio)}">🔊 Ouvir diálogo inteiro</button><button class="btn sm" data-say="${esc(fullAudio)}" data-rate="0.72">🐢 Devagar</button></div><button class="btn sm ghost" onclick="toggleDlgPt(this)">🙈 Esconder traduções</button></div>
+   <div class="dlg-box" style="margin:0"><div class="row between"><div class="row"><button class="btn sm primary" data-say="${esc(fullAudio)}">🔊 Ouvir diálogo inteiro</button><button class="btn sm" data-say="${esc(fullAudio)}" data-rate="0.72">🐢 Devagar</button><button class="btn sm" onclick="openDialogueShadowing('${u.id}')">🗣️ Fazer Shadowing</button></div><button class="btn sm ghost" onclick="toggleDlgPt(this)">🙈 Esconder traduções</button></div>
    ${dg.lines.map(l=>`<div class="dlg-line"><div class="row between" style="flex-wrap:nowrap"><div><span class="dlg-spk">${esc(l[0])}</span><b>${esc(l[1])}</b></div>${sayBtn(l[1])}</div><div class="dlg-pt small muted mt1">🇧🇷 ${esc(l[2])}</div><div class="tiny mt1" style="color:var(--pine)">💡 ${esc(l[3])}</div></div>`).join("")}</div></div></details>`;
   }).join("")}</div>`;
  } else if(SPEAK_TAB==="sounds"){
@@ -6187,23 +6909,26 @@ function renderSpeakingHub(lv){
  } else {
   body=`<div class="card fade"><div class="row between"><div><b class="small">🎯 Nível do treino de conversação:</b><div class="row mt1">${["ALL",...LV].map(k=>`<button class="btn sm ${SPEAK_LV===k?"primary":""}" onclick="renderSpeakingHub('${k}')">${k==="ALL"?"✨ Todos (A1–C2)":k+" · "+LEVEL[k].name}</button>`).join("")}</div></div></div></div>
   <div class="grid ex-g2 mt">
-   <div class="card ex-card fade" onclick="startExTalk()" style="border-color:var(--primary)"><div><div class="row between"><span class="emoji">🗣️</span><span class="ex-tag">${c.talk} perguntas reais</span></div><h3 class="mt1" style="margin-bottom:4px">Conversação Falada no Microfone</h3><p class="small muted" style="margin:0">O app faz uma pergunta real em inglês. Você <b>responde falando</b> (ou digitando), recebe correção automática da sua gramática e vê a resposta modelo!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.talk||0} respondidas</span><span class="ex-tag w">🎤 Microfone + Corretor</span></div></div>
+   <div class="card ex-card fade" onclick="SPEAK_TAB='shadowing';SH_CUR=null;renderSpeakingHub()" style="border-color:var(--pine)"><div><div class="row between"><span class="emoji">🗣️</span><span class="ex-tag g">Novo! ${SHADOW_PACKS.length} pacotes</span></div><h3 class="mt1" style="margin-bottom:4px">Estúdio de Shadowing (Imitar em Tempo Real)</h3><p class="small muted" style="margin:0">Guia visual de <b>ritmo, sílaba tônica e ligações (‿)</b>, Loop Guiado 3x em 0.70x–1.15x, modo Só Ouvido e avaliação no microfone!</p></div><div class="row between mt1"><span class="tiny muted">Método Alexander Arguelles</span><span class="ex-tag g">Abrir estúdio →</span></div></div>
+   <div class="card ex-card fade" onclick="IMM_TAB='ci';CI_CUR=null;go('immerse')" style="border-color:var(--gold)"><div><div class="row between"><span class="emoji">🎧</span><span class="ex-tag w">Novo! ${CI_EPISODES.length} episódios + 104 histórias</span></div><h3 class="mt1" style="margin-bottom:4px">Comprehensible Input (Método Krashen i+1)</h3><p class="small muted" style="margin:0">Ouça histórias graduadas no seu nível com modo <b>Só Áudio</b>, <b>Glossário i+1 clicável</b>, destaque frase a frase e envio 1-clique aos Flashcards!</p></div><div class="row between mt1"><span class="tiny muted">Aquisição natural pelo ouvido</span><span class="ex-tag w">Abrir estúdio →</span></div></div>
+   <div class="card ex-card fade" onclick="startExTalk()" style="border-color:var(--primary)"><div><div class="row between"><span class="emoji">💬</span><span class="ex-tag">${c.talk} perguntas reais</span></div><h3 class="mt1" style="margin-bottom:4px">Conversação Falada no Microfone</h3><p class="small muted" style="margin:0">O app faz uma pergunta real em inglês. Você <b>responde falando</b> (ou digitando), recebe correção automática da sua gramática e vê a resposta modelo!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.talk||0} respondidas</span><span class="ex-tag w">🎤 Microfone + Corretor</span></div></div>
    <div class="card ex-card fade" onclick="startExSpeak()"><div><div class="row between"><span class="emoji">🎤</span><span class="ex-tag">${c.speak} frases</span></div><h3 class="mt1" style="margin-bottom:4px">Pronúncia Palavra a Palavra</h3><p class="small muted" style="margin:0">Ouça a frase (normal ou 🐢 devagar), repita em voz alta no microfone e veja cada palavra em <b>verde ou vermelho</b> com nota de pronúncia!</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.speak||0} treinadas</span><span class="ex-tag g">Feedback instantâneo</span></div></div>
    <div class="card ex-card fade" onclick="startExListen()"><div><div class="row between"><span class="emoji">🎧</span><span class="ex-tag">${c.listen} áudios</span></div><h3 class="mt1" style="margin-bottom:4px">Ditado & Escuta Ativa (Listening)</h3><p class="small muted" style="margin:0">Ouça frases do nível escolhido, digite o que entendeu e confira exatamente quais palavras você acertou ou perdeu no ouvido.</p></div><div class="row between mt1"><span class="tiny muted">✅ ${S.exDone?.listen||0} feitas</span><span class="ex-tag g">Normal e 🐢 devagar</span></div></div>
    <div class="card ex-card fade" onclick="pickUnit('speaking')"><div><div class="row between"><span class="emoji">🎯</span><span class="ex-tag">Por unidade</span></div><h3 class="mt1" style="margin-bottom:4px">Escolher um Tópico Específico</h3><p class="small muted" style="margin:0">Quer treinar fala de um tema exato (ex.: Números, Café, Viagem, Entrevistas)? Escolha qualquer unidade liberada da sua Trilha!</p></div><div class="row between mt1"><span class="tiny muted">Fala guiada por assunto</span><span class="ex-tag">Abrir lista →</span></div></div>
   </div>`;
  }
- main(`<div class="page-title"><div><h1>💬 Conversação & Pronúncia</h1><p class="muted">Área exclusiva para destravar a fala, o ouvido e a pronúncia — sem teoria pesada misturada.</p></div></div>${speakingBar()}${body}`);
+ main(`<div class="page-title"><div><h1>💬 Conversação & Shadowing</h1><p class="muted">Área exclusiva para destravar fala, ritmo, pronúncia e escuta ativa — sem teoria pesada misturada.</p></div></div>${speakingBar()}${body}`);
 }
 
-function mkQ(prompt,correct,wrong,extra={}){const options=shuffle([correct,...wrong]);return{prompt,options,answer:options.indexOf(correct),...extra};}
+function uniqOpts(correct,wrong){const nk=s=>String(s??"").trim();const seen=new Set([nk(correct)]);const out=[correct];(Array.isArray(wrong)?wrong:[]).forEach(w=>{const k=nk(w);if(k&&!seen.has(k)){seen.add(k);out.push(w);}});return shuffle(out);}
+function mkQ(prompt,correct,wrong,extra={}){const options=uniqOpts(correct,wrong);return{prompt,options,answer:options.indexOf(correct),...extra};}
 function runQuiz(ctx,qs){
  let i=0,ok=0;
  const show=()=>{const q=qs[i];main(`${head(ctx)}<div class="card fade" style="max-width:760px"><div class="qbar"><div style="width:${i/qs.length*100}%"></div></div><div class="row between"><span class="muted small">Pergunta ${i+1} de ${qs.length}</span><span class="muted small">✅ ${ok} acerto(s)</span></div>${q.audio?`<div class="mt"><button class="btn" data-say="${esc(q.audio)}">🔊 Ouvir de novo</button></div>`:""}<div class="qtext">${q.prompt}</div><div>${q.options.map((o,j)=>`<button class="opt" data-j="${j}"><span class="kbd">${j+1}</span> ${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`);
   if(q.audio)setTimeout(()=>speak(q.audio),350);
   $$(".opt").forEach(b=>b.onclick=()=>ans(+b.dataset.j));
   KEYH=e=>{const n=+e.key;if(n>=1&&n<=q.options.length)ans(n-1);};};
- const ans=j=>{KEYH=null;const q=qs[i],good=j===q.answer;if(good)ok++;S.stats.answered++;if(good)S.stats.correct++;
+ const ans=j=>{KEYH=null;const q=qs[i],good=(j===q.answer||String(q.options[j]).trim()===String(q.options[q.answer]).trim());if(good)ok++;S.stats.answered++;if(good)S.stats.correct++;
   $$(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.answer)b.classList.add("correct");else if(k===j)b.classList.add("wrong");});sfx(good?"ok":"bad");
   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?pick(PRAISE):`Quase! A resposta certa é “${esc(q.options[q.answer])}”.`}</b>${q.explain?`<div class="small mt1">💡 ${esc(q.explain)}</div>`:""}</div><button class="btn primary" id="nx">${i+1<qs.length?"Próxima →":"Ver resultado"}</button>`;
   const nx=$("#nx");nx.focus();nx.onclick=()=>{i++;i<qs.length?show():result(ctx,ok/qs.length);};};
@@ -6315,7 +7040,7 @@ const ACT={
  reading(ctx){const r=ctx.unit.reading;
   const words=r.text.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="w" data-say="${esc(t.replace(/[^A-Za-z'’-]/g,""))}">${esc(t)}</span>`:t).join("");
   main(`${head(ctx)}<div class="card fade"><div class="row between"><h3 style="margin:0">📖 ${esc(r.title)}</h3><div class="row"><button class="btn sm" data-say="${esc(r.text)}">🔊 Ouvir</button><button class="btn sm" data-say="${esc(r.text)}" data-rate="0.7">🐢 Devagar</button><button class="btn sm" onclick="stopSpeech()">⏹ Parar</button><a class="btn sm" href="https://translate.google.com/?sl=en&tl=pt&text=${encodeURIComponent(r.text)}&op=translate" target="_blank" rel="noopener">🇧🇷 Tradução de apoio</a></div></div><p class="muted small mt1">💡 Clique em qualquer palavra para ouvir a pronúncia. Leia o texto inteiro primeiro tentando entender pelo contexto — só use a tradução se travar!</p><div class="reading">${words}</div></div>
-  <div class="card mt fade"><h3>❓ Perguntas</h3>${r.qs.map((q,i)=>{const o=shuffle([q[1],...q[2]]);return `<div class="rq mt" data-ans="${esc(q[1])}"><b>${i+1}. ${esc(q[0])}</b>${o.map(x=>`<label class="radio"><input type="radio" name="rq${i}" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>`;}).join("")}<div class="row mt"><button class="btn primary" id="check">Verificar respostas</button></div><div id="fbk"></div></div>`);
+  <div class="card mt fade"><h3>❓ Perguntas</h3>${r.qs.map((q,i)=>{const o=uniqOpts(q[1],q[2]);return `<div class="rq mt" data-ans="${esc(q[1])}"><b>${i+1}. ${esc(q[0])}</b>${o.map(x=>`<label class="radio"><input type="radio" name="rq${i}" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>`;}).join("")}<div class="row mt"><button class="btn primary" id="check">Verificar respostas</button></div><div id="fbk"></div></div>`);
   $("#check").onclick=()=>{const blocks=$$(".rq");if(blocks.some(b=>!$("input:checked",b)))return toast("Responda todas as perguntas 😉","warn");let ok=0;
    blocks.forEach(b=>{const sel=$("input:checked",b),ans=b.dataset.ans;$$("label",b).forEach(l=>{const inp=$("input",l);inp.disabled=true;if(inp.value===ans)l.classList.add("ok");else if(inp===sel)l.classList.add("bad");});if(sel.value===ans)ok++;});
    S.stats.answered+=blocks.length;S.stats.correct+=ok;const sc=ok/blocks.length;$("#check").remove();sfx(sc>=.5?"ok":"bad");
@@ -7094,13 +7819,144 @@ function songPill(id,title,tip,delBtn="",hasGame=false){
  const lbl=["⬜ Ainda não comecei","🎧 Entendi o refrão","🎤 Canto junto!"][st];
  return `<div class="task ${st===2?"done":""}" style="opacity:${st===2?.92:1}"><button class="btn sm ${st===2?"primary":""}" style="${st===1?"border-color:var(--warn);color:var(--warn)":""}" onclick="cycleSong('${id}')">${lbl}</button><div class="grow"><b>${esc(title)}</b> ${hasLy?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">📖 Letra salva</span>':""}${tip?`<div class="small muted">${esc(tip)}</div>`:""}</div><button class="btn sm" onclick="openSongStudio('${id}','lyrics')">▶️ Ouvir & Letra</button>${hasGame?`<button class="btn sm primary" onclick="playSongGame('${id}')">🎮 Complete</button>`:""}${delBtn}</div>`;
 }
+/* ================== COMPREHENSIBLE INPUT STUDIO (KRASHEN i+1) ================== */
+let CI_LV="ALL",CI_MODE="gloss",CI_RATE=0.90,CI_CUR=null,CI_SOURCE="episodes",CI_ACTIVE=-1;
+function highlightGloss(text,gloss){
+ let out=esc(text);
+ (gloss||[]).forEach((g,idx)=>{
+  const key=esc(g[0]).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  if(!key)return;
+  const re=new RegExp("\\b("+key+")\\b","i");
+  out=out.replace(re,`<span class="ci-gloss-w" onclick="event.stopPropagation();showCiGloss(${idx})">$1</span>`);
+ });
+ return out;
+}
+function showCiGloss(idx){
+ const ep=CI_CUR;if(!ep||!ep.gloss||!ep.gloss[idx])return;
+ const g=ep.gloss[idx],box=$("#ci_pop");
+ speak(g[0].replace(/\.\.\./g," "),0.9);
+ if(box)box.innerHTML=`<div class="ci-pop"><div class="row between"><div><span class="ex-tag g">✨ Vocabulário i+1</span> <b class="big2" style="margin-left:6px">${esc(g[0])}</b> → <b style="color:var(--pine)">${esc(g[1])}</b></div><div class="row">${sayBtn(g[0].replace(/\.\.\./g," "))}<button class="btn sm ghost" onclick="$('#ci_pop').innerHTML=''">✕</button></div></div><div class="small muted mt1">💡 ${esc(g[2])}</div></div>`;
+}
+function addCiGlossCards(){
+ const ep=CI_CUR;if(!ep||!ep.gloss?.length)return;
+ addPackCards(ep.gloss.map(g=>[g[0],g[1],g[2]]),"Input "+ep.level);
+}
+function openCiEpisode(id){
+ const ep=CI_EPISODES.find(e=>e.id===id);if(!ep)return;
+ CI_CUR=ep;CI_ACTIVE=-1;CI_MODE="gloss";IMM_TAB="ci";setNav("immerse");ON_VIEW="immerse";
+ renderCiPlayer();window.scrollTo(0,0);
+}
+function openUnitAsCi(uid){
+ const u=UNIT[uid];if(!u||!u.reading)return;
+ const sents=u.reading.text.match(/[^.!?]+[.!?]+/g)||[u.reading.text];
+ const gloss=u.vocab.slice(0,6).map(w=>[w[0].split(" / ")[0],w[1],w[2]||""]);
+ CI_CUR={id:"u_"+u.id,level:u.level,icon:u.icon,title:u.reading.title,pt:`História da unidade ${u.title} (${u.pt})`,topic:"Trilha "+u.level,min:2,lines:sents.map(s=>[s.trim(),"Use o Google Tradutor ou clique nas palavras destacadas i+1 para conferir o sentido pelo contexto!"]),gloss,qs:u.reading.qs,isUnit:true};
+ CI_ACTIVE=-1;CI_MODE="gloss";IMM_TAB="ci";setNav("immerse");ON_VIEW="immerse";
+ renderCiPlayer();window.scrollTo(0,0);
+}
+function playCiFull(startIdx=0){
+ stopAll();
+ const ep=CI_CUR;if(!ep)return;
+ let idx=startIdx,cancelled=false;
+ LOOP_STOP=()=>{cancelled=true;CI_ACTIVE=-1;$$(".ci-line").forEach(el=>el.classList.remove("active"));};
+ const step=()=>{
+  if(cancelled||idx>=ep.lines.length){LOOP_STOP=null;CI_ACTIVE=-1;$$(".ci-line").forEach(el=>el.classList.remove("active"));const st=$("#ci_play_st");if(st&&!cancelled)st.innerHTML=`<span class="small" style="color:var(--ok);font-weight:700">✅ Episódio ouvido até o fim! Agora responda às perguntas de sentido abaixo.</span>`;return;}
+  CI_ACTIVE=idx;
+  $$(".ci-line").forEach((el,k)=>el.classList.toggle("active",k===idx));
+  const curEl=$$(".ci-line")[idx];if(curEl)curEl.scrollIntoView({behavior:"smooth",block:"nearest"});
+  const st=$("#ci_play_st");if(st)st.innerHTML=`<span class="sh-pulse">🎧 Tocando frase ${idx+1} de ${ep.lines.length} (${CI_RATE}x)...</span>`;
+  speakOne(ep.lines[idx][0],CI_RATE,()=>{idx++;if(!cancelled)setTimeout(step,320);});
+ };
+ step();
+}
+function shadowFromCi(){
+ const ep=CI_CUR;if(!ep)return;
+ SH_CUR={id:"ci_"+ep.id,level:ep.level,icon:ep.icon,title:`Shadowing · ${ep.title}`,pt:ep.pt,focus:"Shadowing direto do Comprehensible Input",items:ep.lines.map(l=>({en:l[0],rhythm:l[0],pt:l[1],tip:"Ouça em 0.85x primeiro e repita acompanhando a melodia natural da história!"}))};
+ SH_IDX=0;SPEAK_TAB="shadowing";setNav("speaking");ON_VIEW="speaking";
+ renderShadowPlayer();window.scrollTo(0,0);
+}
+function renderCiPlayer(){
+ stopAll();
+ const ep=CI_CUR;if(!ep)return renderImmerse("ci");
+ const done=(S.immersion.ciDone||{})[ep.id];
+ let contentHtml="";
+ if(CI_MODE==="blind"){
+  contentHtml=`<div class="ci-blind"><div style="font-size:2.4rem">🎧✨</div><h3 style="margin:6px 0">Passo 1: Só Áudio (Compreensão pelo Ouvido)</h3><p class="small muted" style="max-width:520px;margin:0 auto">Clique em <b>▶ Ouvir episódio inteiro</b> e tente captar a ideia geral da história sem ler — exatamente como o método Krashen recomenda! Depois troque para <b>🇬🇧 Inglês + Glossário i+1</b>.</p></div>`;
+ } else {
+  contentHtml=`<div id="ci_pop"></div>`+ep.lines.map((l,i)=>`<div class="ci-line ${CI_ACTIVE===i?"active":""}" onclick="playCiFull(${i})" style="cursor:pointer"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="ci-en">${CI_MODE==="gloss"?highlightGloss(l[0],ep.gloss):esc(l[0])}</div>${CI_MODE==="bilingual"?`<div class="ci-pt">🇧🇷 ${esc(l[1])}</div>`:""}</div>${sayBtn(l[0],"🔊")}</div></div>`).join("");
+ }
+ const glossChips=ep.gloss?.length?`<div class="card mt fade"><div class="row between"><div><b>✨ Palavras-alvo i+1 deste episódio (${ep.gloss.length})</b><div class="tiny muted">Clique em qualquer palavra para ouvir e ver a dica contextual:</div></div><button class="btn sm primary" onclick="addCiGlossCards()">🃏 + Enviar para Flashcards</button></div><div class="row mt1">${ep.gloss.map((g,i)=>`<button class="btn sm" onclick="showCiGloss(${i})">✨ <b>${esc(g[0])}</b></button>`).join("")}</div></div>`:"";
+ const qsHtml=ep.qs?.length?`<div class="card mt fade"><h3 style="margin-top:0">🧠 Checagem de Sentido (Meaning First)</h3><p class="small muted" style="margin-top:0">O objetivo do Comprehensible Input é entender a <b>mensagem</b> — não traduzir cada vírgula!</p>${ep.qs.map((q,i)=>{const o=uniqOpts(q[1],q[2]);return `<div class="rq mt" data-ans="${esc(q[1])}"><b>${i+1}. ${esc(q[0])}</b>${o.map(x=>`<label class="radio"><input type="radio" name="ciq${i}" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>`;}).join("")}<div class="row mt"><button class="btn primary" id="ci_chk">✅ Conferir compreensão (+15 XP)</button><button class="btn" onclick="shadowFromCi()">🗣️ Fazer Shadowing desta história →</button></div><div id="ci_fbk"></div></div>`:"";
+ main(`<div class="act-head fade"><button class="btn ghost" onclick="CI_CUR=null;renderImmerse('ci')">← Voltar aos Episódios</button>
+  <div style="flex:1;min-width:200px"><div class="row">${lvChip(ep.level)}<span class="chip">🎧 Comprehensible Input · i+1</span><span class="chip">⏱️ ~${ep.min} min</span>${done?`<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Concluído (${done}x)</span>`:""}</div><h2 style="margin:4px 0 0">${ep.icon} ${esc(ep.title)}</h2><div class="small muted">${esc(ep.pt)}</div></div></div>
+ <div class="card fade">
+  <div class="row between">
+   <div class="row">
+    <button class="btn primary" onclick="playCiFull(0)">▶ Ouvir episódio inteiro</button>
+    <button class="btn ghost" onclick="stopAll();$('#ci_play_st').innerHTML=''">⏹ Parar</button>
+   </div>
+   <div class="row">
+    <span class="tiny muted">Velocidade:</span>
+    ${[[0.70,"0.70x 🐢"],[0.85,"0.85x"],[0.95,"1.0x"],[1.12,"1.15x"]].map(([r,l])=>`<button class="btn sm ${Math.abs(CI_RATE-r)<0.02?"primary":""}" onclick="CI_RATE=${r};renderCiPlayer()">${l}</button>`).join("")}
+   </div>
+  </div>
+  <div id="ci_play_st" class="mt1"></div>
+  <div class="seg-tabs mt1" style="margin-bottom:6px">
+   <button class="${CI_MODE==="blind"?"on":""}" onclick="CI_MODE='blind';renderCiPlayer()">🎧 1. Só Áudio</button>
+   <button class="${CI_MODE==="gloss"?"on":""}" onclick="CI_MODE='gloss';renderCiPlayer()">🇬🇧 2. Inglês + Glossário i+1</button>
+   <button class="${CI_MODE==="bilingual"?"on":""}" onclick="CI_MODE='bilingual';renderCiPlayer()">🇧🇷 3. Modo Bilíngue</button>
+  </div>
+  ${contentHtml}
+ </div>
+ ${glossChips}${qsHtml}`);
+ if($("#ci_chk"))$("#ci_chk").onclick=()=>{
+  const blocks=$$(".rq");if(blocks.some(b=>!$("input:checked",b)))return toast("Responda todas as perguntas de sentido 😉","warn");
+  let ok=0;
+  blocks.forEach(b=>{const sel=$("input:checked",b),ans=b.dataset.ans;$$("label",b).forEach(l=>{const inp=$("input",l);inp.disabled=true;if(inp.value===ans)l.classList.add("ok");else if(inp===sel)l.classList.add("bad");});if(sel.value===ans)ok++;});
+  $("#ci_chk").remove();
+  S.immersion.ciDone=S.immersion.ciDone||{};
+  S.immersion.ciDone[ep.id]=(S.immersion.ciDone[ep.id]||0)+1;
+  addXP(15,"listening",ep.min||3,true);save();
+  const sc=Math.round(ok/blocks.length*100);
+  sfx(sc>=60?"ok":"bad");
+  $("#ci_fbk").innerHTML=`<div class="fb ${sc>=60?"ok":"warn"}"><b>${sc===100?"🎉 Compreensão 100%!":"👏 Você captou "+ok+" de "+blocks.length+" ideias!"}</b> +15 XP de Comprehensible Input! Dica: clique em <b>🗣️ Fazer Shadowing desta história</b> para transformar esse input em fala ativa!</div>`;
+ };
+}
+
+function renderCiHubBody(){
+ const done=S.immersion.ciDone||{};
+ const doneCnt=CI_EPISODES.filter(e=>done[e.id]).length;
+ const eps=CI_LV==="ALL"?CI_EPISODES:CI_EPISODES.filter(e=>e.level===CI_LV);
+ const uList=(CI_LV==="ALL"?ALL_UNITS:LEVEL[CI_LV].units).filter(u=>u.reading?.text);
+ return `<div class="card hero fade"><div class="row between"><div style="flex:1;min-width:250px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">🎧 Método Stephen Krashen · i+1</span><h2 style="margin:6px 0 4px">Estúdio de Comprehensible Input</h2><p style="opacity:.93;margin:0;max-width:660px">Você adquire inglês de verdade quando ouve e lê histórias interessantes em que entende <b>80% a 90%</b> e absorve os <b>10% novos (+1)</b> pelo contexto — sem estresse!</p></div><div class="center" style="min-width:120px"><div style="font-size:2rem;font-weight:800">${doneCnt}/${CI_EPISODES.length}</div><div class="small" style="opacity:.9">episódios ouvidos</div></div></div></div>
+ <div class="card mt fade"><div class="grid g3">
+  <div class="vcard"><b>1. 🎧 Só Áudio primeiro</b><div class="tiny muted mt1">Ouça a história inteira focando no sentido geral — sem se cobrar por palavras isoladas.</div></div>
+  <div class="vcard"><b>2. 🇬🇧 Inglês + Glossário i+1</b><div class="tiny muted mt1">Acompanhe o texto destacando frase por frase e clique nas palavras amarelas (i+1) para ver o sentido na hora.</div></div>
+  <div class="vcard"><b>3. 🗣️ Feche com Shadowing</b><div class="tiny muted mt1">Envie as palavras novas pros Flashcards e faça 1 rodada de Shadowing da história!</div></div>
+ </div></div>
+ <div class="card mt fade"><div class="row between">
+  <div class="row">${["ALL",...LV].map(k=>`<button class="btn sm ${CI_LV===k?"primary":""}" onclick="CI_LV='${k}';renderImmerse('ci')">${k==="ALL"?"✨ Todos os níveis":k}</button>`).join("")}</div>
+  <div class="row">
+   <button class="btn sm ${CI_SOURCE==="episodes"?"primary":""}" onclick="CI_SOURCE='episodes';renderImmerse('ci')">🎙️ Episódios i+1 (${CI_EPISODES.length})</button>
+   <button class="btn sm ${CI_SOURCE==="units"?"primary":""}" onclick="CI_SOURCE='units';renderImmerse('ci')">📖 Histórias da Trilha (${ALL_UNITS.length})</button>
+  </div>
+ </div></div>
+ ${CI_SOURCE==="episodes"
+  ? `<div class="grid ex-g3 mt">${eps.map(e=>`<div class="card ex-card fade ${done[e.id]?"done":""}" onclick="openCiEpisode('${e.id}')"><div><div class="row between"><span class="emoji">${e.icon}</span><div class="row">${done[e.id]?`<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ ${done[e.id]}x</span>`:""}${lvChip(e.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(e.title)}</h3><div class="small muted">${esc(e.pt)}</div><div class="tiny mt1" style="color:var(--pine);font-weight:700">📌 ${esc(e.topic)} · ${e.gloss.length} palavras i+1</div></div><div class="row between mt1"><span class="tiny muted">⏱️ ~${e.min} min · 3 modos de áudio</span><span class="ex-tag g">Ouvir →</span></div></div>`).join("")}</div>`
+  : `<div class="grid ex-g3 mt">${uList.map(u=>`<div class="card ex-card fade ${done["u_"+u.id]?"done":""}" onclick="openUnitAsCi('${u.id}')"><div><div class="row between"><span class="emoji">${u.icon}</span><div class="row">${done["u_"+u.id]?'<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Feita</span>':""}${lvChip(u.level)}</div></div><h3 class="mt1" style="margin-bottom:2px">${esc(u.reading.title)}</h3><div class="small muted">${esc(u.title)} · ${esc(u.pt)}</div></div><div class="row between mt1"><span class="tiny muted">Áudio frase a frase + glossário</span><span class="ex-tag">Abrir no player →</span></div></div>`).join("")}</div>`}`;
+}
+
 function renderImmerse(tab){
  if(tab)IMM_TAB=tab;
+ setNav("immerse");ON_VIEW="immerse";
+ if(IMM_TAB==="ci"&&CI_CUR)return renderCiPlayer();
  const allSongs=[...ARTISTS.flatMap(a=>a.songs),...(S.immersion.customSongs||[])];
  const ready=allSongs.filter(s=>(S.immersion.songs[s.id]||0)===2).length;
  const dLolla=daysToLolla();
  let body="";
- if(IMM_TAB==="music"){
+ if(IMM_TAB==="ci"){
+  body=renderCiHubBody();
+ } else if(IMM_TAB==="music"){
   body=`<div class="card hero fade"><div class="row between"><div class="snoopy-hero" style="flex:1;min-width:260px">${SNOOPY_HERO()}<div style="flex:1;min-width:220px"><span class="chip" style="background:rgba(255,255,255,.22);color:#fff">🎸 Contagem regressiva · ${dLolla} dias para 21 de março (Lolla!)</span><h2 class="mt1" style="margin-bottom:4px">Missão Lollapalooza + Taylor Swift 🎤</h2><p style="opacity:.92;margin:0;max-width:600px">Agora você pode treinar com o jogo <b>🎮 Complete a Música</b>, ouvindo cada trecho (normal ou 🐢 devagar) e dando play no Spotify ou MP3!</p><div class="row mt1"><button class="btn sm" style="background:#fff;color:var(--primary);border:0" onclick="openLyricStudio()">✨ Colar qualquer refrão e jogar</button></div></div></div><div class="center"><div style="font-size:2.2rem;font-weight:800">${ready}/${allSongs.length}</div><div class="small" style="opacity:.9">prontas para cantar</div><div class="bar mt1" style="width:140px;background:rgba(255,255,255,.25)"><div style="width:${allSongs.length?ready/allSongs.length*100:0}%;background:#fff"></div></div></div></div></div>
   <div class="card mt fade"><h3>🎧 Método em 4 passos para cantar sem travar</h3><div class="grid g4 mt1">
    <div class="vcard"><b>1. Comece pelo refrão</b><div class="small muted mt1">O refrão (chorus) repete 3 ou 4 vezes. Aprenda só ele primeiro — já resolve metade do show!</div></div>
@@ -7137,7 +7993,11 @@ function renderImmerse(tab){
   </div></div>`;
  }
  main(`<div class="page-title"><div><h1>🎬 Imersão · Séries & Música</h1><p class="muted">Traga o inglês para as coisas que você já ama — aprender cantando e assistindo fixa muito mais!</p></div></div>
- <div class="seg-tabs"><button class="${IMM_TAB==="music"?"on":""}" onclick="renderImmerse('music')">🎵 Música & Missão Lolla (21/03)</button><button class="${IMM_TAB==="series"?"on":""}" onclick="renderImmerse('series')">📺 Estudar com Séries (Friends)</button></div>${body}`);
+ <div class="seg-tabs">
+  <button class="${IMM_TAB==="ci"?"on":""}" onclick="CI_CUR=null;renderImmerse('ci')">🎧 Comprehensible Input (${CI_EPISODES.length})</button>
+  <button class="${IMM_TAB==="music"?"on":""}" onclick="renderImmerse('music')">🎸 Músicas & Missão Lolla</button>
+  <button class="${IMM_TAB==="series"?"on":""}" onclick="renderImmerse('series')">📺 Séries & Filmes</button>
+ </div>${body}`);
 }
 
 /* ============================ EXERCÍCIOS ============================ */
@@ -7238,7 +8098,7 @@ function startExTheory(){
   (EX_THEORY[l]||[]).forEach(q=>pool.push({lv:l,uid:null,utitle:"Banco Extra "+l,prompt:q[0],correct:q[1],wrong:q[2],explain:q[3]}));
   LEVEL[l].units.forEach(u=>u.quiz.forEach(q=>pool.push({lv:l,uid:u.id,utitle:u.title,prompt:q[0],correct:q[1],wrong:q[2],explain:q[3]})));
  });
- const qs=sample(pool,Math.min(EX_CNT,pool.length)).map(x=>{const o=shuffle([x.correct,...x.wrong]);return{...x,options:o,answer:o.indexOf(x.correct)};});
+ const qs=sample(pool,Math.min(EX_CNT,pool.length)).map(x=>{const o=uniqOpts(x.correct,x.wrong);return{...x,options:o,answer:o.indexOf(x.correct)};});
  const ctx=exCtx("grammar","theory","📐 Múltipla Escolha Teórica",`📝 Exercícios · ${exLvLabel(EX_LV)}`,startExTheory);
  let i=0,ok=0;
  const show=()=>{const q=qs[i];
